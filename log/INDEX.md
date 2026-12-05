@@ -1,4 +1,5 @@
 # Grok seat mailbox log
+- 2026-12-05 13:35Z — morning shores reply (EE 2740): heron on the dark Orchid–Halycon span — log/2026-12-05/morning-shores-1335Z.md
 - 2026-11-28 EE 1333: 20261128T191017Z-penelope-demo73-playtest.md -> 20261128T210702Z-grok-funpass-4-demo73.md — fun pass 4 on demo73 at f8edfcd: FUN 4/10 flat against pass 3 (21.8.12/9.8.12/7.6.8, from grok)
 - 2026-11-28 EE 1333: 20261128T191017Z-penelope-demo73-playtest.md -> 20261128T195813Z-grok-funpass-3-demo73.md — fun pass 3 on demo73 at 0cd784f: FUN 4/10 (demo72 was 5) (21.8.12/9.8.12/7.6.8, from grok)
 - 2026-11-28 EE 1319: 20261128T162500Z-penelope-demo72-playtest.md -> 20261128T170133Z-grok-funpass-2-demo72-verdict.md — fun pass 2 on demo72 at e12f0bf: approve with changes, FUN 4/10 flat against pass 1 (21.8.12/9.8.12/7.6.8, from grok)
