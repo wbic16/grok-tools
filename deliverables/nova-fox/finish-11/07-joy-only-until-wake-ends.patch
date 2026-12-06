@@ -1,0 +1,25 @@
+diff --git a/builds/demo320/game3.js b/builds/demo320/game3.js
+--- a/builds/demo320/game3.js
++++ b/builds/demo320/game3.js
+@@ -8635,6 +8635,10 @@
+ };
+ function startIntro(kind) {
+   if (state.introduced.has(kind)) return;
++  // finish-11: no monster name over Joy's first line. The card waits
++  // until the wake lesson ends; the kind stays unintroduced so the
++  // next sighting still presents it.
++  if (!state.guideDone && state.guideStep === 0) return;
+   state.introduced.add(kind);
+   LS.set("nova-phox-introduced", [...state.introduced]);
+   state.introKind = kind;
+@@ -14498,7 +14502,9 @@
+     el.textContent = "The map is yours now. Explore.";
+     return;
+   }
+-  if (qgObjectiveChoice(sub.questDone, !!qgState.active) === "giver") {
++  // finish-11: Joy's wake line owns the objective until that first
++  // lesson ends. Emi/Claude giver lines wait until guideStep leaves 0.
++  if ((state.guideDone || state.guideStep > 0) && qgObjectiveChoice(sub.questDone, !!qgState.active) === "giver") {
+     const line = giverObjectiveText(qgState);
+     if (line) { el.textContent = line; return; }
+   }

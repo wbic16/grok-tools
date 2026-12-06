@@ -1,0 +1,16 @@
+diff --git a/builds/demo320/page3.html b/builds/demo320/page3.html
+--- a/builds/demo320/page3.html
++++ b/builds/demo320/page3.html
+@@ -336,7 +336,11 @@
+   .chordnote.on { color: #7fd8ff; border-bottom-color: #00d9ff; }
+   #questline { font-size: calc(12.5px * var(--nf-text)); color: #a9bcdc; margin-top: 6px; max-width: 260px; }
+   #bottombar {
+-    left: 50%; bottom: 12px; transform: translateX(-50%);
++    left: 50%; bottom: 104px; transform: translateX(-50%);
++    /* finish-11: #actionbar is z-index 8 and about 84px tall.
++       This stack sits clear of that bar and paints above it, so
++       "And then?" receives the click. */
++    z-index: 9;
+     display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(880px, 96vw);
+   }
+   #comms {

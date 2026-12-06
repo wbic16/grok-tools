@@ -1,0 +1,14 @@
+diff --git a/builds/demo320/game3.js b/builds/demo320/game3.js
+--- a/builds/demo320/game3.js
++++ b/builds/demo320/game3.js
+@@ -12806,8 +12806,8 @@
+           weave: "A rift opens — its tunnel woven like a tapestry. Walk through.",
+           round: "A rift opens — round, and returning. Walk through.",
+           workshop: "A rift opens — The Workshop waits beyond it. Walk through." }[target.kind]
+-        || "A hop opens — a far place in ${realmName(state.realm)} · this realm. Walk through the tunnel."
+-    : "A hop opens — a far place in ${realmName(state.realm)} · this realm. Walk through the tunnel.", 6000);
++        || `A hop opens — a far place in ${realmName(state.realm)} · this realm. Walk through the tunnel.`
++    : `A hop opens — a far place in ${realmName(state.realm)} · this realm. Walk through the tunnel.`, 6000);
+ }
+ // Carry one thing of the dark through the standing link: it steps
+ // out around the far ring, offset from that ring as it stood to

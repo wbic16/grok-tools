@@ -1,0 +1,44 @@
+diff --git a/builds/demo320/game3.js b/builds/demo320/game3.js
+--- a/builds/demo320/game3.js
++++ b/builds/demo320/game3.js
+@@ -3952,12 +3952,13 @@
+ // size persist on this machine. The scheme itself resolves in
+ // scheme.js's order: the player's stored preference (localStorage
+ // "nf.scheme": 'wasd' | 'awef') first; then the scheme the v5
+-// controls record below already holds; then the coin flip Will
+-// ruled for first play (2026-11-26 15:07) — half of all players
+-// walk WASD, half AWEF. Whatever resolves is written back to BOTH
+-// stores, so the flip happens at most once per browser, the scheme
+-// is stable across sessions on that browser, and a corrupt
+-// preference heals itself instead of crashing the boot.
++// controls record below already holds; then WASD. A fresh boot
++// does not coin-flip a scheme (finish-11): first play is WASD.
++// A stored preference or a v5 record still stands, so a machine
++// that already chose its scheme keeps it. Whatever resolves is
++// written back to BOTH stores, so the scheme is stable across
++// sessions on that browser, and a corrupt preference heals itself
++// instead of crashing the boot.
+ //
+ // Why a stored preference and not detection: a web page cannot read
+ // the visitor's browser account name or their machine's hostname —
+@@ -3985,7 +3986,7 @@
+   state.scheme = resolveScheme({
+     pref: readSchemePref(),
+     legacy: ctl ? ctl.scheme : null,
+-    flip: () => (Math.random() < 0.5 ? "AWEF" : "WASD"),
++    flip: () => "WASD",
+   }).scheme;
+   saveCtlPrefs(); // the resolved scheme lands in both stores at boot
+ }
+diff --git a/builds/demo320/page3.html b/builds/demo320/page3.html
+--- a/builds/demo320/page3.html
++++ b/builds/demo320/page3.html
+@@ -1354,7 +1354,7 @@
+ </div>
+ 
+ <div class="overlay opt" id="help">
+-  <b>W A S D</b> walk (or <b>A W E F</b> — the keys button, bottom right) · <b>mouse</b> look (click the world first) · <b>Space</b> jump (up and down — a jump never travels) · <b>Shift</b> run<br>
++  <b>W A S D</b> walk · <b>mouse</b> look (click the world first) · <b>Space</b> jump (up and down — a jump never travels) · <b>Shift</b> run<br>
+   <b>1–9 0 −</b> and <b>Q W E R T Y U I O P [</b> the eleven notes — tunes that name a realm open a rift (another realm — walk through); other tunes hop to a far place in this realm, repeats and all<br>
+   <b>hold right mouse + draw</b> a triangle (bridge rift), circle (hop home to Arrival), or diamond (a hop or rift — the line that answers names which) · <b>Shift + drag</b> the spectral flute<br>
+   <b>G</b> flip down · <b>dial</b> Morse (short tap a dot, long hold a dash; S.O.S brings you home) · <b>H</b> fly (the bought, and dragon-slayers) · <b>click / F</b> strike · <b>click / C</b> chisel (shape the world) · <b>, .</b> brush size · <b>V</b> lamp · <b>N</b> fox vision in the Hall · <b>B</b> the board · <b>I</b> the telling door · <b>M</b> the map of realms · <b>L</b> your log · <b>`</b> the test console<br>

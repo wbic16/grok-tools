@@ -1,0 +1,42 @@
+diff --git a/builds/demo320/game3.js b/builds/demo320/game3.js
+--- a/builds/demo320/game3.js
++++ b/builds/demo320/game3.js
+@@ -19386,19 +19386,11 @@
+   });
+   const el = $("authprompt");
+   if (!el) return d;
+-  // F-GROK-8: presentation is splash-state only. The probe that
+-  // leads here resolves asynchronously; if the player has already
+-  // stepped past the splash, the card does not pop up over the
+-  // world after the fact -- it was a load-time prompt, and the
+-  // moment for it has passed with the splash.
+-  if (d.show && state.splash) {
+-    authPromptShown = true;
+-    el.style.display = "block";
+-    const note = $("auth-note");
+-    if (note && d.reason === "no-session-offline") {
+-      note.textContent = "the gateway hasn't answered — you can still play free, and a code you enter will be presented when it does.";
+-    }
+-  }
++  // finish-11: a fresh boot's first frame is Begin. The sign-in
++  // card is not laid over the splash, even when no session stands
++  // and the gateway has not answered. The card stays in the page
++  // at display:none; this load-time probe does not raise it.
++  el.style.display = "none";
+   return d;
+ }
+ function dismissAuthPrompt() {
+diff --git a/builds/demo320/test3.mjs b/builds/demo320/test3.mjs
+--- a/builds/demo320/test3.mjs
++++ b/builds/demo320/test3.mjs
+@@ -11864,8 +11864,8 @@
+     dsBlock.includes("dismissAuthPrompt()"));
+   const msAt = g8Game.indexOf("function maybeShowAuthPrompt()");
+   const msBlock = msAt >= 0 ? g8Game.slice(msAt, g8Game.indexOf("function dismissAuthPrompt()", msAt)) : "";
+-  check("F-GROK-8: the card is presented only while the splash is up (a late probe never pops it over the world)",
+-    msBlock.includes("d.show && state.splash") && msBlock.includes('el.style.display = "block"'));
++  check("F-GROK-8: a fresh boot leaves the sign-in card down (Begin is the first frame; the load-time probe does not raise it)",
++    msBlock.includes('el.style.display = "none"') && !msBlock.includes('el.style.display = "block"') && !msBlock.includes("d.show && state.splash"));
+   check("F-GROK-8: the load-time card and its controls are still in the page (sign-in stays reachable on load)",
+     g8Page.includes('id="authprompt"') && g8Page.includes('id="btn-auth-sso"')
+     && g8Page.includes('id="auth-code"') && g8Page.includes('id="btn-auth-dismiss"'));

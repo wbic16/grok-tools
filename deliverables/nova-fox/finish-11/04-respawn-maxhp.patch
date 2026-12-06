@@ -1,0 +1,26 @@
+diff --git a/builds/demo320/game3.js b/builds/demo320/game3.js
+--- a/builds/demo320/game3.js
++++ b/builds/demo320/game3.js
+@@ -10818,7 +10818,7 @@
+     toast(BEAT_LINES["BEAT-death"], 8000);
+     const deathPlan = identityOnDeath();
+     setTimeout(() => {
+-      state.hp = 10;
++      state.hp = state.maxHp;
+       state.dead = false;
+       if (deathPlan.rescue) rescueArrive(deathPlan.deathRealm);
+       else { respawnAtArrival(); identityRespawnReset(); }
+diff --git a/builds/demo320/test3.mjs b/builds/demo320/test3.mjs
+--- a/builds/demo320/test3.mjs
++++ b/builds/demo320/test3.mjs
+@@ -17257,8 +17257,8 @@
+     landed135.includes("!state.flying") && flight135.includes("state.fallFromY = null") && flight135.includes("if (!state.onGround) state.fallFromY = state.pos.y"));
+   check("F-GAME-135 P8: player-facing copy -- landing charge passes the toast literal and null fromPos (source pin)",
+     landed135.includes('hurtPlayer(dmg, null, "The landing bites \u2014 the higher the fall, the harder the ground.")'));
+-  check("F-GAME-135 P9: no regression -- hurtPlayer contract in order: invuln/dead gate, isWarded(), ward-charge spend, hp -= amount, invulnUntil = now + 1200 after the spend, death branch hp = 10 in 900 ms timeout (source pin)",
+-    hurt135.indexOf("now < state.invulnUntil || state.dead") > -1 && hurt135.indexOf("now < state.invulnUntil || state.dead") < hurt135.indexOf("isWarded()") && hurt135.indexOf("isWarded()") < hurt135.indexOf("state.wardCharge--") && hurt135.indexOf("state.wardCharge--") < hurt135.indexOf("state.hp -= amount;") && hurt135.indexOf("state.invulnUntil = now + 1200;", hurt135.indexOf("state.hp -= amount;")) > hurt135.indexOf("state.hp -= amount;") && hurt135.indexOf("state.hp = 10;") > hurt135.indexOf("state.hp -= amount;") && hurt135.includes("}, 900);"));
++  check("F-GAME-135 P9: no regression -- hurtPlayer contract in order: invuln/dead gate, isWarded(), ward-charge spend, hp -= amount, invulnUntil = now + 1200 after the spend, death branch hp = state.maxHp in 900 ms timeout (source pin)",
++    hurt135.indexOf("now < state.invulnUntil || state.dead") > -1 && hurt135.indexOf("now < state.invulnUntil || state.dead") < hurt135.indexOf("isWarded()") && hurt135.indexOf("isWarded()") < hurt135.indexOf("state.wardCharge--") && hurt135.indexOf("state.wardCharge--") < hurt135.indexOf("state.hp -= amount;") && hurt135.indexOf("state.invulnUntil = now + 1200;", hurt135.indexOf("state.hp -= amount;")) > hurt135.indexOf("state.hp -= amount;") && hurt135.indexOf("state.hp = state.maxHp;") > hurt135.indexOf("state.hp -= amount;") && hurt135.includes("}, 900);"));
+   check("F-GAME-135 P10: no regression -- fall-out catch pin stands verbatim and monster hurtPlayer call sites stand (source pin)",
+     /state\.pos\.y < -12 \|\| state\.pos\.y > WORLD_H \+ 14\) \{\s*\n\s*playBeat\("BEAT-fall"\);\s*\n\s*hurtPlayer\(2, null, BEAT_LINES\["BEAT-fall"\]\);\s*\n\s*respawnAtArrival\(\);/.test(g135) && g135.includes("hurtPlayer(monsterActionDamage(g, 4)") && g135.includes("hurtPlayer(ev.damage") && g135.includes("hurtPlayer(monsterActionDamage(m, 2)"));
+ }
