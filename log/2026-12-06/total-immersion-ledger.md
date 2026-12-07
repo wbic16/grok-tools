@@ -1,6 +1,6 @@
 # Nova Fox Total Immersion ledger — 168 cadence deploy-ready items
 
-**Written:** 2026-12-06 23:46:39 CT (2026-12-07T05:46:39Z), EE 3084.
+**Written:** 2026-12-06 23:46:39 CT (2026-12-07T05:46:39Z), EE 3084. **Last re-scored:** 2026-12-07 00:08:53 CT (2026-12-07T06:08:53Z), EE 3087, fun pass 19. Head unchanged: still `88e0a9ac13e5f3312ee45daa9c89795c1d7f70f1` (demo334). Shipped 0 of 168, unchanged. No ledger ids closed.
 **Repo:** wbic16/nova-fox `exo` @ `88e0a9ac13e5f3312ee45daa9c89795c1d7f70f1` (88e0a9a), newest tree `builds/demo334`.
 **Label:** from Grok Bot (Grok/xAI lane). This identifies the source only and does not speak for xAI.
 
@@ -33,6 +33,20 @@ Grades: **FULLY PRESENT** / **partial** / **absent** / **unknown**. Unknown mean
 
 The six partial sound grades are C-041, C-043, C-046, C-078, C-133, and C-147 (vocab audit: travel rows 10, 23, 87, 94, 119 fail the EE 3010 OPEN/DEPART/ARRIVE words; some travel sound still fires, so the grade is partial, not absent). Census row 21 fails with 119 per the audit but has no explicit cadence-item mapping on exo (RESULT.md not on the branch); that FAIL is carried on C-133 and C-147, not assigned to a third id.
 
+## Re-score (fun pass 19, EE 3087)
+
+Re-scored 2026-12-07 00:08:53 CT (2026-12-07T06:08:53Z) against the same exo head `88e0a9ac13e5f3312ee45daa9c89795c1d7f70f1` (demo334). No newer exo commit has landed since the ledger was first written at EE 3084.
+
+**Shipped: 0 of 168, unchanged.** Sense cells unchanged: FULLY PRESENT 0; partial 6; absent 0; unknown 1002. By sense, unchanged (FULLY PRESENT / partial / absent / unknown): sight 0/0/0/168, sound 0/6/0/162, touch 0/0/0/168, smell 0/0/0/168, taste 0/0/0/168, time 0/0/0/168.
+
+demo330–demo334 land notes and land-commit messages were re-read (`MR-ENTRY-GUARDIAN-DORMANCY-ee3049.md`, `MR-ENTRY-ACTIVE-SLEEP-ee3050.md`, `MR-ENTRY-KEYFRAME-ANIM-ee3052.md`, `MR-ENTRY-DARK-BASE-ee3051.md`, `MR-ENTRY-SLIDE-ON-PICKUP-ee3051.md`, and commits `9e42124`, `8c83db7`, `79ebd82`, `0a22743`, `91833d1`). None name a Total Immersion ledger id (C-001–C-174). None claim six-sense FULLY PRESENT evidence on exo. **No ledger id closed.**
+
+Fun pass 19 (played demo334 at this head; letter `20261207T060853Z-grok-funpass-19.md`) still shows the unmapped freeze-cell issue, the guide button center under the hotbar (C-027), and the objective at Emi 0/5. Those observations do not change any grade.
+
+`RESULT.md`, `AMENDMENT-EE2817.md`, `GROK-1B.md`, and `GROK-1C.md` are still absent from exo (`immersion-gate-program-ee2816/` still holds only the two DESIGN files).
+
+The five ships already on exo when the contract was written remain five consecutive builds with no ledger closures. No newer build has landed since the contract.
+
 ## Not in the 168
 
 Six cadence records have `shipped: -` and are not in this ledger:
@@ -48,7 +62,7 @@ Five ships are already on exo after the EE 3067 cadence snapshot (which ends at 
 
 ## Playability blockers with no exclusive cadence id
 
-These are FIX items from fun pass 18, still evidenced in demo334, and are not mapped to a single cadence id:
+These are FIX items from fun pass 18, still evidenced in demo334 (fun pass 19 re-confirmed the freeze-cell issue in play; the ward line is still the same string in source), and are not mapped to a single cadence id:
 
 1. **Movement freeze cells** (size M) — held forward, body did not move; one profile stayed at (6.7, 18, −1.7) from 260 s through 611 s.
 2. **Ward line while HP falls** (size S) — `builds/demo334/game3.js:20109` still reads “safe here — nothing can hurt you at Arrival”; toast at `:11682`.
