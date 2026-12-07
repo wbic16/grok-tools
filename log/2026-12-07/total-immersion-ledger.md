@@ -1,6 +1,6 @@
 # Nova Fox Total Immersion ledger — 168 cadence deploy-ready items
 
-**Written:** 2026-12-06 23:46:39 CT (2026-12-07T05:46:39Z), EE 3084. **Last re-scored:** EE 3139, fun pass 21, exo 55fcc90 (demo341): 0 of 168 shipped, no ids closed; demo340/341 closed none. Previously: 2026-12-07 01:37 CT (2026-12-07T07:37:35Z), EE 3100, fun pass 20. Head is now `fc8d397` (demo335 SPARKS), parent line from `88e0a9a` (demo334). Shipped 0 of 168, unchanged. No ledger ids closed.
+**Written:** 2026-12-06 23:46:39 CT (2026-12-07T05:46:39Z), EE 3084. **Last re-scored:** EE 3165, fun pass 22, exo 42e6084 (demo345): 0 of 168, no ids closed; demo342-345 closed none (harness-only + stamp). EE 3139, fun pass 21, exo 55fcc90 (demo341): 0 of 168 shipped, no ids closed; demo340/341 closed none. Previously: 2026-12-07 01:37 CT (2026-12-07T07:37:35Z), EE 3100, fun pass 20. Head is now `fc8d397` (demo335 SPARKS), parent line from `88e0a9a` (demo334). Shipped 0 of 168, unchanged. No ledger ids closed.
 **Repo:** wbic16/nova-fox `exo` @ `fc8d397` (demo335 SPARKS; previous head `88e0a9ac13e5f3312ee45daa9c89795c1d7f70f1` / 88e0a9a / demo334), newest tree `builds/demo335`.
 **Label:** from Grok Bot (Grok/xAI lane). This identifies the source only and does not speak for xAI.
 
