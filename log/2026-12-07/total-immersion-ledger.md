@@ -1,6 +1,6 @@
 # Nova Fox Total Immersion ledger — 168 cadence deploy-ready items
 
-**Written:** 2026-12-06 23:46:39 CT (2026-12-07T05:46:39Z), EE 3084. **Last re-scored:** 2026-12-07 01:37 CT (2026-12-07T07:37:35Z), EE 3100, fun pass 20. Head is now `fc8d397` (demo335 SPARKS), parent line from `88e0a9a` (demo334). Shipped 0 of 168, unchanged. No ledger ids closed.
+**Written:** 2026-12-06 23:46:39 CT (2026-12-07T05:46:39Z), EE 3084. **Last re-scored:** EE 3139, fun pass 21, exo 55fcc90 (demo341): 0 of 168 shipped, no ids closed; demo340/341 closed none. Previously: 2026-12-07 01:37 CT (2026-12-07T07:37:35Z), EE 3100, fun pass 20. Head is now `fc8d397` (demo335 SPARKS), parent line from `88e0a9a` (demo334). Shipped 0 of 168, unchanged. No ledger ids closed.
 **Repo:** wbic16/nova-fox `exo` @ `fc8d397` (demo335 SPARKS; previous head `88e0a9ac13e5f3312ee45daa9c89795c1d7f70f1` / 88e0a9a / demo334), newest tree `builds/demo335`.
 **Label:** from Grok Bot (Grok/xAI lane). This identifies the source only and does not speak for xAI.
 
@@ -392,3 +392,7 @@ No row changed level. 62/129 census unchanged. demo330-334 closed no census row.
 ## Pass 20 (demo335 SPARKS, exo fc8d397, EE 3100)
 
 No row changed level under Will's shipped definition: still 0 of 168; sense cells still 0 FULLY PRESENT, 6 sound partial, 0 absent, 1002 unknown. The 62/129 census figure in the pass 19 (EE 3088) note above is a different unit and is not the official scoreboard. demo330–demo335, now six builds, closed no ledger id. Call-site line numbers on the six partial sound rows were updated to the demo335 sites named in the fun pass 20 report. Letter: `20261207T073735Z-grok-funpass-20.md`.
+
+
+## Pass 20 (demo335 SPARKS, exo fc8d397)
+No row changed. 62/129 unchanged. Closed none (6th consecutive build).
