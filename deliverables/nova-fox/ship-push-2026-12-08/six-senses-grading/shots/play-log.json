@@ -1,0 +1,191 @@
+{
+  "LOG": [
+    "page DA13B9427E1A51304757E56A5CD909AA about:blank",
+    "navigate lite.html",
+    "trail {\"trail\":\"Nova Fox the\",\"phase\":\"the world is here\",\"splash\":false}",
+    "shot /tmp/nf-shots/01-loading-trail.png",
+    "splash-btn ready true",
+    "shot /tmp/nf-shots/02-splash.png",
+    "auth display block",
+    "click #btn-auth-dismiss @ 527.3,500.5 id=btn-auth-dismiss",
+    "auth after dismiss none",
+    "shot /tmp/nf-shots/03-auth-dismissed.png",
+    "scheme undefined",
+    "click #splash-btn @ 632.5,354.8 id=splash-btn",
+    "after begin {\"pos\":null,\"step\":\"err\",\"objective\":{\"text\":\"Objective: listen to Joy\",\"display\":\"block\",\"vis\":\"visible\"},\"music\":\"ReferenceError: musicState is not defined\",\"audioCtx\":null,\"ee\":{\"text\":\"EE 3153 ◆\",\"display\":\"block\",\"vis\":\"visible\"}}",
+    "shot /tmp/nf-shots/04-world-first.png",
+    "forward key KeyW",
+    "walk 700ms dx null dz null now null",
+    "shot /tmp/nf-shots/05-after-walk.png",
+    "jump y null -> null objective {\"text\":\"Objective: Emi — keep the crossing, meet newcomers and old friends: 0 of 5 met\",\"display\":\"block\",\"vis\":\"visible\"} step err",
+    "shot /tmp/nf-shots/06-after-jump.png",
+    "after 1-4-9 {\"pos\":null,\"comms\":{\"text\":\"A rift opens — Ashfall Haven · another realm. Walk through the tunnel.\",\"display\":\"block\",\"vis\":\"visible\"},\"objective\":{\"text\":\"Objective: Emi — keep the crossing, meet newcomers and old friends: 0 of 5 met\",\"display\":\"block\",\"vis\":\"visible\"},\"music\":\"ReferenceError: musicState is not defined\",\"step\":\"err\",\"resources\":[\"3153/n-01.mp3\",\"3153/n-02.mp3\",\"3153/n-03-awef.mp3\",\"3153/n-04.mp3\",\"3153/n-05.mp3\",\"3153/n-06.mp3\",\"3153/n-07.mp3\",\"3153/n-08.mp3\",\"3153/n-09.mp3\",\"music/01-nova-prime.ogg\",\"music/11-monster-fight.ogg\",\"music/12-rift-traversal.ogg\",\"music/13-guardian-boss.ogg\",\"music/14-exploration.ogg\"]}",
+    "shot /tmp/nf-shots/07-after-chord.png",
+    "after walk to rift {\"pos\":null,\"comms\":{\"text\":\"The telling door. Leave an idea for the world — the world listens, and answers by changing.\",\"display\":\"block\",\"vis\":\"visible\"},\"music\":\"ReferenceError: musicState is not defined\",\"objective\":{\"text\":\"Objective: Emi — keep the crossing, meet newcomers and old friends: 0 of 5 met\",\"display\":\"block\",\"vis\":\"visible\"},\"nearest\":null,\"statsKeys\":null}",
+    "shot /tmp/nf-shots/08-after-rift-walk.png",
+    "menu {\"out\":{\"menu\":\"block\"},\"bodyHasMenu\":true}",
+    "shot /tmp/nf-shots/09-escape.png",
+    "console display block",
+    "shot /tmp/nf-shots/10-console.png",
+    "console out the game's own checks, in the client. help lists them.\n> where\nNova Prime (nova) · pos 13.0, 17.0, 12.9 · scroll 0,0 · block 13, 17, 12 · facing 135° · keys: AWEF",
+    "shot /tmp/nf-shots/11-console-where.png",
+    "guide hit {\"rect\":{\"l\":319,\"t\":523.359375,\"w\":126.859375,\"h\":41,\"cx\":382.4296875,\"cy\":543.859375},\"center\":\"actionbar\",\"top\":\"guide-btn\"}",
+    "shot /tmp/nf-shots/12-guide-center-click.png",
+    "end sample {\"pos\":null,\"step\":\"err\",\"objective\":{\"text\":\"Objective: Emi — keep the crossing, meet newcomers and old friends: 0 of 5 met\",\"display\":\"block\",\"vis\":\"visible\"},\"comms\":{\"text\":\"The fight's flux is yours now, Fox — that is your Sand Power. Melt the sand where you stand: it will flow, and pool, and hold you. [\\\\]\",\"display\":\"block\",\"vis\":\"visible\"},\"music\":\"ReferenceError: musicState is not defined\",\"nearest\":null,\"block\":null,\"audioCtx\":null,\"resources\":[\"3153/n-01.mp3\",\"3153/n-02.mp3\",\"3153/n-03-awef.mp3\",\"3153/n-04.mp3\",\"3153/n-05.mp3\",\"3153/n-06.mp3\",\"3153/n-07.mp3\",\"3153/n-08.mp3\",\"3153/n-09.mp3\",\"music/01-nova-prime.ogg\",\"music/11-monster-fight.ogg\",\"music/12-rift-traversal.ogg\",\"music/13-guardian-boss.ogg\",\"music/14-exploration.ogg\",\"3153/beat-strike-kill.mp3\"],\"stats\":null}",
+    "shot /tmp/nf-shots/13-end.png"
+  ],
+  "net": [
+    {
+      "url": "assets/3153/nova-fox.phext.gz",
+      "status": 200,
+      "mime": "application/gzip"
+    },
+    {
+      "url": "assets/3153/n-03-awef.mp3",
+      "status": 200,
+      "mime": "audio/mpeg"
+    },
+    {
+      "url": "assets/3153/n-06.mp3",
+      "status": 200,
+      "mime": "audio/mpeg"
+    },
+    {
+      "url": "assets/3153/n-04.mp3",
+      "status": 200,
+      "mime": "audio/mpeg"
+    },
+    {
+      "url": "assets/3153/n-05.mp3",
+      "status": 200,
+      "mime": "audio/mpeg"
+    },
+    {
+      "url": "assets/3153/n-01.mp3",
+      "status": 200,
+      "mime": "audio/mpeg"
+    },
+    {
+      "url": "assets/3153/n-02.mp3",
+      "status": 200,
+      "mime": "audio/mpeg"
+    },
+    {
+      "url": "assets/3153/n-07.mp3",
+      "status": 200,
+      "mime": "audio/mpeg"
+    },
+    {
+      "url": "assets/3153/n-08.mp3",
+      "status": 200,
+      "mime": "audio/mpeg"
+    },
+    {
+      "url": "assets/3153/n-09.mp3",
+      "status": 200,
+      "mime": "audio/mpeg"
+    },
+    {
+      "url": "3153/music/01-nova-prime.ogg",
+      "status": 200,
+      "mime": "audio/ogg"
+    },
+    {
+      "url": "3153/music/11-monster-fight.ogg",
+      "status": 200,
+      "mime": "audio/ogg"
+    },
+    {
+      "url": "3153/music/12-rift-traversal.ogg",
+      "status": 200,
+      "mime": "audio/ogg"
+    },
+    {
+      "url": "3153/music/13-guardian-boss.ogg",
+      "status": 200,
+      "mime": "audio/ogg"
+    },
+    {
+      "url": "3153/music/14-exploration.ogg",
+      "status": 200,
+      "mime": "audio/ogg"
+    },
+    {
+      "url": "assets/3153/beat-strike-kill.mp3",
+      "status": 200,
+      "mime": "audio/mpeg"
+    }
+  ],
+  "end": {
+    "title": "Nova Fox (EE3153)",
+    "href": "http://127.0.0.1:8765/lite.html",
+    "pos": null,
+    "step": "err",
+    "music": "ReferenceError: musicState is not defined",
+    "nearest": null,
+    "block": null,
+    "objective": {
+      "text": "Objective: Emi — keep the crossing, meet newcomers and old friends: 0 of 5 met",
+      "display": "block",
+      "vis": "visible"
+    },
+    "comms": {
+      "text": "The fight's flux is yours now, Fox — that is your Sand Power. Melt the sand where you stand: it will flow, and pool, and hold you. [\\]",
+      "display": "block",
+      "vis": "visible"
+    },
+    "ee": {
+      "text": "EE 3153 ◆",
+      "display": "block",
+      "vis": "visible"
+    },
+    "trail": {
+      "text": "27 dusting the shelves 28 29 30 31 32 33 34",
+      "display": "block",
+      "vis": "visible"
+    },
+    "phase": null,
+    "auth": {
+      "text": "sign in to Nova Fox Sign in with phext.tech, or enter a login code — a Gumroad license key, or a gift key (NFG-…). Signing in saves your marks to the shared map and lets the gateway confirm your key for this session. Pla",
+      "display": "none",
+      "vis": "visible"
+    },
+    "guide": {
+      "text": "And then?",
+      "display": "block",
+      "vis": "visible"
+    },
+    "hpText": null,
+    "stats": null,
+    "resources": [
+      "3153/n-01.mp3",
+      "3153/n-02.mp3",
+      "3153/n-03-awef.mp3",
+      "3153/n-04.mp3",
+      "3153/n-05.mp3",
+      "3153/n-06.mp3",
+      "3153/n-07.mp3",
+      "3153/n-08.mp3",
+      "3153/n-09.mp3",
+      "music/01-nova-prime.ogg",
+      "music/11-monster-fight.ogg",
+      "music/12-rift-traversal.ogg",
+      "music/13-guardian-boss.ogg",
+      "music/14-exploration.ogg",
+      "3153/beat-strike-kill.mp3"
+    ],
+    "audioCtx": null
+  },
+  "guideHit": {
+    "rect": {
+      "l": 319,
+      "t": 523.359375,
+      "w": 126.859375,
+      "h": 41,
+      "cx": 382.4296875,
+      "cy": 543.859375
+    },
+    "center": "actionbar",
+    "top": "guide-btn"
+  }
+}
