@@ -1,0 +1,127 @@
+--- a/page3.html
++++ b/page3.html
+@@ -336,7 +336,12 @@
+   .chordnote.on { color: #7fd8ff; border-bottom-color: #00d9ff; }
+   #questline { font-size: calc(12.5px * var(--nf-text)); color: #a9bcdc; margin-top: 6px; max-width: 260px; }
+   #bottombar {
+-    left: 50%; bottom: 12px; transform: translateX(-50%);
++    left: 50%; bottom: 104px; transform: translateX(-50%);
++    /* C-027: #actionbar is position:fixed, bottom 10px, z-index 8,
++       about 74–84px tall. This stack's bottom edge clears that bar,
++       and it paints above it, so "And then?" is fully in view and
++       takes the click. Phone rules below still set their own bottom. */
++    z-index: 9;
+     display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(880px, 96vw);
+   }
+   #comms {
+@@ -1148,6 +1153,21 @@
+        rides this block's own condition. */
+     #topleft, #topright, #guide, #instrument { display: none; }
+     #bottomright button:not(#btn-menu) { display: none; }
++    /* C-027, portrait phones. The park line above stays (F-GAME-130).
++       At 390x844 that park hides "And then?", and the Menu row that
++       reopens it sits below the panel (measured y 1285 on an 844px
++       screen), so the button cannot be reached. This later rule
++       shows the guide on a narrow tall viewport. The hotbar is
++       already hidden on a coarse pointer. The button row sticks
++       inside the cap so it is not scrolled out. Instrument,
++       #topleft and #topright stay parked. */
++    @media (max-width: 480px) and (min-height: 700px) {
++      #guide { display: block; max-height: 22vh; }
++      #guide .btnrow {
++        position: sticky; bottom: 0; z-index: 2;
++        background: rgba(12, 16, 28, 0.96); padding-top: 4px;
++      }
++    }
+     /* F-GAME-131 (EE 2233): the satchel. The dock keeps jump, strike,
+        run and the satchel stone (#t-more); the other ten verbs live in
+        #touchsheet, in the dock's own zone, hidden until summoned —
+--- a/game3.js
++++ b/game3.js
+@@ -11800,6 +11800,27 @@
+   const dx = state.pos.x - (a.x + 0.5), dz = state.pos.z - (a.z + 0.5);
+   return dx * dx + dz * dz < 14 * 14;
+ }
++// The ward line names the gate hurtPlayer actually honors. While
++// isWarded() is true, hurtPlayer returns before state.hp changes,
++// so a new blow does not land. "nothing can hurt you" is that gate
++// only while the hearts are still full. A short heart is a blow
++// that already counted, or a respawn that assigned hp = 10: the
++// gate can still be holding, and the line says that instead.
++function wardLineText() {
++  const full = state.hp >= state.maxHp;
++  if (!state.firstJumpDone) {
++    return full
++      ? "🛡 safe — nothing can hurt you until your first jump lands"
++      : "🛡 the ward holds until your first jump lands — your hearts are already short";
++  }
++  if (full) return "🛡 safe here — nothing can hurt you at Arrival";
++  const a = ARRIVAL[state.realm];
++  const dx = state.pos.x - (a.x + 0.5), dz = state.pos.z - (a.z + 0.5);
++  if (dx * dx + dz * dz < 14 * 14) {
++    return "🛡 the ward holds at Arrival — your hearts are already short";
++  }
++  return "🛡 the ward holds — your hearts are already short";
++}
+ // ---------- death: the identity act (F-GAME-55/56/57/58) ---------------------
+ // At the death branch, before any re-route: capture the moment
+ // (the golden viewport's held instant); in Hardcore, the burn
+@@ -11855,7 +11876,7 @@
+   if (isWarded()) {
+     if (!hurtPlayer._wardToast || now - hurtPlayer._wardToast > 6000) {
+       hurtPlayer._wardToast = now;
+-      toast("You're safe here — nothing can hurt you at Arrival.", 3500);
++      toast(state.hp >= state.maxHp ? "You're safe here — nothing can hurt you at Arrival." : "The ward holds — your hearts are already short.", 3500);
+     }
+     return;
+   }
+@@ -13903,8 +13924,8 @@
+           weave: "A rift opens — its tunnel woven like a tapestry. Walk through.",
+           round: "A rift opens — round, and returning. Walk through.",
+           workshop: "A rift opens — The Workshop waits beyond it. Walk through." }[target.kind]
+-        || "A hop opens — a far place in ${realmName(state.realm)} · this realm. Walk through the tunnel."
+-    : "A hop opens — a far place in ${realmName(state.realm)} · this realm. Walk through the tunnel.", 6000);
++        || `A hop opens — a far place in ${realmName(state.realm)} · this realm. Walk through the tunnel.`
++    : `A hop opens — a far place in ${realmName(state.realm)} · this realm. Walk through the tunnel.`, 6000);
+ }
+ // Carry one thing of the dark through the standing link: it steps
+ // out around the far ring, offset from that ring as it stood to
+@@ -15465,7 +15486,13 @@
+ // viewport. The condition is the stylesheet's own, reused here
+ // for this guard only; the desktop never parks.
+ const MOBILE_PANEL_Q = "(max-width: 680px), (pointer: coarse)";
+-let guideParked = true;
++// C-027: on a narrow tall phone the Menu row that un-parks Joy
++// sits below the panel (measured at y 1285 on a 390x844 screen),
++// so the guide starts unparked there and "And then?" is on screen.
++// Everywhere else the park still starts closed. A dismiss still
++// parks it (guideParked = true in toggleGuidePanel).
++let guideParked = !(typeof window !== "undefined" && window.matchMedia &&
++  window.matchMedia("(max-width: 480px) and (min-height: 700px)").matches);
+ function guideMobileParked() {
+   return guideParked && typeof window !== "undefined" &&
+     !!window.matchMedia && window.matchMedia(MOBILE_PANEL_Q).matches;
+@@ -15601,7 +15628,11 @@
+     el.textContent = "The map is yours now. Explore.";
+     return;
+   }
+-  if (qgObjectiveChoice(sub.questDone, !!qgState.active) === "giver") {
++  // While the guide id is wake, Joy's objective stands. A giver
++  // line waits until that id changes. The giver call stays ahead
++  // of the guide-step read.
++  const onWake = !state.guideDone && GUIDE[state.guideStep] && GUIDE[state.guideStep].id === "wake";
++  if (!onWake && qgObjectiveChoice(sub.questDone, !!qgState.active) === "giver") {
+     const line = giverObjectiveText(qgState);
+     if (line) { el.textContent = line; return; }
+   }
+@@ -20281,9 +20312,7 @@
+     else if (!wardShownAt) wardShownAt = performance.now();
+     else if (!wardFaded && phoneUi131() && performance.now() - wardShownAt > 5000) fadeWardline();
+     wardEl.style.display = w && !wardFaded ? "block" : "none";
+-    if (w) wardEl.textContent = !state.firstJumpDone
+-      ? "🛡 safe — nothing can hurt you until your first jump lands"
+-      : "🛡 safe here — nothing can hurt you at Arrival";
++    if (w) wardEl.textContent = wardLineText();
+   }
+   checkMonsterContact();
+   stepDashCombat(); // EE 1037 (item 4): the ward, turned outward
