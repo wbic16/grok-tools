@@ -208,9 +208,41 @@ Raw rows: `sweep-before.json`, `sweep-after.json`.
 
 `node test3.mjs` on the patched tree, with `docs/SCROLL-REGISTRY.md`, `art/cover.jpg`, and the sibling `builds/demoNNN` trees visible at the paths the file opens: **4072 passed, 0 failed**.
 
-`cdp_test3.mjs` against the patched `index.html` produced by `build3.py --lite` (`NF_CHROME=/usr/bin/google-chrome`, `NF_PORT=9271`, `NF_URL=http://127.0.0.1:8767/index.html`): **322 passed, 6 failed, 0 not run**. The harness's own summary line. The six:
+`cdp_test3.mjs` was run twice in this environment. Same harness file (sha256 `5165062c022999b848b0c33a72115a33371106ac6c9d20e681d99d75b64bfb3d`), same Chrome 157.0.8103.50, same flags, served over http.
 
-1. `G again is refused — one shift per realm per day`. The state dumped with the failure was `{dir:1, known:2, allowed:false, correction:false}`, which is the state the check's gravity conjuncts ask for. The remaining conjunct is `#comms` containing "Correction", or the 6 s wait for `gravDir === 1` returning before that state settled. The correction toast is a 6 s line (`game3.js` around the gravity correction). The patch does not touch gravity, the toast, or the shift record.
-2. Three console veer-probe checks, one straight probe, and one slope probe. Each is the probe's own 12 s walk (`nfWalkProbe(12000)`). The straight probe's closest approach was 0.010 with `|dy|` 0.01, inside the disc, and the realm had not changed when the clock ran out. `beginTransit` starts a bore; the probe scores a crossing only when the realm changes or `riftLink.crosses` increments. The same run's touch crossing, which waits on the target realm, did cross to Ashfall. Later, `crossHomeToNova` from the Workshop entered the far end of the bore (ring end `b`, fox y still 15) and the rift folded on the leash before the realm changed. y stayed 15 from the start sample through the exit sample, so the new lift was not what moved him off the floor in those samples.
+| run | page | summary |
+|---|---|---|
+| baseline | unpatched `builds/demo345/index.html` (sha256 `bba9f615ec54c0591567e2d9d4017cec72911f38a053436532d7ba95a114392b`, no `2.02` lift), `NF_URL=http://127.0.0.1:8765/index.html`, `NF_PORT=9281` | **322 passed, 6 failed, 0 not run** |
+| patched | index rebuilt by `build3.py --lite` from the patched tree, `NF_URL=http://127.0.0.1:8767/index.html`, `NF_PORT=9271` | **322 passed, 6 failed, 0 not run** |
 
-This environment was not used to run the same harness on unpatched demo345, so these six are not pinned as pre-existing and they are not pinned as caused by the lift. The unit suite, which pins rift geometry and the gravity functions, passed 4072 / 0 on the patched source. The played Ashfall, Hall, cliff, and +3-rise holds are the evidence for the movement change.
+The six failures are the same checks, and the detail text matches character for character. No check passed on one run and failed on the other. The patch does not add a harness failure. The unit suite was not re-run; the patch bytes are the ones it already passed at 4072 / 0.
+
+| check | baseline | patched | detail (identical on both) |
+|---|---|---|---|
+| G again is refused — one shift per realm per day (demo10) | FAIL | FAIL | `{"dir":1,"known":2,"allowed":false,"correction":false}` |
+| console: veer probe crosses to Ashfall Haven (the carve) | FAIL | FAIL | no crossing in 12.0 s, closest 1.179, trigger radius 1.118, disc 1.467, \|dy\| 0.01 |
+| console: veer probe's closest approach is inside the disc | FAIL | FAIL | same 12.0 s / 1.179 / \|dy\| 0.01 line |
+| console: veer probe tells no pre-carve story (no dead band, no 1.118 trigger) | FAIL | FAIL | same 12.0 s / 1.179 / \|dy\| 0.01 line |
+| console: straight probe crosses dead-center on flat ground | FAIL | FAIL | no crossing in 12.0 s, closest 0.010, \|dy\| 0.01 |
+| console: slope probe crosses on a standable rise (the carve) | FAIL | FAIL | heightAt rise 3.00 (ground 14 → 17), ring feetY 17.00, closest 0.010, \|dy\| 0.01, 12.0 s |
+
+The slope probe's own rise is 3 blocks. Both builds leave that face unclimbed and still reach closest 0.010; the 12 s bore clock is what the check calls a failure. These six stand on unpatched demo345 in this Chrome.
+
+## 6. Mid-jump: the second lift stays on the ground
+
+`moveHorizontal` returns on a blocked move when `state.onGround` is false, before either lift. A real jump sets `onGround` false and `vel.y` to 8.8 in the key handler, so the physics frame is already airborne.
+
+Live CDP, same two pages, scheme WASD. Space while W was held. "Crested" means x crossed the face and y reached the upper stand.
+
+| place | baseline | patched |
+|---|---|---|
+| Ashfall +2 (44.7, 22, −60.7), walk, no jump | stays x 44.700, y 22.000, crested false | walks through, end (46, 24.000), crested true |
+| Ashfall +2, mid-jump. At the Space key: onGround false, vy 8.8, y 22 | maxY 23.26, x stays 44.700, crested false | maxY 23.26, x stays 44.700, crested false |
+| Hall west wall (41.3, 5, 35.5), jump into the brick. Ceiling brick is y 11; a stand on that roof would be y 12 | maxY 6.26, x 41.300, roof not reached | maxY 6.26, x 41.300, roof not reached |
+| Hall interior (50.5, 5, 35.5), jump only | maxY 6.26, y never 11 | maxY 6.26, y never 11 |
+| Ashfall +3 (36.7, 15, −76.5), jump into the face | x stays 36.700, crested false | x stays 36.700, crested false |
+| Nova bridge ring, opened with 1-4-9. Ring (8.5, 5.1), feetY 17, disc 1.467. Jump from (8.5, 18, 6.7) toward it | maxY 19.26 (+1.26 over the stand), realm stays nova | maxY 19.26 (+1.26), realm stays nova |
+
+The ring is a torus mesh, not a solid. The jump's extra height is 1.26 on both pages, the ordinary hop, not a 2.02 lift, and the realm does not change.
+
+A one-frame sim against `genChunk` solids (long frame dt 0.1 on the ground, then 40 frames of a jump at vy 8.8) matches that split. Grounded, the patched fox at the Ashfall face ends the frame at (45.120, 24, −60.7); the baseline stays at (44.700, 22). Airborne, both functions end at (44.700, 22.883) with the same apex 23.757, short of the upper stand at 24. The Hall jump apex is 6.757 on both, against a ceiling at y 11. A diagonal into both Ashfall uphill headings in one grounded frame lifts once, to y 24, not twice. The +3 face is not crested on the ground or in the air.

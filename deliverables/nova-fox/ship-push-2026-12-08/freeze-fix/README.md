@@ -75,7 +75,7 @@ No other cadence id is claimed. C-026, C-146, C-157, and C-163 name other touch 
 
 Any two-high barrier becomes steppable, the same way a one-high barrier already is. Lumora named that cost. A 2-block boulder or a 2-block built wall will be stepped. Measured afterwards: a +3 face, a +5 face, and the Hall wall (brick from y 5 through y 11, feet at 5) still stop the fox. A cliff still drops. A +1 rise still steps. Downhill off the Ashfall cell still walks. AWEF still walks on F and still does not walk on a 3-high face.
 
-The second lift runs only after the 1.02 move has already hit, and only while `onGround` is set. Air movement is the old path.
+The second lift runs only after the 1.02 move has already hit, and only while `onGround` is set. A mid-jump frame has `onGround` already false, so neither lift runs. Live jumps into the Ashfall +2 face, the Hall wall, the Hall ceiling, a +3 face, and the Nova bridge ring match the unpatched page. The grounded walk at the Ashfall face still crests. Numbers are in `REPLAY.md` section 6.
 
 ## What this does not do
 
@@ -89,4 +89,4 @@ The second lift runs only after the 1.02 move has already hit, and only while `o
 
 `node test3.mjs` in the patched tree: 4072 passed, 0 failed. The first attempt died on missing paths (`assets/3153/manifest.json` before the lite build, then `../../docs/SCROLL-REGISTRY.md` and `../../art/cover.jpg` because the scratch tree was outside the repo). Re-run with those paths pointed at the nova-fox tree: 4072 / 0.
 
-`cdp_test3.mjs` against the patched `index.html` from that lite rebuild: **322 passed, 6 failed, 0 not run**. The six are the gravity-correction comms conjunct and five 12-second rift-probe walks. Detail, and what the samples show about y during the bore, is in `REPLAY.md`. The played Ashfall, Hall, cliff, and rise holds are the evidence for this change.
+`cdp_test3.mjs` on unpatched `builds/demo345/index.html` and on the patched index, same Chrome and the same harness: **322 passed, 6 failed, 0 not run** on both. The six failure lines match, including the numbers. No check fails only on the patch. The table is in `REPLAY.md` section 5.
