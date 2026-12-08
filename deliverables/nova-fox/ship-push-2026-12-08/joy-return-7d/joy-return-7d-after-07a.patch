@@ -1,0 +1,123 @@
+--- a/game3.js
++++ b/game3.js
+@@ -15622,20 +15622,66 @@
+   if (!step || !step.until) return;
+   if (step.until()) guideAdvance();
+ }
++// EE 3273 (Will, 2026-12-07): Joy's objective retires at wake.
++// A return after more than 7 days away holds that line past wake
++// until Joy is heard (a click on her panel once the guide id has
++// left wake, which plays her wake recording, N-01). The stamp is
++// this machine's last-played wall clock. ?nfJoyAbsenceDays=N or
++// ?nfJoyAbsenceMs=N stands in for that absence on this boot only.
++const JOY_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
++const JOY_LAST_PLAYED_KEY = "nova-phox-last-played";
++function joyAbsenceHookMs() {
++  try {
++    if (typeof location === "undefined" || !location.search) return null;
++    const q = new URLSearchParams(location.search);
++    if (q.has("nfJoyAbsenceDays")) {
++      const d = Number(q.get("nfJoyAbsenceDays"));
++      if (Number.isFinite(d)) return d * 24 * 60 * 60 * 1000;
++    }
++    if (q.has("nfJoyAbsenceMs")) {
++      const ms = Number(q.get("nfJoyAbsenceMs"));
++      if (Number.isFinite(ms)) return ms;
++    }
++  } catch (e) { /* no location */ }
++  return null;
++}
++function bootJoyReturn(now) {
++  const hook = joyAbsenceHookMs();
++  const stored = LS.get(JOY_LAST_PLAYED_KEY, null);
++  const stamp = stored == null ? NaN : +stored;
++  const absence = hook != null ? hook
++    : (Number.isFinite(stamp) ? Math.max(0, now - stamp) : 0);
++  state.joyAbsenceMs = absence;
++  state.joyHoldPastWake = absence > JOY_WEEK_MS;
++  state.joyHeard = false;
++  LS.set(JOY_LAST_PLAYED_KEY, now);
++  if (!bootJoyReturn.armed && typeof window !== "undefined") {
++    bootJoyReturn.armed = true;
++    window.addEventListener("pagehide", () => LS.set(JOY_LAST_PLAYED_KEY, Date.now()));
++    setInterval(() => LS.set(JOY_LAST_PLAYED_KEY, Date.now()), 60000);
++  }
++}
++function hearJoy() {
++  if (!state.joyHoldPastWake || state.joyHeard) return;
++  const step = guideCurrent();
++  if (step && step.id === "wake") return;
++  state.joyHeard = true;
++  playBeat("N-01");
++  updateObjective();
++}
+ function updateObjective() {
+   const el = $("objective");
+   if (sub.questDone) {
+     el.textContent = "The map is yours now. Explore.";
+     return;
+   }
+-  // While the guide id is wake, Joy's objective stands. A giver
+-  // line waits until that id changes. The giver call stays ahead
+-  // of the guide-step read.
+   const onWake = !state.guideDone && GUIDE[state.guideStep] && GUIDE[state.guideStep].id === "wake";
+-  if (!onWake && qgObjectiveChoice(sub.questDone, !!qgState.active) === "giver") {
++  const holdJoy = onWake || (state.joyHoldPastWake && !state.joyHeard);
++  if (!holdJoy && qgObjectiveChoice(sub.questDone, !!qgState.active) === "giver") {
+     const line = giverObjectiveText(qgState);
+     if (line) { el.textContent = line; return; }
+   }
++  if (holdJoy && !onWake) { el.textContent = "Objective: listen to Joy"; return; }
+   const step = guideCurrent();
+   if (state.guideDone || !step) {
+     el.textContent = "Objective: the Deep Stone, east of Arrival";
+@@ -17440,6 +17486,7 @@
+     // a player's moments and witnessed interactions are their record.
+     snapshots: [...snapshotIndex],
+     discovery: discoveryState,
++    lastPlayed: LS.get(JOY_LAST_PLAYED_KEY, null),
+   }, null, 2);
+ }
+ function downloadLocalSave() {
+@@ -17475,6 +17522,7 @@
+       LS.set("nova-phox-idea-outbox", Array.isArray(data.ideaOutbox) ? data.ideaOutbox : []);
+       LS.set("nova-phox-snapshots", Array.isArray(data.snapshots) ? data.snapshots : []);
+       LS.set("nova-phox-discovery", loadDiscoveryState(data.discovery || null));
++      if (Number.isFinite(data.lastPlayed)) LS.set(JOY_LAST_PLAYED_KEY, data.lastPlayed);
+       location.reload();
+     } catch (e) {
+       saveNote("that file is not a Nova Phox save copy — nothing was loaded.");
+@@ -17712,6 +17760,7 @@
+ // loadLocalSave takes).
+ const NEW_GAME_KEYS = [
+   "nova-phox-guide",
++  "nova-phox-last-played",
+   "nova-phox-name", "nova-phox-standings", "nova-phox-introduced",
+   "nova-phox-outbox", "nova-phox-outbox-folded", "nova-phox-outbox-dropped",
+   "nova-phox-posted", "nova-phox-economy", "nova-phox-eco-outbox",
+@@ -19853,6 +19902,7 @@
+ // guide line's display and voice together.
+ $("guide-lines").addEventListener("click", () => { narration.skipLine(); });
+ $("guide-lines").addEventListener("click", () => { humHush(); });
++$("guide-lines").addEventListener("click", () => { hearJoy(); });
+ document.addEventListener("keydown", (e) => {
+   if (e.code !== "Enter") return;
+   if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+@@ -19861,6 +19911,7 @@
+   if (panel && panel.style.display !== "none" && !state.guideDone) narration.skipLine();
+ });
+ $("guide-btn").addEventListener("click", () => {
++  hearJoy();
+   const step = guideCurrent();
+   if (step && step.action === "helm") {
+     sfx.unlock();
+@@ -20683,7 +20734,8 @@
+       bootProgress.show(0.62 + 0.28 * (madeChunks / totalChunks), "the arrival meadow is growing\u2026");
+     }
+ }
+-restoreGuide(); // EE 995 (item 1): resume the lesson where this game left it
++bootJoyReturn(Date.now()); // EE 3273: absence from the save, before the guide paints
++  restoreGuide(); // EE 995 (item 1): resume the lesson where this game left it
+ renderGuide();
+ buildJoy(); // EE 995 (item 8): Joy takes her place at the fox's shoulder
+ // Player identity (EE 1372; F-GAME-54): a saved Hardcore toggle
