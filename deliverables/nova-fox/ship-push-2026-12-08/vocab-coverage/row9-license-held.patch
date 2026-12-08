@@ -1,0 +1,86 @@
+# SUGGESTION, FOR WILL'S SIGN-OFF
+# from Grok Bot (Grok/xAI lane)
+# Row 9 read-only display. Does not change flightUnlocked.
+# Apply from builds/demo345: patch -p0 < row9-license-held.patch
+--- economy.js
++++ economy.js
+@@ -264,6 +264,20 @@
+   return { ok: false, via: null };
+ }
+ 
++// SUGGESTION, FOR WILL'S SIGN-OFF. Row 9 time carrier, read-only.
++// Not a gate: flightUnlocked is not called from here and is not changed.
++// A stamp counts only when it is a unix millisecond at or after the EE
++// origin. purchaseClaimLine's third field is Date.now() when the game
++// writes it (game3.js). A grant fixture whose third field is 300 is not
++// an epoch and returns null. The written claim wins over local verification.
++export function licenseHeldSinceEE(rowTs, verifiedAt, originUnix, eeFromMs) {
++  const originMs = originUnix * 1000;
++  const legal = (ms) => Number.isFinite(+ms) && +ms >= originMs;
++  if (legal(rowTs)) return eeFromMs(+rowTs);
++  if (legal(verifiedAt)) return eeFromMs(+verifiedAt);
++  return null;
++}
++
+ // ---------- accrual: the drip, the spew, the generation skill -----------------
+ // Active play only — the glue decides what "active" means (tab
+ // visible, recent input) and passes whole seconds. Fractions carry
+--- game3.js
++++ game3.js
+@@ -12337,6 +12337,19 @@
+     : "You take the Star Lance in hand.", 1800);
+ }
+ 
++// SUGGESTION, FOR WILL'S SIGN-OFF. Read-only display for row 9.
++// The epoch is licenseHeldSinceEE (economy.js). A null result appends
++// nothing, so a fox with no legal stamp sees the shipped sentence.
++function licenseHeldEe() {
++  const row = Array.isArray(BACKEND.purchaseRows)
++    ? BACKEND.purchaseRows.find((r) => r && r.name === playerName) : null;
++  return licenseHeldSinceEE(
++    row ? row.ts : null,
++    eco && eco.entitlement ? eco.entitlement.verifiedAt : 0,
++    IDENTITY_EE_ORIGIN_UNIX,
++    currentEE);
++}
++
+ // EE 1034 (item 5), RE-RULED EE 1338 (Will, verbatim):
+ // "purchase unlocks flight". The predicate is economy.js
+ // flightUnlocked, bound to the entitlement surfaces that
+@@ -12364,9 +12377,11 @@
+   state.flying = true;
+   m5Seam(9, "ui", "accept"); // M5 (EE 2869) row 9: the gate answers ok - the key's ring (shipped accept semantics), on the grant, never on the press
+   state.fallFromY = null;
+-  toast(gate.via === "grant"
++  const heldEe = licenseHeldEe();
++  const held = heldEe ? ` License held since EE ${heldEe}.` : "";
++  toast((gate.via === "grant"
+     ? "Your name stands on the record — the sky is yours. Hold jump to rise; release to hover."
+-    : "Your key bought the sky too. Hold jump to rise; release to hover.", 3200);
++    : "Your key bought the sky too. Hold jump to rise; release to hover.") + held, 3200);
+ }
+ 
+ // ---------- the fight skills (EE 1037, item 4) --------------------------
+@@ -16332,9 +16347,11 @@
+       : "");
+   const st = document.getElementById("eco-status");
+   if (st) {
+-    st.textContent = isGenerator(eco)
++    const heldEe = licenseHeldEe();
++    const held = heldEe ? ` License held since EE ${heldEe}.` : "";
++    st.textContent = (isGenerator(eco)
+       ? `You are a generator (${eco.entitlement.source === "gift" ? "gifted in" : "unlocked with a Gumroad key"})${myNumber ? ` — № ${myNumber} on the written record` : " — your number lands when the shared map reads your claim back"}. Your play spews flux for the world and earns credits.${BACKEND.sessionPaid ? " The global server confirms your key for this session." : ""}`
+-      : "You play free — the whole launch world is yours. An unlock key (a $6 Gumroad purchase, or a friend's 100-credit gift) makes you a generator: your play earns credits, and your name joins the written record.";
++      : "You play free — the whole launch world is yours. An unlock key (a $6 Gumroad purchase, or a friend's 100-credit gift) makes you a generator: your play earns credits, and your name joins the written record.") + held;
+   }
+   const bal = document.getElementById("eco-balances");
+   if (bal) {
+@@ -16375,6 +16392,8 @@
+   } else {
+     acctHtml += `<div class="sub">${acct.name} — you play free, so no written ID has been issued yet. An unlock key (a purchase, or a friend's gift) makes you a generator: your ID — your number, your arrival epoch, and your home coordinate — is issued then and stands here.</div>`;
+   }
++  const heldEe = licenseHeldEe();
++  if (heldEe) acctHtml += `<div class="sub">License held since EE ${heldEe}.</div>`;
+   if (!homeSelectionOffered(identity, isGenerator(eco))) { el.innerHTML = acctHtml; return; }
+   const seps = [".", ".", "/", ".", ".", "/", ".", "."];
+   const inputs = identity.home.map((v, i) =>
