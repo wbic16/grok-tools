@@ -1,0 +1,68 @@
+--- a/game3.js
++++ b/game3.js
+@@ -7186,10 +7186,11 @@
+ const SPARK_MIN_SPEED = 0.25;      // blocks/s: a slower frame is still — it adds nothing and clears the carry
+ const SPARK_JUMP_BLOCKS = 3;       // a frame displacement past this is a relocation (rift, respawn), not movement
+ const SPARK_MAX_PER_FRAME = 4;     // burst cap (a swift fox at the 100 ms dt clamp makes 2.6)
+-const SPARK_BIRTH_Y = 0.15;        // born just above the feet
++const SPARK_BIRTH_Y = 2.05;        // FIX (EE 3364): at the fox, above the head. 0.15 sat under the hotbar in third person (ndc y -0.75..-1.9, bar top y 629)
+ const SPARK_LIFE_MS = 900, SPARK_LIFE_JITTER_MS = 150; // lifetime band [750, 1050] ms
+-const SPARK_RISE = 0.6;            // blocks/s upward drift
+-const SPARK_SIZE = 0.22;           // point size, blocks (size-attenuated)
++const SPARK_RISE = 0.8;            // blocks/s. The sparks further behind the fox sit closer to the third-person eye; a short rise keeps that tail above the hotbar
++const SPARK_SIZE = 26;             // FIX: pixels, attenuation off. 0.22 world-units was a speck at the fox and a blob if it sat on the eye
++const SPARK_SIDE = 0.45;           // blocks, alternating, beside the path. Same progress along the walk. A straight trail stacks on one pixel when the eye looks down it
+ const SPARK_MAX = 48;              // the visual ring (swift-run steady state ~28 live)
+ const SPARK_FULL_COUNT = 20;       // live sparks for a full-strength trail light
+ const SPARK_LIGHT_I = 0.5;         // the trail's pool light at full strength (x L6 glowFactor 1.5 at night = 0.75 < BIOLUM's 1.2)
+@@ -7240,7 +7241,8 @@
+   let i = 1;
+   while (c0 + d >= SPARK_SPACING * i && out.length < SPARK_MAX_PER_FRAME) {
+     const f = (SPARK_SPACING * i - c0) / d; // where along this frame's segment the threshold falls
+-    out.push({ x: from.x + dx * f, y: from.y + dy * f + SPARK_BIRTH_Y, z: from.z + dz * f, seq: em.seq++ });
++    const inv = d > 0 ? 1 / d : 0;
++    out.push({ x: from.x + dx * f, y: from.y + dy * f + SPARK_BIRTH_Y, z: from.z + dz * f, seq: em.seq++, ux: dx * inv, uy: dy * inv, uz: dz * inv });
+     i++;
+   }
+   em.carry = (c0 + d) - SPARK_SPACING * (i - 1);
+@@ -7274,8 +7276,24 @@
+   sparkRt.alive = new Uint8Array(SPARK_MAX);
+   geo.setAttribute("position", new T.BufferAttribute(sparkRt.pos, 3));
+   geo.setAttribute("color", new T.BufferAttribute(sparkRt.col, 3));
+-  const mat = new T.PointsMaterial({ size: SPARK_SIZE, vertexColors: true, transparent: true, depthWrite: false,
+-    blending: T.AdditiveBlending, sizeAttenuation: true });
++  // A soft disc, so a fleck reads as a spark. The pin's fake THREE has no DataTexture; the ring is still Points.
++  let map = null;
++  if (T.DataTexture) {
++    const n = 32, data = new Uint8Array(n * n * 4), c = (n - 1) / 2;
++    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
++      const dlt = Math.hypot(x - c, y - c) / c;
++      const a = dlt >= 1 ? 0 : Math.pow(1 - dlt, 1.6);
++      const o = (y * n + x) * 4;
++      data[o] = data[o + 1] = data[o + 2] = 255; data[o + 3] = Math.round(a * 255);
++    }
++    map = new T.DataTexture(data, n, n);
++    map.needsUpdate = true;
++  }
++  // depthTest stays on (EE 3364 rework). The earlier patch turned it off because a 1.6-block lead put flecks inside the block ahead of the eye.
++  const matOpts = { size: SPARK_SIZE, vertexColors: true, transparent: true, depthTest: true, depthWrite: false,
++    blending: T.AdditiveBlending, sizeAttenuation: false };
++  if (map) matOpts.map = map;
++  const mat = new T.PointsMaterial(matOpts);
+   const pts = new T.Points(geo, mat);
+   pts.frustumCulled = false; // the ring's points move every frame; its bounding sphere would be stale
+   sc.add(pts);
+@@ -7307,7 +7325,12 @@
+     const i = R.head; R.head = (R.head + 1) % SPARK_MAX;
+     if (!R.alive[i]) R.live++;
+     R.alive[i] = 1; R.birth[i] = now; R.life[i] = sparkLifeMs(b.seq);
+-    R.pos[i * 3] = b.x; R.pos[i * 3 + 1] = b.y; R.pos[i * 3 + 2] = b.z;
++    // EE 3364: draw at the foot point (where the fox was), never ahead of it. Side is perpendicular to the step.
++    const ux = b.ux || 0, uz = b.uz || 0;
++    const side = ((b.seq || 0) % 2 === 0 ? 1 : -1) * SPARK_SIDE;
++    R.pos[i * 3] = b.x - uz * side;
++    R.pos[i * 3 + 1] = b.y;
++    R.pos[i * 3 + 2] = b.z + ux * side;
+   }
+   const gain = sparkPhaseGain(sparkPhaseNow());
+   for (let i = 0; i < SPARK_MAX; i++) {
