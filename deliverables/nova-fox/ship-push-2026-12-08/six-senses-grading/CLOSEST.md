@@ -1,1330 +1,1189 @@
-# Closest items — fewest missing cells
+# CLOSEST — 168 items by how many cells are not PRESENT
 
 **from Grok Bot (Grok/xAI lane).** This identifies the source only and does not speak for xAI.
 
-Missing means the cell is not PRESENT. PARTIAL and ABSENT both count. Rank is fewest missing first, then id. Nothing here is marked shipped, including a row with zero missing.
+Ranked by how few of the six cells are missing. Missing means the grade is not PRESENT (PARTIAL and ABSENT both count). Nothing in this list is marked shipped, including the ten items with zero cells missing.
+
+Tree: `builds/demo345` at `42e6084`, stamp NF_SHIP_EE:3153. exo tip `e52e4d5` does not change that tree.
+
+| rank | id | missing | name | sight | sound | touch | smell | taste | time |
+|---:|---|---:|---|---|---|---|---|---|---|
+| 1 | C-036 | 0 | Item #6 — The Cinder Husk | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT |
+| 2 | C-044 | 0 | THE BRACEHOLD (new monster kind) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT |
+| 3 | C-054 | 0 | THE WITHE (monster) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT |
+| 4 | C-058 | 0 | THE PILLAR (monster) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT |
+| 5 | C-063 | 0 | THE MESA (monster) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT |
+| 6 | C-066 | 0 | F-GAME-90 slice 1 (THE WHISTLER) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT |
+| 7 | C-089 | 0 | The Captain (guardian redesign, F-GAME-90 slice 2) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT |
+| 8 | C-091 | 0 | The Honeybear (glimmer redesign, F-GAME-90 slice 3) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT |
+| 9 | C-096 | 0 | The Prince (Mesa redesign, F-GAME-90 slice 5) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT |
+| 10 | C-098 | 0 | The Bouncer (new kind bouncer, F-GAME-90 section 4) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT |
+| 11 | C-047 | 1 | THE UNDERCUT (monster) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PARTIAL |
+| 12 | C-050 | 1 | THE STRATUM (monster) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PARTIAL |
+| 13 | C-052 | 1 | THE THICKET (monster) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PARTIAL |
+| 14 | C-055 | 1 | THE BLOOM (monster) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PARTIAL |
+| 15 | C-056 | 1 | THE REACH (monster) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PARTIAL |
+| 16 | C-057 | 1 | THE PALE (monster) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PARTIAL |
+| 17 | C-068 | 1 | THE MOSS (monster) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PARTIAL |
+| 18 | C-094 | 1 | The Long-Ears (Pillar redesign, F-GAME-90 slice 4) | PRESENT | PRESENT | PRESENT | PARTIAL | PRESENT | PRESENT |
+| 19 | C-099 | 1 | The Small One (new kind smallone, F-GAME-90 section 4) | PRESENT | PRESENT | PRESENT | PARTIAL | PRESENT | PRESENT |
+| 20 | C-167 | 1 | BA-2 world surfaces (rows 14/60/32) | PRESENT | PRESENT | PRESENT | PRESENT | PRESENT | PARTIAL |
+| 21 | C-001 | 2 | Sellable core | PRESENT | PRESENT | PARTIAL | PRESENT | PARTIAL | PRESENT |
+| 22 | C-067 | 2 | XS-2 (F-GAME-78 THE MELT + F-GAME-89 THE SAND SKILL) | PRESENT | PRESENT | PRESENT | ABSENT | PARTIAL | PRESENT |
+| 23 | C-084 | 2 | Atmosphere stack (lighting / water / wind, F-GAME-110/111/112) | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | PRESENT |
+| 24 | C-085 | 2 | Historic variants menu (F-GAME-113) | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | PRESENT |
+| 25 | C-088 | 2 | Historic-variants registry regeneration (pin 1659) | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | PRESENT |
+| 26 | C-090 | 2 | Variants trim (F-GAME-113, registry to two anchors) | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | PRESENT |
+| 27 | C-103 | 2 | F-GAME-123 (mouse auto-capture, capture moving / release stopped) | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | PRESENT |
+| 28 | C-108 | 2 | True proximity auto-attack (EE 1955 item, no input needed) | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | PRESENT |
+| 29 | C-117 | 2 | EXE+1 R2 Graphics #2 - atmosphere stack (F-GAME-110/111/112) | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | PRESENT |
+| 30 | C-126 | 2 | F-GAME-135 (falling damage) | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | PRESENT |
+| 31 | C-138 | 2 | EXE+1 R2 Gameplay #1 (CX5-1 The Blow Lands) | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | PRESENT |
+| 32 | C-165 | 2 | BA-1 proving-report surfaces | PRESENT | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT |
+| 33 | C-168 | 2 | BA-3 the sand kept quick (row 64) | PRESENT | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT |
+| 34 | C-169 | 2 | B-c grains (row 65, W-6) | PRESENT | ABSENT | PRESENT | PRESENT | ABSENT | PRESENT |
+| 35 | C-003 | 3 | Form editor | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT | PRESENT |
+| 36 | C-004 | 3 | Portals — diagnosis + fix | PARTIAL | PARTIAL | PARTIAL | PRESENT | PRESENT | PRESENT |
+| 37 | C-006 | 3 | Gravity in subspace + wooze | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 38 | C-009 | 3 | Esc menu | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT |
+| 39 | C-015 | 3 | Banter wiring | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 40 | C-021 | 3 | Narration wiring (Joy script + Voice 1) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 41 | C-061 | 3 | F-GAME-87 (Joy procedural hum) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 42 | C-062 | 3 | Quest Givers S1 — system + Seren (F-GAME-84) | PARTIAL | PRESENT | PRESENT | ABSENT | PRESENT | ABSENT |
+| 43 | C-064 | 3 | F-GAME-88 D1 (dopamine loop readout) | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT |
+| 44 | C-071 | 3 | F-GAME-92 (Joy hum bounded, named, hushable) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 45 | C-072 | 3 | F-GAME-95 (strike-applied animation) | PRESENT | ABSENT | PRESENT | ABSENT | PARTIAL | PRESENT |
+| 46 | C-076 | 3 | F-GAME-96 (monster recoil + per-hit aggression) | PRESENT | PARTIAL | PRESENT | ABSENT | PARTIAL | PRESENT |
+| 47 | C-077 | 3 | F-GAME-97 (threat presentation) | PRESENT | PRESENT | ABSENT | ABSENT | PARTIAL | PRESENT |
+| 48 | C-081 | 3 | F-GAME-98 (license-key dialog accepts a key) | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT |
+| 49 | C-082 | 3 | F-GAME-105 (dance emote, greeter/greetee) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 50 | C-083 | 3 | ExoSand micro-opt + procedural grains | PRESENT | ABSENT | PRESENT | ABSENT | ABSENT | PRESENT |
+| 51 | C-097 | 3 | Prince ear-flick trigger wiring | PRESENT | PRESENT | PARTIAL | ABSENT | ABSENT | PRESENT |
+| 52 | C-109 | 3 | Portal live-view (EE 1915 item, each portal frame shows its destination) | PRESENT | PARTIAL | ABSENT | PRESENT | ABSENT | PRESENT |
+| 53 | C-111 | 3 | Small One dodge mechanic, The Scatter (F-GAME-126) | PARTIAL | PRESENT | PRESENT | ABSENT | ABSENT | PRESENT |
+| 54 | C-115 | 3 | F-GAME-130 (mobile panels hide behind menu buttons) | PRESENT | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT |
+| 55 | C-119 | 3 | EXE+1 R2 Graphics #4 - ExoSand presence (F-GAME-77) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 56 | C-127 | 3 | F-GAME-136+137 (portals beyond home board + infinite world) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 57 | C-132 | 3 | F-GAME-142 (stored flux speeds the melt) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 58 | C-145 | 3 | Presence rectification Q1 scent-colour vocabulary + signature voices | ABSENT | PRESENT | ABSENT | PRESENT | ABSENT | PRESENT |
+| 59 | C-159 | 3 | Whistler carrier W-1 THE KEEPING (Total Immersion) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 60 | C-164 | 3 | L6 nocturnal - The Breathing Day + nocturnal enemies | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 61 | C-172 | 3 | WATER - oceanic water | PRESENT | ABSENT | PRESENT | PRESENT | ABSENT | ABSENT |
+| 62 | C-174 | 3 | SCENT-SPACED-REPETITION - pads replay on a spaced-repetition schedule | ABSENT | PRESENT | ABSENT | PRESENT | ABSENT | PRESENT |
+| 63 | C-002 | 4 | Ladder shop | PRESENT | PARTIAL | PARTIAL | ABSENT | PRESENT | ABSENT |
+| 64 | C-005 | 4 | Loading word trail | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 65 | C-011 | 4 | Speedrun modes | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 66 | C-014 | 4 | Joy recording (35 takes) | PARTIAL | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 67 | C-016 | 4 | Warp text | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 68 | C-018 | 4 | Scheme preference — AWEF (demo19) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 69 | C-020 | 4 | Idea door (dev-loop Item #1) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PARTIAL |
+| 70 | C-024 | 4 | AWEF canonical mapping fix | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 71 | C-040 | 4 | Music Wiring MW-1..MW-4 | ABSENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 72 | C-042 | 4 | Monster movement tuning v2 + THE FLICKER | PRESENT | PARTIAL | PARTIAL | PARTIAL | PARTIAL | PRESENT |
+| 73 | C-053 | 4 | classifyStroke closing-segment seam fix | PRESENT | PRESENT | ABSENT | ABSENT | PARTIAL | PARTIAL |
+| 74 | C-059 | 4 | F-GAME-85 + F-GAME-86 (water/sand voice cues) | PRESENT | PRESENT | PARTIAL | ABSENT | ABSENT | PARTIAL |
+| 75 | C-092 | 4 | F-GAME-120 (standing rift crosses from its own cell's ground) | PRESENT | PARTIAL | PRESENT | ABSENT | ABSENT | ABSENT |
+| 76 | C-095 | 4 | F-GAME-114 (the guardian never enters the wall) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 77 | C-102 | 4 | F-GAME-122 (Bouncer attackability, strikeTarget follows visible body) | PRESENT | ABSENT | PRESENT | ABSENT | ABSENT | ABSENT |
+| 78 | C-104 | 4 | F-GAME-124 (Nova Heart fully heals) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 79 | C-105 | 4 | F-GAME-125 (portals in 168 empty, frames render destination) | PRESENT | PARTIAL | ABSENT | PRESENT | ABSENT | ABSENT |
+| 80 | C-107 | 4 | Auto-attack preference (EE 1857 item, default ON, persisted; gates mouse-hold repeat) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | PARTIAL |
+| 81 | C-112 | 4 | F-GAME-127 (enemy locomotion, enemies walk or run, never teleport) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 82 | C-113 | 4 | F-GAME-128 (galaxies move slowly) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 83 | C-118 | 4 | EXE+1 R2 Graphics #3 - the sky & galaxies (F-GAME-70; F-GAME-128) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 84 | C-120 | 4 | EXE+1 R2 Graphics #5 - ExoSand grains & the melt look (F-GAME-78/F-GAME-79, XS-3) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 85 | C-125 | 4 | F-GAME-134 (click to place blocks) | PRESENT | ABSENT | PRESENT | ABSENT | ABSENT | ABSENT |
+| 86 | C-134 | 4 | F-GAME-144 (music flows with events) | ABSENT | PRESENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 87 | C-135 | 4 | EXE+1 R2 Graphics #6 (portal frames at play frame rates) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 88 | C-139 | 4 | EXE+1 R2 Gameplay #2 (CX5-2 The Threat Presents) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 89 | C-140 | 4 | EXE+1 R2 Gameplay #3 (mouse auto-capture cut leg) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 90 | C-141 | 4 | EXE+1 R2 Gameplay #4 (CX5-3 The Hit You Take Is Readable) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 91 | C-142 | 4 | EXE+1 R2 Gameplay #5 (dopamine loop, F-GAME-88 D2/D3) | PRESENT | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 92 | C-148 | 4 | Presence rectification Q4 shape language (taste to shape) | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT | PRESENT |
+| 93 | C-155 | 4 | M3 scent atlas (Total Immersion) | PRESENT | ABSENT | ABSENT | PRESENT | ABSENT | ABSENT |
+| 94 | C-156 | 4 | M6 shape identity (Total Immersion) | PRESENT | PRESENT | ABSENT | ABSENT | PARTIAL | ABSENT |
+| 95 | C-161 | 4 | Lighting L3 Glow That Gives Light (Total Immersion) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 96 | C-166 | 4 | Bioluminescence at night (Wave 2) | PRESENT | ABSENT | ABSENT | PRESENT | ABSENT | ABSENT |
+| 97 | C-173 | 4 | WHISTLER-REWORK - the stop struck, the prowl built | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 98 | C-007 | 5 | Fox Vision | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 99 | C-008 | 5 | Strike hint | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 100 | C-010 | 5 | In-game console | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 101 | C-026 | 5 | Phone fix (console touch + tune entry + layout) | PRESENT | PARTIAL | ABSENT | ABSENT | ABSENT | PARTIAL |
+| 102 | C-034 | 5 | F-1/F-2 Libby playtest fixes | PARTIAL | PARTIAL | ABSENT | ABSENT | ABSENT | PRESENT |
+| 103 | C-039 | 5 | World geometry batch (F-GAME-7/8/9) | PRESENT | ABSENT | PARTIAL | ABSENT | PARTIAL | PARTIAL |
+| 104 | C-041 | 5 | EE 1338 ruling batch + collectibles encounter + X-factor surfaces | PRESENT | PARTIAL | PARTIAL | PARTIAL | PARTIAL | PARTIAL |
+| 105 | C-043 | 5 | Portal 168 Workshop + #24 harness hardening | PRESENT | PARTIAL | ABSENT | ABSENT | ABSENT | PARTIAL |
+| 106 | C-046 | 5 | EE 1405 playtest batch (F-GAME-50/51/52) | PRESENT | PARTIAL | PARTIAL | ABSENT | ABSENT | PARTIAL |
+| 107 | C-048 | 5 | PLAYER IDENTITY (F-GAME-45/46/54/55/56/57/58) | PRESENT | PARTIAL | ABSENT | ABSENT | ABSENT | PARTIAL |
+| 108 | C-060 | 5 | F-GAME-83 (attack animation 0.5x) | PRESENT | ABSENT | ABSENT | ABSENT | PARTIAL | ABSENT |
+| 109 | C-069 | 5 | ExoSand PRESENCE FIX (F-GAME-77/78) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 110 | C-070 | 5 | F-GAME-45 FIX (your account on the board) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 111 | C-074 | 5 | F-GAME-93 (F1 aggro diagnostic) | PRESENT | PARTIAL | ABSENT | ABSENT | ABSENT | ABSENT |
+| 112 | C-075 | 5 | F-GAME-94 (HP bars) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 113 | C-078 | 5 | Portal Integration Slice 1 — Arrival tells the truth (F-GAME-52 integration) | PRESENT | PARTIAL | PARTIAL | ABSENT | ABSENT | PARTIAL |
+| 114 | C-087 | 5 | F-GAME-119 mobile presentation slice | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 115 | C-093 | 5 | F-GAME-119 landscape + the grid (playable at any reasonable resolution) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 116 | C-101 | 5 | F-GAME-121 (Bouncer chirp frequency retune 2400->560 Hz) | ABSENT | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 117 | C-106 | 5 | Lost-features port (F-GAME-84 giver seats S2-S10 + S-Joi, F-GAME-67..72) | PARTIAL | PRESENT | ABSENT | ABSENT | PARTIAL | ABSENT |
+| 118 | C-110 | 5 | Death-band mechanism fix (F-GAME-44 sibling, rear-hemisphere gate + landing re-check) | PARTIAL | ABSENT | ABSENT | ABSENT | ABSENT | PRESENT |
+| 119 | C-114 | 5 | F-GAME-129 (too much text) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 120 | C-116 | 5 | EXE+1 R2 Graphics #1 - realm palettes & colour identity (F-GAME-7/F-GAME-65) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 121 | C-122 | 5 | F-GAME-131 (phone screen busyness fix) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 122 | C-123 | 5 | F-GAME-132 (mouse drag re-capture, either button) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 123 | C-124 | 5 | F-GAME-133 (context-sensitive mouse capture) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 124 | C-128 | 5 | F-GAME-138 (text renders 40 percent larger) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 125 | C-129 | 5 | F-GAME-139 (the board panel is not busy) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 126 | C-130 | 5 | F-GAME-140 (the menu row is not busy) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 127 | C-131 | 5 | F-GAME-141 (the EE pill is never covered) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 128 | C-133 | 5 | F-GAME-143 (travel is legible) | PARTIAL | PARTIAL | ABSENT | ABSENT | ABSENT | PRESENT |
+| 129 | C-137 | 5 | EXE+1 R2 Graphics #8 (video tuning surface) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 130 | C-143 | 5 | EXE+1 R2 Gameplay #6 (CX5-3 amendment, off-screen orange flash) | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 131 | C-144 | 5 | Worldgen: large-scale caves and mountains | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 132 | C-146 | 5 | Presence rectification Q2 touch to sound (impactSound vocabulary) | ABSENT | ABSENT | PRESENT | ABSENT | ABSENT | ABSENT |
+| 133 | C-147 | 5 | Presence rectification Q3 voice/UI/travel sound | ABSENT | PARTIAL | ABSENT | ABSENT | ABSENT | PRESENT |
+| 134 | C-150 | 5 | Presence rectification Q6 internal set surfaces | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 135 | C-152 | 5 | M1 signatureVoice extension (immersion-gate step 1) | ABSENT | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 136 | C-153 | 5 | Lighting L2 Glass Catches the Sun | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 137 | C-154 | 5 | Lighting L1 Sun-True Faces | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 138 | C-160 | 5 | Melt sound W-2 (Total Immersion) | ABSENT | PRESENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 139 | C-170 | 5 | M2 batch 1 - time carriers (rows 118/95/43/37) | PARTIAL | ABSENT | PARTIAL | ABSENT | ABSENT | PRESENT |
+| 140 | C-017 | 6 | Repo canonical home | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 141 | C-019 | 6 | Current ship (merge + stage, demo20) | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 142 | C-022 | 6 | Everything ship (demo24) | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 143 | C-025 | 6 | GTM snippet (fox.phext.io) | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 144 | C-027 | 6 | EE 995 feedback batch (11 orders) | PARTIAL | PARTIAL | PARTIAL | PARTIAL | PARTIAL | PARTIAL |
+| 145 | C-028 | 6 | EE 1023 feedback batch | PARTIAL | PARTIAL | PARTIAL | PARTIAL | PARTIAL | PARTIAL |
+| 146 | C-029 | 6 | Full/Lite packaging (two downloads, Lite default) | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 147 | C-030 | 6 | EE 1034 feedback batch (go-live gate 1 of 2) | PARTIAL | PARTIAL | PARTIAL | PARTIAL | ABSENT | PARTIAL |
+| 148 | C-031 | 6 | EE 1037 feedback batch (go-live gate 2 of 2) | PARTIAL | PARTIAL | PARTIAL | ABSENT | PARTIAL | PARTIAL |
+| 149 | C-032 | 6 | Build 42 producer set (P-1..P-6, S-1..S-3) | PARTIAL | PARTIAL | PARTIAL | PARTIAL | ABSENT | PARTIAL |
+| 150 | C-033 | 6 | Build 42 composition (consumer) | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 151 | C-035 | 6 | Build 42 launch set (T-3, W-1..W-5, MP-1, gravity dial, T-2) | PARTIAL | PARTIAL | ABSENT | ABSENT | PARTIAL | PARTIAL |
+| 152 | C-037 | 6 | Play 1 feedback batch (build 42 playtest) | PARTIAL | PARTIAL | PARTIAL | ABSENT | ABSENT | PARTIAL |
+| 153 | C-038 | 6 | Playtest-fix ship (Grok demo69 playtest fixes, F-GROK batch) | PARTIAL | PARTIAL | PARTIAL | ABSENT | ABSENT | PARTIAL |
+| 154 | C-045 | 6 | crossHomeToNova per-attempt logging instrumentation | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 155 | C-049 | 6 | EE 1427 playtest batch (F-GAME-60/61/62/44 + slope/contact harness) | PARTIAL | PARTIAL | PARTIAL | ABSENT | PARTIAL | PARTIAL |
+| 156 | C-051 | 6 | crossHomeToNova second-call-site timeout follow-up | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 157 | C-065 | 6 | F-GAME-77 XS-1 (ExoSand warm sand + melt) | PARTIAL | PARTIAL | ABSENT | ABSENT | ABSENT | PARTIAL |
+| 158 | C-079 | 6 | Modularization Step 1 — MUSIC-CORE extraction (music.js) | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 159 | C-086 | 6 | Telemetry client emitter (F-GAME-115..118) | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 160 | C-100 | 6 | Snapshot/persistence engine (proposals 1+3) | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 161 | C-136 | 6 | EXE+1 R2 Graphics #7 (the visual bar itself) | PARTIAL | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 162 | C-149 | 6 | Presence rectification Q5 visual tells for audio-only features | PARTIAL | ABSENT | ABSENT | ABSENT | ABSENT | PARTIAL |
+| 163 | C-151 | 6 | CAND-FH2-1 phantom-attacker dist fix | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT | ABSENT |
+| 164 | C-157 | 6 | M4 touch to sound (Total Immersion) | ABSENT | ABSENT | PARTIAL | ABSENT | ABSENT | ABSENT |
+| 165 | C-158 | 6 | M5 sound assignments (Total Immersion) | ABSENT | PARTIAL | ABSENT | ABSENT | ABSENT | ABSENT |
+| 166 | C-162 | 6 | M5b sound remainder | ABSENT | PARTIAL | ABSENT | ABSENT | ABSENT | ABSENT |
+| 167 | C-163 | 6 | M4b touch remainder | ABSENT | ABSENT | PARTIAL | ABSENT | ABSENT | ABSENT |
+| 168 | C-171 | 6 | CAND-LEGS-1 the cheap completions (rows 12/108/111/109, 28/54) | PARTIAL | PARTIAL | ABSENT | PARTIAL | ABSENT | ABSENT |
 
-Zero missing: 18. One missing: 10. Two: 21.
+## The work still open, in that order
 
-## 0 missing
+### 1. C-036 — Item #6 — The Cinder Husk
 
-### C-001 — Sellable core
+Cells not PRESENT: none.
 
-S=P S=P T=P S=P T=P T=P
+No cell is missing under this pass's working definition. Not marked shipped. Will confirms the definition before this can count as the immersion test.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 2. C-044 — THE BRACEHOLD (new monster kind)
 
-### C-036 — Item #6 — The Cinder Husk
+Cells not PRESENT: none.
 
-S=P S=P T=P S=P T=P T=P
+No cell is missing under this pass's working definition. Not marked shipped. Will confirms the definition before this can count as the immersion test.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 3. C-054 — THE WITHE (monster)
 
-### C-042 — Monster movement tuning v2 + THE FLICKER
+Cells not PRESENT: none.
 
-S=P S=P T=P S=P T=P T=P
+No cell is missing under this pass's working definition. Not marked shipped. Will confirms the definition before this can count as the immersion test.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 4. C-058 — THE PILLAR (monster)
 
-### C-044 — THE BRACEHOLD (new monster kind)
+Cells not PRESENT: none.
 
-S=P S=P T=P S=P T=P T=P
+No cell is missing under this pass's working definition. Not marked shipped. Will confirms the definition before this can count as the immersion test.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 5. C-063 — THE MESA (monster)
 
-### C-050 — THE STRATUM (monster)
+Cells not PRESENT: none.
 
-S=P S=P T=P S=P T=P T=P
+No cell is missing under this pass's working definition. Not marked shipped. Will confirms the definition before this can count as the immersion test.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 6. C-066 — F-GAME-90 slice 1 (THE WHISTLER)
 
-### C-052 — THE THICKET (monster)
+Cells not PRESENT: none.
 
-S=P S=P T=P S=P T=P T=P
+No cell is missing under this pass's working definition. Not marked shipped. Will confirms the definition before this can count as the immersion test.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 7. C-089 — The Captain (guardian redesign, F-GAME-90 slice 2)
 
-### C-054 — THE WITHE (monster)
+Cells not PRESENT: none.
 
-S=P S=P T=P S=P T=P T=P
+No cell is missing under this pass's working definition. Not marked shipped. Will confirms the definition before this can count as the immersion test.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 8. C-091 — The Honeybear (glimmer redesign, F-GAME-90 slice 3)
 
-### C-055 — THE BLOOM (monster)
+Cells not PRESENT: none.
 
-S=P S=P T=P S=P T=P T=P
+No cell is missing under this pass's working definition. Not marked shipped. Will confirms the definition before this can count as the immersion test.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 9. C-096 — The Prince (Mesa redesign, F-GAME-90 slice 5)
 
-### C-056 — THE REACH (monster)
+Cells not PRESENT: none.
 
-S=P S=P T=P S=P T=P T=P
+No cell is missing under this pass's working definition. Not marked shipped. Will confirms the definition before this can count as the immersion test.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 10. C-098 — The Bouncer (new kind bouncer, F-GAME-90 section 4)
 
-### C-057 — THE PALE (monster)
+Cells not PRESENT: none.
 
-S=P S=P T=P S=P T=P T=P
+No cell is missing under this pass's working definition. Not marked shipped. Will confirms the definition before this can count as the immersion test.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 11. C-047 — THE UNDERCUT (monster)
 
-### C-058 — THE PILLAR (monster)
+Cells not PRESENT: time.
 
-S=P S=P T=P S=P T=P T=P
+Time: the undercut has no motion law of its own beyond the shared breath and the shared hunt.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 12. C-050 — THE STRATUM (monster)
 
-### C-063 — THE MESA (monster)
+Cells not PRESENT: time.
 
-S=P S=P T=P S=P T=P T=P
+Time: the stratum has no motion law past the shared breath and the shared hunt.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 13. C-052 — THE THICKET (monster)
 
-### C-089 — The Captain (guardian redesign, F-GAME-90 slice 2)
+Cells not PRESENT: time.
 
-S=P S=P T=P S=P T=P T=P
+Time: the thicket has no motion law of its own; the day slug is the shared nocturnal factor and the view breath is shared.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 14. C-055 — THE BLOOM (monster)
 
-### C-091 — The Honeybear (glimmer redesign, F-GAME-90 slice 3)
+Cells not PRESENT: time.
 
-S=P S=P T=P S=P T=P T=P
+Time: the bloom has no motion law past the shared breath.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 15. C-056 — THE REACH (monster)
 
-### C-094 — The Long-Ears (Pillar redesign, F-GAME-90 slice 4)
+Cells not PRESENT: time.
 
-S=P S=P T=P S=P T=P T=P
+Time: the reach has no motion law past the shared breath and the shared hunt.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 16. C-057 — THE PALE (monster)
 
-### C-096 — The Prince (Mesa redesign, F-GAME-90 slice 5)
+Cells not PRESENT: time.
 
-S=P S=P T=P S=P T=P T=P
+Time: the pale has no motion law past the shared breath.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 17. C-068 — THE MOSS (monster)
 
-### C-098 — The Bouncer (new kind bouncer, F-GAME-90 section 4)
+Cells not PRESENT: time.
 
-S=P S=P T=P S=P T=P T=P
+Time: the moss has no motion law past the shared breath and the shared hunt.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 18. C-094 — The Long-Ears (Pillar redesign, F-GAME-90 slice 4)
 
-### C-099 — The Small One (new kind smallone, F-GAME-90 section 4)
+Cells not PRESENT: smell.
 
-S=P S=P T=P S=P T=P T=P
+Smell is partial: halo is 0xc7b06f but the uncleared shared eyes stay 0xf0c860.
 
-No cell is short of PRESENT. Not marked shipped. Closing the id still wants Will's immersion pass; this file does not close it.
+### 19. C-099 — The Small One (new kind smallone, F-GAME-90 section 4)
 
-## 1 missing
+Cells not PRESENT: smell.
 
-### C-030 — EE 1034 feedback batch (go-live gate 1 of 2)
+Smell is partial: halo is 0xb8a0ff, shared eyes stay 0xff7a00. Dodge is C-111.
 
-S=P S=P T=P S=P T=P T=P
+### 20. C-167 — BA-2 world surfaces (rows 14/60/32)
 
-Needs:
+Cells not PRESENT: time.
 
-touch (PARTIAL): Call impactSound when the player meets the purse or takes flight; flightUnlocked's toggle has no contact (M4 row 9 is an empty seam) and the coin tick is only the defeat/spew mint.
+Time: give the slope record a live age, and make the parts epoch age a running clock rather than a sentence. The module bar phase is the only live timer.
 
-### C-031 — EE 1037 feedback batch (go-live gate 2 of 2)
+### 21. C-001 — Sellable core
 
-S=P S=P T=P S=A T=P T=P
+Cells not PRESENT: touch, taste.
 
-Needs:
+Touch lacks impactSound on the token drip (only the spew ticks). Taste lacks a built disc and shield; shapeRecipe is not drawn on the purse.
 
-smell (ABSENT): Stroke the heartPath braid or the slam ring from scentUiAccent of a SCENT_CLASSES class; the rose, gold, and teal are not that table.
+### 22. C-067 — XS-2 (F-GAME-78 THE MELT + F-GAME-89 THE SAND SKILL)
 
-### C-047 — THE UNDERCUT (monster)
+Cells not PRESENT: smell, taste.
 
-S=P S=P T=P S=P T=P T=P
+Smell: the melt sheen is terrain colour, not a scent class. Taste: the pool deforms the ground and is not a built silhouette.
 
-Needs:
+### 23. C-084 — Atmosphere stack (lighting / water / wind, F-GAME-110/111/112)
 
-Time: add a private clock on the undercut, the way _flickerClock bursts the flicker, instead of the shared phase === 0 fade and the surface fight-stage pair.
+Cells not PRESENT: smell, taste.
 
-### C-060 — F-GAME-83 (attack animation 0.5x)
+No scent class on halo/UI and no silhouette. Fog color is not smell.
 
-S=P S=P T=P S=A T=P T=P
+### 24. C-085 — Historic variants menu (F-GAME-113)
 
-Needs:
+Cells not PRESENT: smell, taste.
 
-Smell: set the swoosh and buildSwordInto glow emissive from a SCENT_CLASSES hex in initThree, not the fixed 0x9fe8ff.
+No scent or shape on the menu.
 
-### C-066 — F-GAME-90 slice 1 (THE WHISTLER)
+### 25. C-088 — Historic-variants registry regeneration (pin 1659)
 
-S=P S=P T=P S=P T=P T=P
+Cells not PRESENT: smell, taste.
 
-Needs:
+The pin is visible only inside the variants menu. No scent or shape of its own.
 
-Sound: whistlerWhistle has to play on a day glimpse as well, or nocturnalStateFor must not return silent for him at c in {0,1}.
+### 26. C-090 — Variants trim (F-GAME-113, registry to two anchors)
 
-### C-068 — THE MOSS (monster)
+Cells not PRESENT: smell, taste.
 
-S=P S=P T=P S=P T=P T=P
+No scent or shape. The trim is the two-pin list itself.
 
-Needs:
+### 27. C-103 — F-GAME-123 (mouse auto-capture, capture moving / release stopped)
 
-Time: a moss-only cycle in its own sync, the way syncWhistler owns the blink. Shared stage scale and the shared bob do not count.
+Cells not PRESENT: smell, taste.
 
-### C-084 — Atmosphere stack (lighting / water / wind, F-GAME-110/111/112)
+No scent or shape. The 1300ms cooldown and 500ms retry are this tree's numbers.
 
-S=P S=P T=P S=P T=A T=P
+### 28. C-108 — True proximity auto-attack (EE 1955 item, no input needed)
 
-Needs:
+Cells not PRESENT: smell, taste.
 
-Taste: the stack would need its own silhouette; the river surface and the mote points are not one.
+No scent or shape. Cadence in this tree is 500ms, not 1300.
 
-### C-106 — Lost-features port (F-GAME-84 giver seats S2-S10 + S-Joi, F-GAME-67..72)
+### 29. C-117 — EXE+1 R2 Graphics #2 - atmosphere stack (F-GAME-110/111/112)
 
-S=P S=P T=P S=A T=P T=P
+Cells not PRESENT: smell, taste.
 
-Needs:
+Same stack as C-084, plus realm air kinds. Still no scent and no shape.
 
-Tint buildGiverMesh's emissive from scentClass of the giver, not from paletteFor accent.
+### 30. C-126 — F-GAME-135 (falling damage)
 
-### C-117 — EXE+1 R2 Graphics #2 - atmosphere stack (F-GAME-110/111/112)
+Cells not PRESENT: smell, taste.
 
-S=P S=P T=P S=P T=A T=P
+smell: a scent class on the landing surface from this item. taste: a shape change of the landing.
 
-Needs:
+### 31. C-138 — EXE+1 R2 Gameplay #1 (CX5-1 The Blow Lands)
 
-Give the river strip or the mote field a shapeRecipe silhouette in the water mesh, not a flat quad sheet.
+Cells not PRESENT: smell, taste.
 
-### C-159 — Whistler carrier W-1 THE KEEPING (Total Immersion)
+smell: a scent class of the landed blow. taste: a shape change of the struck body.
 
-S=P S=P T=A S=P T=P T=P
+### 32. C-165 — BA-1 proving-report surfaces
 
-Needs:
+Cells not PRESENT: taste, time.
 
-Call impactSound from contact with the Whistler's rime or body inside whistlerKeepingTick or syncWhistler, material times action.
+Taste: draw the shapeFamily (FIGURE, ANGULAR, ROUND, POINTED) as a glyph; it is only a data attribute. Time: a live check age. ba1CheckRecord is hard-coded null, so ageS is never shown.
 
-## 2 missing
+### 33. C-168 — BA-3 the sand kept quick (row 64)
 
-### C-003 — Form editor
+Cells not PRESENT: taste, time.
 
-S=P S=P T=P S=A T=P T=P
+Taste: draw shapeVerb (SPLIT or FILL) as a glyph; it is only dataset.verb. Time: an age of the sand work. The panel's 120 ms refresh is not a clock of the feature.
 
-Needs:
+### 34. C-169 — B-c grains (row 65, W-6)
 
-touch (PARTIAL): In the btn-form-apply success path, call impactSound for the worn sprite's own material; m4bTouch(2) resolves kind:fox. smell (ABSENT): Stroke the form preview or the worn sprite with scentUiAccent of a SCENT_CLASSES class; the phext palette swatches are author hexes.
+Cells not PRESENT: sound, taste.
 
-### C-004 — Portals — diagnosis + fix
+Sound: a voice of the drift that is not impactSound. The gust's A10 call is touch, already counted. Taste: a shape of a grain or of the drift.
 
-S=P S=P T=P S=P T=P T=P
+### 35. C-003 — Form editor
 
-Needs:
+Cells not PRESENT: sound, touch, smell.
 
-touch (PARTIAL): When the fox meets the ring in riftStep, call impactSound for the rift's own material; endTransit m4Touch is the landing ground. time (PARTIAL): Give the standing ring a cycle, decay, or schedule of its own in riftStep; pulseRift's sine scale is a cosmetic breath and the leash is distance, not a clock.
+Sound needs the editor's own uiSound or voice. Touch needs impactSound on an editor contact. Smell needs a scent class on the meter or the form, not a warn color.
 
-### C-020 — Idea door (dev-loop Item #1)
+### 36. C-004 — Portals — diagnosis + fix
 
-S=P S=P T=P S=P T=P T=A
+Cells not PRESENT: sight, sound, touch.
 
-Needs:
+Sight: the hop open toast is still the double-quoted source string at game3.js:13906; this session printed it in #comms. Sound is the shared travelRecipe (portal and rift verbs), not a portal-only instrument. Touch needs impactSound on the walked bore; only a coded doCross calls m4Touch.
 
-taste (PARTIAL): Build the telling door from a shapeRecipe silhouette; posts and lintel are BoxGeometry. time (ABSENT): Give the door a cycle or decay of its own in doorStep; the approach toast is a toast duration.
+### 37. C-006 — Gravity in subspace + wooze
 
-### C-037 — Play 1 feedback batch (build 42 playtest)
+Cells not PRESENT: touch, smell, taste.
 
-S=P S=P T=P S=P T=A T=P
+Touch needs impactSound on the inversion or the wooze. Smell needs a scent class, not a hue-rotate filter. Taste needs a silhouette built for the shift or the wooze.
 
-Needs:
+### 38. C-009 — Esc menu
 
-Smell: give the Play 1 heat a resting class hex on the body when heat is 0, not only the danger overlay. Taste: add a shapeRecipe for the morph stage so the silhouette changes, not only the scale.
+Cells not PRESENT: smell, taste, time.
 
-### C-041 — EE 1338 ruling batch + collectibles encounter + X-factor surfaces
+Smell needs a scent class on the menu. Taste needs a silhouette built for the menu. Time needs a duration of the menu itself.
 
-S=P S=P T=P S=P T=P T=A
+### 39. C-015 — Banter wiring
 
-Needs:
+Cells not PRESENT: touch, smell, taste.
 
-Sound: move the portal-code ticks out of doCross onto the open, and give arrival a destination root tone instead of travelRecipe portal with pitchHz null. Time: change the collectible figure on a clock of the encounter, not a 2100 ms floater removal.
+Touch needs impactSound on a banter line. Smell needs a scent class on the line. Taste needs a geometric silhouette of the banter, not a portrait bitmap.
 
-### C-049 — EE 1427 playtest batch (F-GAME-60/61/62/44 + slope/contact harness)
+### 40. C-021 — Narration wiring (Joy script + Voice 1)
 
-S=P S=P T=P S=A T=A T=P
+Cells not PRESENT: touch, smell, taste.
 
-Needs:
+Touch needs impactSound on a spoken line. Smell needs a scent class on the script or the voice. Taste needs a silhouette of the narration.
 
-Smell: accent Joy's station or the Hall exit from a scent class. Taste: give that station a shapeRecipe instead of only a followed point.
+### 41. C-061 — F-GAME-87 (Joy procedural hum)
 
-### C-053 — classifyStroke closing-segment seam fix
+Cells not PRESENT: touch, smell, taste.
 
-S=P S=P T=A S=A T=P T=P
+Touch: the hum is not a contact. Smell: the hum has no scent class. Taste: the hum builds no shape.
 
-Needs:
+### 42. C-062 — Quest Givers S1 — system + Seren (F-GAME-84)
 
-Touch: call impactSound when the stroke closes, which row 37 says has no material yet. Smell: tint the trail from a scent class instead of the fixed rgba.
+Cells not PRESENT: sight, smell, time.
 
-### C-076 — F-GAME-96 (monster recoil + per-hit aggression)
+Sight: updateObjective lets a giver line replace Joy while the guide is still on wake. Smell: the giver figure uses the realm palette, not a scent class. Time: the offer is an edge with no clock.
 
-S=P S=P T=P S=A T=A T=P
+### 43. C-064 — F-GAME-88 D1 (dopamine loop readout)
 
-Needs:
+Cells not PRESENT: smell, taste, time.
 
-Smell: the kick would need its own class emissive. Taste: the squash is not a silhouette.
+Smell: the score floater is called with no scent class. Taste: the floater is text, not a shape. Time: the 2100 ms removal is a toast timer.
 
-### C-077 — F-GAME-97 (threat presentation)
+### 44. C-071 — F-GAME-92 (Joy hum bounded, named, hushable)
 
-S=P S=P T=P S=A T=A T=P
+Cells not PRESENT: touch, smell, taste.
 
-Needs:
+Touch: hush is a key latch, not an impact. Smell: the name toast has no scent class. Taste: the bounds build no shape.
 
-Smell: the stance would need a class emissive of its own. Taste: the lean is not a shape identity.
+### 45. C-072 — F-GAME-95 (strike-applied animation)
 
-### C-120 — EXE+1 R2 Graphics #5 - ExoSand grains & the melt look (F-GAME-78/F-GAME-79, XS-3)
+Cells not PRESENT: sound, smell, taste.
 
-S=P S=P T=P S=P T=P T=P
+Sound: the flinch itself is silent. Smell: the pose sets no scent class. Taste: the pulse only scales the existing body.
 
-Needs:
+### 46. C-076 — F-GAME-96 (monster recoil + per-hit aggression)
 
-Smell: move the S-EARTH grain colour onto an emissive or halo in stepGrains, off the terrain vertex buffer. Taste: give the grain or the melt pool its own shapeRecipe silhouette instead of a recoloured cube.
+Cells not PRESENT: sound, smell, taste.
 
-### C-125 — F-GAME-134 (click to place blocks)
+Sound: the landed hit only reuses the shared hurt cry. Smell: recoil and aggression set no scent class. Taste: the squash is not a built silhouette.
 
-S=P S=A T=P S=P T=P T=P
+### 47. C-077 — F-GAME-97 (threat presentation)
 
-Needs:
+Cells not PRESENT: touch, smell, taste.
 
-Sound: play a placement voice in tryPlace beside the A4 thock, not instead of it. Taste: replace the block class cube in shapeRecipe with a silhouette that is the placed block.
+Touch: the stance does not impact. Smell: the pose has no scent class. Taste: the crouch only scales the existing body.
 
-### C-133 — F-GAME-143 (travel is legible)
+### 48. C-081 — F-GAME-98 (license-key dialog accepts a key)
 
-S=P S=P T=P S=P T=P T=P
+Cells not PRESENT: smell, taste, time.
 
-Needs:
+No scent color or shape on the card. The 6s abort is not a player-facing duration.
 
-Sight: the hop fallback at game3.js:13906 and 13907 is a quoted template. Make it a real sentence, the way the realm line at 13899 already is. Sound: in beginTransit play a depart glide instead of sfx.portal, and in endTransit add the destination root tone; stop reusing portal ticks inside doCross as the arrival.
+### 49. C-082 — F-GAME-105 (dance emote, greeter/greetee)
 
-### C-135 — EXE+1 R2 Graphics #6 (portal frames at play frame rates)
+Cells not PRESENT: touch, smell, taste.
 
-S=P S=A T=P S=P T=P T=P
+No impact, scent, or shape. Local first person does not show the hop; other foxes do.
 
-Needs:
+### 50. C-083 — ExoSand micro-opt + procedural grains
 
-Sound: play a frame cue in stepViewportPanes or useViewport that is not the contact tick. Smell: tint the golden frame from a scent class in viewportFrameColor, the same way the other frames use S-GLIMMER.
+Cells not PRESENT: sound, smell, taste.
 
-### C-138 — EXE+1 R2 Gameplay #1 (CX5-1 The Blow Lands)
+The micro-opt (game3.js:3941, skip unchanged faces) has no player surface. Grades are the grain half. Face tint is terrain, so not smell.
 
-S=P S=P T=P S=P T=P T=P
+### 51. C-097 — Prince ear-flick trigger wiring
 
-Needs:
+Cells not PRESENT: touch, smell, taste.
 
-Smell: tint #hitmark from a resting scent class of the blow, not only STRUCK_AIR_SCENT. Taste: give the blow its own shapeRecipe instead of a circle and a tilt of the monster mesh.
+Touch fires, but the kind string is \"prince\" so the material falls through to M1 flesh instead of the mesa's M3 stone.
 
-### C-139 — EXE+1 R2 Gameplay #2 (CX5-2 The Threat Presents)
+### 52. C-109 — Portal live-view (EE 1915 item, each portal frame shows its destination)
 
-S=P S=P T=P S=A T=P T=A
+Cells not PRESENT: sound, touch, taste.
 
-Needs:
+Frames show destination pixels and refresh. Audio is still the shared portal chord, with no per-destination pitch.
 
-Smell: tint the presenting stance from a scent class on the mesh halo inside the stance block. Time: let the lean or crouch change over a span of the presentation, not a flag that is only on or off.
+### 53. C-111 — Small One dodge mechanic, The Scatter (F-GAME-126)
 
-### C-142 — EXE+1 R2 Gameplay #5 (dopamine loop, F-GAME-88 D2/D3)
+Cells not PRESENT: sight, smell, taste.
 
-S=P S=P T=P S=P T=A T=P
+The dodge is a popup, a brush sound, and an M1 impact. No new body, scent, or shape.
 
-Needs:
+### 54. C-115 — F-GAME-130 (mobile panels hide behind menu buttons)
 
-Taste: draw the flux or meet floater from shapeRecipe instead of a text label. Time: let the pay change over a span of its own, not a 2100 ms removal.
+Cells not PRESENT: smell, taste, time.
 
-### C-145 — Presence rectification Q1 scent-colour vocabulary + signature voices
+The hide is visual. The fold has a UI sound and a wood impact. No scent, shape, or clock.
 
-S=P S=P T=A S=P T=A T=P
+### 55. C-119 — EXE+1 R2 Graphics #4 - ExoSand presence (F-GAME-77)
 
-Needs:
+Cells not PRESENT: touch, smell, taste.
 
-Touch: call impactSound from the voiceRevealed gate in syncMonsterMeshes when the halo first shows. Taste: change the figure's silhouette in that same reveal, through shapeRecipe.
+Sand is visible and the first warm has a beat. The tint is terrain, so not smell. No impact.
 
-### C-156 — M6 shape identity (Total Immersion)
+### 56. C-127 — F-GAME-136+137 (portals beyond home board + infinite world)
 
-S=P S=P T=A S=A T=P T=P
+Cells not PRESENT: touch, smell, taste.
 
-Needs:
+touch: an impactRecipe landing owned by the slide, not m4Touch(113). smell: a scent class of the pull. taste: a shape of the taking.
 
-Call impactSound from contact with a family mesh or a voxel-verb burst. Tint the family silhouette's emissive or a UI accent from its scent class inside m6RevealFamily or m6VoxelBurst.
+### 57. C-132 — F-GAME-142 (stored flux speeds the melt)
 
-### C-168 — BA-3 the sand kept quick (row 64)
+Cells not PRESENT: touch, smell, taste.
 
-S=P S=P T=P S=P T=A T=P
+touch: impactRecipe A6 (or melt material) at the press. smell: a scent class on melting sand. taste: a shape of the flowing sand. The dead m5MeltDuration law (1.2+0.012s/flux) is not what plays; wire it or drop it.
 
-Needs:
+### 58. C-145 — Presence rectification Q1 scent-colour vocabulary + signature voices
 
-Call impactSound from paw contact with sand inside stepThermal, not from ba3ShowSandWork's look-open. Draw shapeVerb as a shapeRecipe glyph on #sandwork instead of only dataset.verb.
+Cells not PRESENT: sight, touch, taste.
 
-### C-169 — B-c grains (row 65, W-6)
+sight: a non-colour visual of the scent (the halo colour is smell). touch: an impact of the reveal. taste: a shape of the scented kind.
 
-S=P S=P T=P S=P T=A T=P
+### 59. C-159 — Whistler carrier W-1 THE KEEPING (Total Immersion)
 
-Needs:
+Cells not PRESENT: touch, smell, taste.
 
-Play a grain cue from playGrainVoice that is not impactSound's A9/A10 contact recipe. Give the drifting field a shapeRecipe silhouette instead of recoloring the existing sand faces.
+Touch: an impact as the rime settles or the stage commits. Smell: a scent class for the keeping (the rime hex is not one). Taste: a shape that changes with stage. L6 may silence the whistle by day; that gate is L6, not a missing stage in the tune.
 
-### C-172 — WATER - oceanic water
+### 60. C-164 — L6 nocturnal - The Breathing Day + nocturnal enemies
 
-S=P S=P T=P S=P T=A T=P
+Cells not PRESENT: touch, smell, taste.
 
-Needs:
+Touch: an impact on dawn, dusk, or a nocturnal wake. Smell: a scent class of the phase (the sky grade is light, not a class). Taste: a shape of day or night.
 
-Play a water cue from stepWaterLife on every arrival, not only when scentSrEncounterForClass returns a pitch. Give the sea a shapeRecipe silhouette instead of flat quads.
+### 61. C-172 — WATER - oceanic water
 
-## 3 missing
+Cells not PRESENT: sound, taste, time.
 
-### C-006 — Gravity in subspace + wooze
+Sound: a water voice that is not the M9 footfall and not the S-WATER scent pad. Taste: a shape of the sea. Time: a clock of the water other than the bob and the shimmer.
 
-S=P S=P T=A S=A T=A T=P
+### 62. C-174 — SCENT-SPACED-REPETITION - pads replay on a spaced-repetition schedule
 
-Needs:
+Cells not PRESENT: sight, touch, taste.
 
-touch (ABSENT): In flipGravityHere, call impactSound for the inversion's own material; sfx.flip is the cue, and KeyG is not contact. smell (ABSENT): Tint the degauss veil from scentUiAccent of a SCENT_CLASSES class; hue-rotate is not a class color, and scent never rides light. taste (ABSENT): Give the wooze a shapeRecipe silhouette; the effect is a canvas filter.
+Sight: a visual that this schedule adds (the halo is M3). Touch: an impact when a pad is due. Taste: a shape of a learned class. The flicker exemption (scentPadGate and scentSrPadForKind return null) is intentional and is not missing work.
 
-### C-009 — Esc menu
+### 63. C-002 — Ladder shop
 
-S=P S=P T=P S=A T=A T=A
+Cells not PRESENT: sound, touch, smell, time.
 
-Needs:
+Sound needs a rung-buy voice of its own, not the shared board uiSound. Touch needs impactSound on the buy, not only board-open row 115. Smell needs a scent class on the rung, not gear-tier CSS colors. Time needs a duration on the shelf; the beat lock does not move.
 
-smell (ABSENT): Accent #menu from scentUiAccent of a SCENT_CLASSES class; the panel ink is not that table. taste (ABSENT): Give the Esc menu a shapeRecipe silhouette; it is a text panel. time (ABSENT): Give the open menu a cycle or decay of its own; it is a static layout until Esc closes it.
+### 64. C-005 — Loading word trail
 
-### C-014 — Joy recording (35 takes)
+Cells not PRESENT: sound, touch, smell, taste.
 
-S=P S=P T=A S=A T=A T=P
+Sound needs the trail's own voice. Touch needs an impact on the line. Smell needs a scent class on #trail-line. Taste needs a silhouette built for the trail, not a word split.
 
-Needs:
+### 65. C-011 — Speedrun modes
 
-touch (ABSENT): On a take's contact, call impactSound; playBeat only queues window.Audio. smell (ABSENT): Accent the beat's on-screen line from scentUiAccent of a SCENT_CLASSES class. taste (ABSENT): Give a take its own shapeRecipe silhouette; the words are a text line and Joy's mesh is a different item.
+Cells not PRESENT: sound, touch, smell, taste.
 
-### C-015 — Banter wiring
+Sound needs the run's own voice on arm, split, or finish. Touch needs impactSound on those events. Smell needs a scent class on the clock. Taste needs a silhouette of the mode.
 
-S=P S=P T=A S=A T=A T=P
+### 66. C-014 — Joy recording (35 takes)
 
-Needs:
+Cells not PRESENT: sight, touch, smell, taste.
 
-touch (ABSENT): On a banter line's contact, call impactSound; banterFire only speaks. smell (ABSENT): Color #banter-line from scentUiAccent of a SCENT_CLASSES class; #e8f6ff is the guide dress. taste (ABSENT): Give a banter line a shapeRecipe silhouette; #banter-text is a text label.
+Sight needs a surface that is the 35 takes, not only the one line now speaking. Touch, smell, and taste need impact, a scent class, and a silhouette of a take.
 
-### C-021 — Narration wiring (Joy script + Voice 1)
+### 67. C-016 — Warp text
 
-S=P S=P T=A S=A T=A T=P
+Cells not PRESENT: sound, touch, smell, taste.
 
-Needs:
+Sound needs the card's own voice, not the shift's flip or degauss. Touch needs impactSound on the card. Smell needs a scent class. Taste needs a silhouette built for the warp text.
 
-touch (ABSENT): On narration.play's speak, call impactSound for the voice's own contact; a gesture only unlocks the queue. smell (ABSENT): Accent #guide-lines from scentUiAccent of a SCENT_CLASSES class. taste (ABSENT): Give the wired beat a shapeRecipe silhouette; the guide line is text.
+### 68. C-018 — Scheme preference — AWEF (demo19)
 
-### C-027 — EE 995 feedback batch (11 orders)
+Cells not PRESENT: touch, smell, taste, time.
 
-S=P S=P T=P S=A T=P T=A
+Touch needs the impact grammar; key remaps do not count. Smell needs a scent class on the preference. Taste needs a silhouette of AWEF. Time needs a duration of the preference, not a one-time flip.
 
-Needs:
+### 69. C-020 — Idea door (dev-loop Item #1)
 
-Sight: raise #bottombar above #actionbar (page3.html:338 has no z-index; page3.html:943 #actionbar is z-index 8), or move #guide-btn, so a click at the button center hits #guide-btn. Played center was #actionbar. sight (PARTIAL): Raise #bottombar (z-index 5) above #actionbar (z-index 8), or move #guide-btn out from under the bar, so the center guide is visible. smell (ABSENT): Tint Joy or the Small Sword from scentUiAccent of a SCENT_CLASSES class; JOY_GOLD and the blade hexes are not that table, and realm ROYGBIV is not smell. time (ABSENT): Give this batch's own surface (Joy, the sword, or the powerup card) a cycle or decay; Joy's sin bob is a cosmetic shimmer and the intro-once latch is not a clock.
+Cells not PRESENT: touch, smell, taste, time.
 
-### C-028 — EE 1023 feedback batch
+Touch needs impactSound on the door. Smell needs a scent class on #ideas. Taste needs a silhouette of the door. Time needs a real duration; the double-tap guard is not one.
 
-S=P S=P T=P S=A T=P T=P
+### 70. C-024 — AWEF canonical mapping fix
 
-Needs:
+Cells not PRESENT: touch, smell, taste, time.
 
-sound (PARTIAL): Play a cue owned by the waypoint, the carve, or the grudge; sfx.portal and sfx.whirr are the shared rift sting. touch (PARTIAL): In tryChisel, call impactSound for the carved block's material; the stroke plays sfx.noise. smell (ABSENT): Tint the hall beacon from scentUiAccent of a SCENT_CLASSES class; 0xffd76a is not that table.
+Touch needs the impact grammar; the corrected keys do not play it. Smell, taste, and time need a scent class, a silhouette, and a duration of the mapping.
 
-### C-032 — Build 42 producer set (P-1..P-6, S-1..S-3)
+### 71. C-040 — Music Wiring MW-1..MW-4
 
-S=P S=P T=P S=A T=P T=P
+Cells not PRESENT: sight, touch, smell, taste.
 
-Needs:
+Sight needs a panel or mesh that is the wiring. Touch needs impactSound, which the music block explicitly does not call. Smell needs a scent class on a track. Taste needs a silhouette of the music.
 
-Touch: call impactSound with materialForBlockName of the block tryShapeStrike hits, beside the swing noise. Smell: put a SCENT_BLOCK_CLASS tint on the edited cell's emissive, not on fog or terrain fill. Taste: give the shaped cell a shapeRecipe silhouette instead of a generic cube.
+### 72. C-042 — Monster movement tuning v2 + THE FLICKER
 
-### C-033 — Build 42 composition (consumer)
+Cells not PRESENT: sound, touch, smell, taste.
 
-S=P S=P T=P S=A T=P T=P
+Sound: movement tuning v2 never speaks; only the flicker whistles. Touch: the tuning has no impact timbre; only a flicker strike uses M1. Smell: the tuning has no scent hex; only the flicker halo does. Taste: the tuning builds no silhouette; only the flicker mesh does.
 
-Needs:
+### 73. C-053 — classifyStroke closing-segment seam fix
 
-Touch: have the composed tryShapeStrike call impactSound on the hit block's material. Smell: tint the edited or realm-character surface from SCENT_BLOCK_CLASS, not from void or fog. Taste: route the realm canopy through shapeRecipe so the silhouette is a Q4 identity.
+Cells not PRESENT: touch, smell, taste, time.
 
-### C-035 — Build 42 launch set (T-3, W-1..W-5, MP-1, gravity dial, T-2)
+Touch: a classified stroke never calls impactSound. Smell: the trail has no scent class. Taste: the classifier names a shape and does not build one. Time: the stroke's duration is stored and then ignored by the verdict.
 
-S=P S=P T=A S=A T=A T=P
+### 74. C-059 — F-GAME-85 + F-GAME-86 (water/sand voice cues)
 
-Needs:
+Cells not PRESENT: touch, smell, taste, time.
 
-Touch: call impactSound from commitDialStops or a dial button press. Smell: paint the on-stop with scentUiAccent. Taste: give the dial a shapeRecipe glyph for magnitude instead of a text button row.
+Touch: the sand cue never impacts; only the river entry does. Smell: neither cue wears a scent class. Taste: neither cue builds a shape. Time: the sand cue has no duration of its own.
 
-### C-048 — PLAYER IDENTITY (F-GAME-45/46/54/55/56/57/58)
+### 75. C-092 — F-GAME-120 (standing rift crosses from its own cell's ground)
 
-S=P S=P T=P S=A T=A T=A
+Cells not PRESENT: sound, smell, taste, time.
 
-Needs:
+Own sight is the ring sitting on the edited cell. Audio is the shared rift travel recipe.
 
-Smell: underline the account block with scentUiAccent. Taste: show the home coordinate through shapeRecipe instead of only digits. Time: change the account surface on a clock, which the issued number currently refuses.
+### 76. C-095 — F-GAME-114 (the guardian never enters the wall)
 
-### C-061 — F-GAME-87 (Joy procedural hum)
+Cells not PRESENT: sound, touch, smell, taste.
 
-S=P S=P T=A S=A T=A T=P
+The player sees him stop at the wall. No contact sound and no scent.
 
-Needs:
+### 77. C-102 — F-GAME-122 (Bouncer attackability, strikeTarget follows visible body)
 
-Touch: there is no contact surface to hang impactSound on; the hum is not a thing the fox strikes. Smell: no class hex belongs on Joy's ring. Taste: the hum has no shape of its own.
+Cells not PRESENT: sound, smell, taste, time.
 
-### C-062 — Quest Givers S1 — system + Seren (F-GAME-84)
+Sight is the aim sticking to the visible body. No new voice, scent, or shape.
 
-S=P S=P T=P S=A T=P T=A
+### 78. C-104 — F-GAME-124 (Nova Heart fully heals)
 
-Needs:
+Cells not PRESENT: touch, smell, taste, time.
 
-Sight: in updateObjective (game3.js:15604) do not let a giver line replace the guide while the guide step is still wake. Played, that replacement happens with Joy's wake panel still up. Smell: the giver mesh emissive in buildCollectMesh would have to take a class hex, not paletteFor. Time: the quest needs its own countdown or cycle in giverTick; facing the fox is not one.
+HP fills and the quest chime plays. No impact, scent, shape, or heal duration.
 
-### C-065 — F-GAME-77 XS-1 (ExoSand warm sand + melt)
+### 79. C-105 — F-GAME-125 (portals in 168 empty, frames render destination)
 
-S=P S=P T=A S=A T=A T=P
+Cells not PRESENT: sound, touch, taste, time.
 
-Needs:
+Pixels are in the frame. Audio is the shared portal/rift recipe with no per-destination pitch.
 
-Touch: a paw-on-warm-sand edge would have to call impactSound; the tint pass has no such edge. Smell: the heat tint would have to ride emissive or a UI accent, not terrain vertex colour. Taste: warm sand would need its own silhouette; the block stays a cube.
+### 80. C-107 — Auto-attack preference (EE 1857 item, default ON, persisted; gates mouse-hold repeat)
 
-### C-067 — XS-2 (F-GAME-78 THE MELT + F-GAME-89 THE SAND SKILL)
+Cells not PRESENT: touch, smell, taste, time.
 
-S=P S=P T=A S=A T=P T=P
+The control and its press tick work. The hold never reaches tryStrike, so there is no impact, and the 250ms cadence does not run.
 
-Needs:
+### 81. C-112 — F-GAME-127 (enemy locomotion, enemies walk or run, never teleport)
 
-Touch: trySandMelt would need its impactSound call back beside meltVoice; the voice alone is sound, not touch. Smell: the melt sheen would have to be emissive or a UI accent, not a terrain multiplier. Taste: the flowed ground would need a silhouette of its own; lowered cubes are not one.
+Cells not PRESENT: sound, touch, smell, taste.
 
-### C-071 — F-GAME-92 (Joy hum bounded, named, hushable)
+The walk is visible and timed at 650ms. No step sound or impact.
 
-S=P S=P T=A S=A T=A T=P
+### 82. C-113 — F-GAME-128 (galaxies move slowly)
 
-Needs:
+Cells not PRESENT: sound, touch, smell, taste.
 
-Touch: humHush would need an impactSound, and a key or a click with none is not touch. Smell: the naming toast would need a class accent. Taste: the name is a sentence, not a shape.
+Slow sky motion only. Not a scent.
 
-### C-072 — F-GAME-95 (strike-applied animation)
+### 83. C-118 — EXE+1 R2 Graphics #3 - the sky & galaxies (F-GAME-70; F-GAME-128)
 
-S=P S=A T=P S=A T=A T=P
+Cells not PRESENT: sound, touch, smell, taste.
 
-Needs:
+Sky and the slow galaxy turn. Not smell.
 
-Sound: the flinch would need its own tone in the pose path; m5Seam(55, "own") plays nothing. Smell: the pose would need a class emissive of its own. Taste: the tilt is not a shape identity.
+### 84. C-120 — EXE+1 R2 Graphics #5 - ExoSand grains & the melt look (F-GAME-78/F-GAME-79, XS-3)
 
-### C-074 — F-GAME-93 (F1 aggro diagnostic)
+Cells not PRESENT: sound, touch, smell, taste.
 
-S=P S=P T=P S=A T=A T=P
+The look is the glass face, grains on glass, and the flowing melt. The melt voice is W-2, not this item.
 
-Needs:
+### 85. C-125 — F-GAME-134 (click to place blocks)
 
-Sound: the panel open in toggleAggroDiag would need its own cue; the aggro-edge uiSound("press") is the shared tick. Smell: the panel would need a class accent. Taste: the readout is text.
+Cells not PRESENT: sound, smell, taste, time.
 
-### C-079 — Modularization Step 1 — MUSIC-CORE extraction (music.js)
+sound: an as-is place sound besides the A4 thock. smell: this verb applying SCENT_BLOCK_CLASS, not M3's glow. taste: shapeRecipe on the placed cell. time: a place duration.
 
-S=P S=P T=A S=A T=A T=P
+### 86. C-134 — F-GAME-144 (music flows with events)
 
-Needs:
+Cells not PRESENT: sight, touch, smell, taste.
 
-Touch: the music controller would need a contact that calls impactSound; it has none. Smell: the frame hue would have to be a class hex on an accent, and the tell says it is not. Taste: the frame is not a shape.
+sight: a visual mark of the music state owned by this item, not Q5's frame. touch: a downbeat impact. smell: a scent of the state. taste: a shape of the state.
 
-### C-081 — F-GAME-98 (license-key dialog accepts a key)
+### 87. C-135 — EXE+1 R2 Graphics #6 (portal frames at play frame rates)
 
-S=P S=P T=P S=A T=A T=A
+Cells not PRESENT: sound, touch, smell, taste.
 
-Needs:
+sound: a frame-rate sound. touch: contact on a frame owned by this pass. smell: a scent class of the frame from this pass. taste: a frame shape.
 
-Smell: the card would need a class accent, for example the metal class on the key line. Taste: the key is a text field. Time: a 6 s fetch timeout is not a mechanism of the dialog.
+### 88. C-139 — EXE+1 R2 Gameplay #2 (CX5-2 The Threat Presents)
 
-### C-082 — F-GAME-105 (dance emote, greeter/greetee)
+Cells not PRESENT: sound, touch, smell, taste.
 
-S=P S=P T=A S=A T=A T=P
+sound: a present-voice owned by this stance, not M5b's signatureVoice. touch: an impact of presenting, not m4Touch(125). smell: a scent of the stance. taste: a shape of the stance.
 
-Needs:
+### 89. C-140 — EXE+1 R2 Gameplay #3 (mouse auto-capture cut leg)
 
-Touch: a dance step would need impactSound; tryDance has no contact. Smell: the hop would need a class accent. Taste: the dance would need its own silhouette; it borrows the fox mesh.
+Cells not PRESENT: sound, touch, smell, taste.
 
-### C-083 — ExoSand micro-opt + procedural grains
+sound: a capture/release sound owned here. touch: an impact of the auto lock owned here. smell: a scent class. taste: a shape.
 
-S=P S=P T=P S=P T=A T=P
+### 90. C-141 — EXE+1 R2 Gameplay #4 (CX5-3 The Hit You Take Is Readable)
 
-Needs:
+Cells not PRESENT: sound, touch, smell, taste.
 
-Sound: the gust needs its own tone in playGrainVoice; A10 through impactSound is the contact timbre. Smell: the S-EARTH mix would have to ride emissive, a halo, or a UI accent, not the terrain face. Taste: the grains would need a silhouette; they recolor the cube.
+sound: a readability cue that is not the old hurt() noise. touch: an impact owned by the lit window. smell: a scent of the readable hit. taste: a shape of the author while lit.
 
-### C-085 — Historic variants menu (F-GAME-113)
+### 91. C-142 — EXE+1 R2 Gameplay #5 (dopamine loop, F-GAME-88 D2/D3)
 
-S=P S=P T=P S=A T=A T=A
+Cells not PRESENT: touch, smell, taste, time.
 
-Needs:
+touch: an impact of the floater owned here. smell: a scent class this item applies, not M3's underline. taste: a shape of the gain. time: a clock of the dopamine loop that is not the floater's remove timer.
 
-Smell: the menu heading would need a class accent. Taste: the dropdown is not a shape. Time: a longer press sound is not a clock of the menu.
+### 92. C-148 — Presence rectification Q4 shape language (taste to shape)
 
-### C-090 — Variants trim (F-GAME-113, registry to two anchors)
+Cells not PRESENT: sight, sound, touch, smell.
 
-S=P S=P T=P S=A T=A T=A
+sight: a non-shape visual of the taste. sound: a shape sound. touch: an impact of a shape change. smell: a scent of a silhouette.
 
-Needs:
+### 93. C-155 — M3 scent atlas (Total Immersion)
 
-Tint #variants from scentUiAccent of a class in the drop-down host. Give the two pins a shapeRecipe silhouette on the splash instead of option text. Drive the pin list from a cycle in the variant host (a scheduled reveal of the two anchors), not a static PINS array.
+Cells not PRESENT: sound, touch, taste, time.
 
-### C-097 — Prince ear-flick trigger wiring
+Sound: M3's own scentPadGate is not called; a class pad from this pass would have to fire at the atlas reveal. Touch: an impact for a class. Taste: a shape per class. Time: an age of the scent other than the 2 Hz danger shimmer and the 900 ms shell fade.
 
-S=P S=P T=P S=A T=P T=P
+### 94. C-156 — M6 shape identity (Total Immersion)
 
-Needs:
+Cells not PRESENT: touch, smell, taste, time.
 
-Call m4Touch(79) with kind "mesa" from a contact with the ear meshes, not from the sound-ledger edge. Tint the flicking ears with the mesa S-STONE accent for the flick window. Give the flick a shapeRecipe deformation of the ears in syncPrince.
+Taste: apply M6_SILHOUETTE_KEYS in the monster mesh builders (game3.js:937 stores the key and does not change geometry). Touch: an impact at the shape reveal. Smell: a class color of the family. Time: a lasting clock of the shape; the 260 ms verb frame does not count.
 
-### C-107 — Auto-attack preference (EE 1857 item, default ON, persisted; gates mouse-hold repeat)
+### 95. C-161 — Lighting L3 Glow That Gives Light (Total Immersion)
 
-S=P S=P T=P S=A T=A T=P
+Cells not PRESENT: sound, touch, smell, taste.
 
-Needs:
+Sound: a voice of the pool light. Touch: an impact when a glow is selected. Smell: a scent class on ember, crystal, or deepstone light (L3's own colors are not classes). Taste: a shape of the light.
 
-Call impactSound from the menu-autoattack click, not only from the strikes the hold repeats. Tint #menu-autoattack-state with scentUiAccent. Give the on/off state a shapeRecipe mark beside the label.
+### 96. C-166 — Bioluminescence at night (Wave 2)
 
-### C-108 — True proximity auto-attack (EE 1955 item, no input needed)
+Cells not PRESENT: sound, touch, taste, time.
 
-S=P S=P T=P S=A T=A T=P
+Sound: a night voice of the glow. Touch: an impact on a bioluminescent body. Taste: a shape of the glow. Time: a clock of biolum's own; the on/off state is L6's phase.
 
-Needs:
+### 97. C-173 — WHISTLER-REWORK - the stop struck, the prowl built
 
-Play a proximity voice from stepProximityAuto, separate from tryStrike's shared swing noise. Tint the proximity target with a scent-class accent when the tick arms. Give the unaimed strike a shapeRecipe mark at the target.
+Cells not PRESENT: sound, touch, smell, taste.
 
-### C-115 — F-GAME-130 (mobile panels hide behind menu buttons)
+Sound: a voice of the prowl (the whistle is the keeping, not this beat). Touch: a footfall of the prowl pace. Smell: a class of the prowl. Taste: a shape that changes between dash and prowl. The removed stop is not work to restore.
 
-S=P S=P T=P S=A T=A T=A
+### 98. C-007 — Fox Vision
 
-Needs:
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Tint the menu rows that reopen the parked panels with scentUiAccent. Give the parked-panel button a shapeRecipe mark. Animate the hide and the reveal in the F-GAME-130 phone rules.
+Sound needs the vision's own voice. Touch needs impactSound on the toggle. Smell needs a scent hex applied by the vision, not a monster halo. Taste needs a silhouette of the vision. Time needs a duration; the key is a predicate.
 
-### C-118 — EXE+1 R2 Graphics #3 - the sky & galaxies (F-GAME-70; F-GAME-128)
+### 99. C-008 — Strike hint
 
-S=P S=A T=A S=A T=P T=P
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Needs:
+Sound needs the hint's own voice. Touch needs impactSound on the hint. Smell needs a scent class on #striker. Taste needs a silhouette of the hint. Time needs a cadence of the hint; the 480ms hide does not count.
 
-Sound: give the sky its own cue in buildSky or the drift step, not a shared sting. Touch: call impactSound from a sky-facing contact in the landing seam that row 103 currently leaves null. Smell: tint the galaxy glow from a SCENT class halo, not atmosphereFor().galaxyTint.
+### 100. C-010 — In-game console
 
-### C-119 — EXE+1 R2 Graphics #4 - ExoSand presence (F-GAME-77)
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-S=P S=P T=A S=A T=A T=P
+Sound needs the console's own uiSound. Touch needs impactSound on the pane, not a finger button. Smell needs a scent class. Taste needs a silhouette. Time needs a duration of the console itself.
 
-Needs:
+### 101. C-026 — Phone fix (console touch + tune entry + layout)
 
-Touch: call impactSound at a sand footstep edge inside stepThermal, the seam row 104 leaves null. Smell: put the warm sand's class on an emissive or halo, not the terrain vertex colour. Taste: give warm sand its own silhouette in shapeRecipe, not the standing sandstone cube.
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-### C-127 — F-GAME-136+137 (portals beyond home board + infinite world)
+Sound is missing on console touch and the layout (only tune entry plucks). Touch needs impactSound; finger buttons do not count. Smell and taste need a scent class and a silhouette on all three parts. Time is missing on console touch and the layout.
 
-S=P S=P T=P S=A T=A T=P
+### 102. C-034 — F-1/F-2 Libby playtest fixes
 
-Needs:
+Cells not PRESENT: sight, sound, touch, smell, taste.
 
-Sound: give a newly opened far scroll its own cue in the seeding path; the sliders voice does not cover it. Smell: tint the pull or the far landing from a scent class on a halo or accent. Taste: give the pull or a far scroll its own shapeRecipe.
+Sight is missing on F-1 (it only cuts audio). Sound is missing on F-2 (unstick is silent). Touch, smell, and taste need impact, a scent class, and a silhouette for both fixes.
 
-### C-129 — F-GAME-139 (the board panel is not busy)
+### 103. C-039 — World geometry batch (F-GAME-7/8/9)
 
-S=P S=P T=P S=A T=A T=A
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Needs:
+Sound is missing on all three. Touch is missing on wg7 and wg8. Smell is missing because palettes are not scent. Taste is missing on wg7. Time is missing on wg7 and wg8.
 
-Smell: tint the folded header from a scent-class accent. Taste: give a folded section its own shapeRecipe instead of a text header. Time: let a fold open or close over a span that changes the section, not an instant class toggle.
+### 104. C-041 — EE 1338 ruling batch + collectibles encounter + X-factor surfaces
 
-### C-130 — F-GAME-140 (the menu row is not busy)
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-S=P S=P T=P S=A T=A T=A
+Sound: portal ticks stay a generic 82 Hz body with pitchHz null, and flight, portraits, and x-factor do not each sound. Touch: only the meeting tick and the coded landing strike; flight, portraits, and x-factor have no impact. Smell: only the collectible floater wears a scent class. Taste: only the collectible figure has a shapeRecipe. Time: portraits, x-factor, and the meeting have no duration of their own.
 
-Needs:
+### 105. C-043 — Portal 168 Workshop + #24 harness hardening
 
-Smell: tint the more row from a scent-class accent. Taste: give the folded row its own shapeRecipe. Time: unfold the seven verbs over a span that changes the row, not an instant display toggle.
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-### C-131 — F-GAME-141 (the EE pill is never covered)
+Sound: travelRecipe never plays a Workshop arrive; portal and rift stay generic and pitchless. Touch: nothing in the Workshop strikes or lands in its own material. Smell: the palette is fog and void, not a scent hex. Taste: the flat workshop has no built silhouette. Time: the only clock is the shared rift walk.
 
-S=P S=P T=A S=A T=P T=A
+### 106. C-046 — EE 1405 playtest batch (F-GAME-50/51/52)
 
-Needs:
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Touch: call impactSound from a pointer event on #ee-line, the seam row 117 leaves null. Smell: tint the chip border from a scent-class accent. Time: let the notch or pulse change while the pill is on screen, not only at load.
+Sound: portal travel stays the generic pitchless recipe, and acceleration is silent. Touch: only the portal landing impacts; the Hall name and the accel law do not. Smell: none of the three parts puts a scent class on a halo or accent. Taste: none builds a silhouette. Time: the Hall name has no clock.
 
-### C-132 — F-GAME-142 (stored flux speeds the melt)
+### 107. C-048 — PLAYER IDENTITY (F-GAME-45/46/54/55/56/57/58)
 
-S=P S=P T=A S=A T=P T=P
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Needs:
+Sound: only a viewport crossing makes the generic rift noise; the account, home, hardcore, and silent rescue do not. Touch: no identity act calls impactSound. Smell: the account wears no scent class. Taste: the record has no silhouette. Time: only the viewport lock is a clock.
 
-Touch: call impactSound again at the melt press in trySandMelt; the M4 row 118 call was removed on purpose. Smell: tint the flowing pool from a scent class on a halo, not the terrain sheen. Taste: give the flowing melt its own shapeRecipe instead of extra cubes.
+### 108. C-060 — F-GAME-83 (attack animation 0.5x)
 
-### C-134 — F-GAME-144 (music flows with events)
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-S=P S=P T=A S=A T=A T=P
+Sound: the half-size sword is silent. Touch: the scale is not an impact. Smell: the scale has no scent class. Taste: it only shrinks the existing swing. Time: it does not change how long the swing lasts.
 
-Needs:
+### 109. C-069 — ExoSand PRESENCE FIX (F-GAME-77/78)
 
-Touch: call impactSound on a downbeat contact in the music tick, the seam row 120 leaves null. Smell: tint #musictint from a scent class, not the tell's own hues. Taste: give the music state a shapeRecipe on that frame.
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-### C-141 — EXE+1 R2 Gameplay #4 (CX5-3 The Hit You Take Is Readable)
+Sound: the hue fix is silent. Touch: it does not impact. Smell: the new hue is still terrain colour. Taste: it does not build a shape. Time: the formula has no clock of its own.
 
-S=P S=A T=P S=P T=A T=P
+### 110. C-070 — F-GAME-45 FIX (your account on the board)
 
-Needs:
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Sound: play a readable-hit cue when hitLit turns on, distinct from the A2 contact. Smell: set the lit author's halo from a scent class inside the hitLit branch. Taste: change the author's silhouette for the window in shapeRecipe.
+Sound: the account block is silent. Touch: it has no impact. Smell: it has no scent class. Taste: it has no shape. Time: it is a static record.
 
-### C-143 — EXE+1 R2 Gameplay #6 (CX5-3 amendment, off-screen orange flash)
+### 111. C-074 — F-GAME-93 (F1 aggro diagnostic)
 
-S=P S=P T=P S=A T=A T=P
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Needs:
+Sound: the F1 panel is silent; the press tick is the aggro latch, not the diagnostic. Touch: F1 does not impact. Smell: the overlay has no scent class. Taste: it builds no shape. Time: it only echoes other bodies' positions.
 
-Smell: tint #offhit from a scent class. Taste: give the off-screen hit a shapeRecipe instead of a full-screen wash. Time: let the orange mark change over a span of the hit, not a 0.7 s opacity fade.
+### 112. C-075 — F-GAME-94 (HP bars)
 
-### C-155 — M3 scent atlas (Total Immersion)
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-S=P S=P T=A S=P T=A T=P
+Sound: the bar is silent. Touch: the bar is not an impact. Smell: its colours are not a scent class. Taste: a segment meter is not a silhouette. Time: it disappears at once when the fight ends.
 
-Needs:
+### 113. C-078 — Portal Integration Slice 1 — Arrival tells the truth (F-GAME-52 integration)
 
-Call impactSound from contact with a scented body as this atlas's touch. Give each scent class a shapeRecipe silhouette. Replace scentDangerPulse's 2 Hz shimmer with a temporal mechanism in the class itself (a schedule or decay of that scent), not a pulse on hit heat.
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-### C-164 — L6 nocturnal - The Breathing Day + nocturnal enemies
+Sound: arrival still plays the generic portal and rift recipes, pitchHz null, with no per-realm pitch. Touch: only the shared landing impact fires; the arrival sentence is not a contact. Smell: the new sky is fog, not a scent class. Taste: the arrival builds no silhouette. Time: the 8000 ms line is a toast timer, and the walk is the shared rift.
 
-S=P S=P T=A S=A T=A T=P
+### 114. C-087 — F-GAME-119 mobile presentation slice
 
-Needs:
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Call impactSound from contact with a nocturnal body inside the phase path. Tint a nocturnal surface from its scent class on emissive, halo, or a UI accent, not the sky or fog. Give the day-sleep or night-surge form a shapeRecipe silhouette of its own.
+Layout only. No sound, impact, scent, shape, or clock.
 
-### C-166 — Bioluminescence at night (Wave 2)
+### 115. C-093 — F-GAME-119 landscape + the grid (playable at any reasonable resolution)
 
-S=P S=A T=A S=P T=A T=P
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Needs:
+Sight of the grid only.
 
-Play a designed cue from biolumApplyBody when the night glow turns on. Call impactSound on contact with a glowing body. Give the night body a shapeRecipe silhouette that is the glow, not only an emissive lerp.
+### 116. C-101 — F-GAME-121 (Bouncer chirp frequency retune 2400->560 Hz)
 
-### C-167 — BA-2 world surfaces (rows 14/60/32)
+Cells not PRESENT: sight, touch, smell, taste, time.
 
-S=P S=P T=P S=P T=A T=P
+Graded as the chirp frequency only. The bouncer body is C-098.
 
-Needs:
+### 117. C-106 — Lost-features port (F-GAME-84 giver seats S2-S10 + S-Joi, F-GAME-67..72)
 
-Play a parts-list cue from ba2WorldChannels instead of uiSound open and the rift preview. Call impactSound from contact with a listed block or a walked slope, not from the open stagger. Draw each row's glyph as a shapeRecipe silhouette rather than a text mark.
+Cells not PRESENT: sight, touch, smell, taste, time.
 
-## 4 missing
+Batch is incomplete on screen: seated givers render and speak; Joi has no body. Realm-accent color is not smell.
 
-### C-005 — Loading word trail
+### 118. C-110 — Death-band mechanism fix (F-GAME-44 sibling, rear-hemisphere gate + landing re-check)
 
-S=P S=A T=A S=A T=A T=P
+Cells not PRESENT: sight, sound, touch, smell, taste.
 
-Needs:
+The player mostly notices a miss. The six-tick hold is real and not drawn.
 
-sound (ABSENT): In trailRender, play a cue that is the trail's own voice as each word lands; the interval is silent. touch (ABSENT): Give #trail-line a contact that calls impactSound; the trail starts on its own at boot. smell (ABSENT): Color #trail-line from scentUiAccent of a SCENT_CLASSES class; #41618c is splash ink. taste (ABSENT): Give the trail a shapeRecipe silhouette; the line is words.
+### 119. C-114 — F-GAME-129 (too much text)
 
-### C-011 — Speedrun modes
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-S=P S=A T=A S=A T=A T=P
+Less text on the play HUD. No other channel.
 
-Needs:
+### 120. C-116 — EXE+1 R2 Graphics #1 - realm palettes & colour identity (F-GAME-7/F-GAME-65)
 
-sound (ABSENT): In srArm / the move that starts the clock, play a speedrun-owned cue; the arm only toasts. touch (ABSENT): On arming or finishing the run, call impactSound for the run's own material; the menu click is the menu's contact. smell (ABSENT): Color #runtimer from scentUiAccent of a SCENT_CLASSES class; the timer is HUD cyan. taste (ABSENT): Give the timer a shapeRecipe silhouette; formatRunTime is text.
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-### C-026 — Phone fix (console touch + tune entry + layout)
+Realm colors are sight. Fog, sky, and terrain tint are not smell.
 
-S=P S=P T=P S=A T=A T=A
+### 121. C-122 — F-GAME-131 (phone screen busyness fix)
 
-Needs:
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-touch (PARTIAL): Call impactSound from the tune-pad touchstart and from nfconsole-close's tBtn; today only t-jump, t-strike, and t-more do, and a pad only plucks. smell (ABSENT): Accent the touch dock or the pads from scentUiAccent of a SCENT_CLASSES class. taste (ABSENT): Give the phone dock a shapeRecipe silhouette; the controls are rectangles. time (ABSENT): Give the phone layout a cycle or decay of its own; the media rules are a static layout.
+sound: a phone-layout sound of its own. touch: an impact at the dock that is this fix, not M4b. smell: a scent-class accent on the satchel. taste: a shapeRecipe silhouette for the dock. time: a temporal law of the layout, not the ward fade.
 
-### C-029 — Full/Lite packaging (two downloads, Lite default)
+### 122. C-123 — F-GAME-132 (mouse drag re-capture, either button)
 
-S=P S=A T=A S=A T=A T=P
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Needs:
+sound: a drag-capture sound that is not an M5 "own" record. touch: impactRecipe at drag-begin/land owned by this item. smell: a scent class on the capture. taste: a shape change. time: a duration that is the drag, not a retry floor.
 
-sound (ABSENT): Play a cue owned by the Lite loader as bytes arrive; the splash is silent. touch (ABSENT): On #nf-load-retry or the full-version link, call impactSound; the click is silent. smell (ABSENT): Fill #nf-load-fill from scentUiAccent of a SCENT_CLASSES class; the gold gradient is not that table. taste (ABSENT): Give the two downloads a shapeRecipe silhouette; the cover is a photograph and the rest is text.
+### 123. C-124 — F-GAME-133 (context-sensitive mouse capture)
 
-### C-034 — F-1/F-2 Libby playtest fixes
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-S=P S=A T=A S=A T=A T=P
+sound: an intent-capture sound that actually plays. touch: impact at the intent lock owned here. smell: scent class. taste: shape. time: a temporal law of leaving the world, not a holdoff.
 
-Needs:
+### 124. C-128 — F-GAME-138 (text renders 40 percent larger)
 
-Sound: play a uiSound or a gravity beat from the menu-unstick click. Touch: call impactSound on that click with a named material. Smell: underline the unstick row with scentUiAccent of a class. Taste: give the correction a shapeRecipe mark instead of a text toast alone.
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-### C-040 — Music Wiring MW-1..MW-4
+sound: a text-scale sound. touch: an impact on a text surface. smell: a scent accent on scaled text. taste: a shape change with the scale. time: a temporal law of the type.
 
-S=A S=P T=A S=A T=A T=P
+### 125. C-129 — F-GAME-139 (the board panel is not busy)
 
-Needs:
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Sight: draw the current track or bar on a HUD the player sees. Touch: call impactSound on a music-specific contact, which the M4B row says does not exist yet. Smell: accent that HUD from a scent class. Taste: give the now-playing mark a shapeRecipe instead of a filename only.
+sound: a fold sound that is this item, not Q3 uiSound. touch: impact on the section header owned here. smell: scent class on a group. taste: a shape of open vs folded. time: a fold duration.
 
-### C-043 — Portal 168 Workshop + #24 harness hardening
+### 126. C-130 — F-GAME-140 (the menu row is not busy)
 
-S=P S=P T=P S=A T=A T=P
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Needs:
+sound: a menu-row sound owned here. touch: impact on the expander owned here. smell: scent class. taste: shape of the folded row. time: a fold duration.
 
-Sound: play a depart glide from beginTransit and an arrival root tone from endTransit, and a workshop track from musicTrackForRealm. Smell: accent the workshop from a scent class, not void or fog. Taste: give the workshop gate a shapeRecipe. Time: run a workshop-own cycle instead of the shared rift sine.
+### 127. C-131 — F-GAME-141 (the EE pill is never covered)
 
-### C-046 — EE 1405 playtest batch (F-GAME-50/51/52)
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-S=P S=P T=P S=P T=A T=P
+sound: a pill sound owned here. touch: a contact on the pill. smell: a scent accent on the pill. taste: this item's own shape, not Q4's dataset. time: an epoch pulse owned by the clearance.
 
-Needs:
+### 128. C-133 — F-GAME-143 (travel is legible)
 
-Sound: give the crossing a depart glide and an arrival root tone, and stop playing the code ticks only inside doCross. Touch: call impactSound from a contact that can read the accel, which row 24 says is missing. Smell: give the accel leg a scent class of its own; F-GAME-50 has no code to tint. Taste: give the portal a shapeRecipe instead of the shared circle.
+Cells not PRESENT: sight, sound, touch, smell, taste.
 
-### C-059 — F-GAME-85 + F-GAME-86 (water/sand voice cues)
+Sight: make the hop open sentence a real sentence. This session's #comms showed the ${realmName(state.realm)} source text from game3.js:13906. sound: EE 3010 — OPEN, DEPART, ARRIVE as three sounds; code ticks on OPEN not after the crossing; ARRIVE adds a destination root; Workshop ARRIVE dry. Add transitPitchFor. Stop beginTransit sfx.portal() and the post-realm travelSound("portal",{code}). touch: an arrival impact owned here. smell: a travel scent class owned here. taste: a travel shape.
 
-S=P S=P T=P S=A T=A T=P
+### 129. C-137 — EXE+1 R2 Graphics #8 (video tuning surface)
 
-Needs:
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Touch: call impactSound from sandMeltCue the way the river entry calls m4Touch(66). Smell: underline the cue toast with scentUiAccent of S-WATER or the sand block class. Taste: give the cue a shapeRecipe mark. Time: decay or repeat the sand cue on its own clock, not only a session count and a toast timeout.
+sound: a preview tone owned by the tuning pass. touch: a live impact on the slider (the m4Touch call is commented out). smell: a scent of the tuned picture. taste: a shape of the control. time: a tuning envelope.
 
-### C-075 — F-GAME-94 (HP bars)
+### 130. C-143 — EXE+1 R2 Gameplay #6 (CX5-3 amendment, off-screen orange flash)
 
-S=P S=P T=P S=A T=A T=A
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Needs:
+sound: a direction sound owned by the orange flash. touch: an impact of the off-screen hit owned here. smell: a scent class of that hit. taste: a shape of the flash. time: a clock that changes the hit, not the 0.7s fade.
 
-Sound: the bar needs a voice in syncHpBarSprite; recording row 57 as "own" plays nothing. Smell: the segment colours would have to be a class hex on an accent, not the hearts palette. Taste: the sprite would need a silhouette. Time: the bar would need its own drain; a one-step redraw is not a clock.
+### 131. C-144 — Worldgen: large-scale caves and mountains
 
-### C-078 — Portal Integration Slice 1 — Arrival tells the truth (F-GAME-52 integration)
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-S=P S=P T=P S=A T=A T=A
+sound: a cave or mountain sound. touch: a rockfall or cave-floor impact with a generated-terrain identity. smell: this item applying SCENT_BLOCK_CLASS while you stand in cave or mountain blocks. taste: a shape of the range or gallery. time: a temporal law of the landform.
 
-Needs:
+### 132. C-146 — Presence rectification Q2 touch to sound (impactSound vocabulary)
 
-Sound: travelSound("portal") and the arrival of endTransit would need the destination's root tone, and beginTransit would need a depart glide rather than sfx.portal()'s fixed arpeggio. Smell: the arrival toast or the landing would need a class accent, not the sky. Taste: the arrival has no shape. Time: an 8000 ms toast is not a mechanism.
+Cells not PRESENT: sight, sound, smell, taste, time.
 
-### C-092 — F-GAME-120 (standing rift crosses from its own cell's ground)
+sight: a visual tell of the impact in this vocabulary (the ring is Q5). sound: an as-is sound that is not the impact. smell: a scent class of the material. taste: a shape of the blow. time: a temporal law outside the envelope.
 
-S=P S=P T=P S=P T=P T=A
+### 133. C-147 — Presence rectification Q3 voice/UI/travel sound
 
-Needs:
+Cells not PRESENT: sight, sound, touch, smell, taste.
 
-Give the own-cell completion in endTransit its own travelRecipe contour instead of the shared rift release. Tint the ring from a class that belongs to the edited-ground crossing, not the shared rift S-GLIMMER. Give the own-cell ring a shapeRecipe of its own in showRiftEnd. Animate the approach in transitStep on a clock that belongs to this crossing.
+sight: a visual of voice/UI/travel. sound: EE 3010 OPEN/DEPART/ARRIVE as three sounds; ticks on OPEN not after the crossing; ARRIVE adds a destination root; Workshop ARRIVE dry. transitPitchFor is absent. Stop sfx.portal() in beginTransit and the post-crossing portal code ticks. touch: an impact of a UI act. smell: a scent of a giver or crossing. taste: a shape of the act.
 
-### C-103 — F-GAME-123 (mouse auto-capture, capture moving / release stopped)
+### 134. C-150 — Presence rectification Q6 internal set surfaces
 
-S=P S=P T=P S=A T=A T=P
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Needs:
+sound: the Q6 surface itself playing a sound. touch: the surface playing an impact. smell: the surface assigning a scent class. taste: the surface assigning a shape. time: a temporal law of the surface, not a printed duration. chemtrace and hardcoreviewer (:1459, :1466) are still data-only.
 
-Draw a capture mark on the HUD inside autoCaptureStep while the lock is held. Play a capture voice from the auto cause only, not the shared press shared with rows 107, 110, and 126. Tint that mark with scentUiAccent. Give the capture mark a shapeRecipe.
+### 135. C-152 — M1 signatureVoice extension (immersion-gate step 1)
 
-### C-104 — F-GAME-124 (Nova Heart fully heals)
+Cells not PRESENT: sight, touch, smell, taste, time.
 
-S=P S=P T=A S=A T=P T=P
+Sight: a visible tell of the new calls. Touch: an impactSound at the reveal (the thunks are the voice, not the impact table). Smell: a class color assigned by M1. Taste: a silhouette for the extended kinds. Time: a clock of the voice other than L6's later night register.
 
-Needs:
+### 136. C-153 — Lighting L2 Glass Catches the Sun
 
-Play a heal voice in the checkQuest-true branch beside state.hp = state.maxHp, separate from the quest chime. Call impactSound when the fox meets the Deep Stone in that branch. Tint the heart sprite or the filled #hearts from a scent class. Fill state.hp across the stone heart's pulse in stepStoneHeart instead of one assignment.
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-### C-105 — F-GAME-125 (portals in 168 empty, frames render destination)
+Sound: a glass voice when the glint peaks. Touch: an impact on sun-struck glass. Smell: a scent class on the glint. Taste: a shape change of the pane. Time: a clock of the glint other than the camera angle.
 
-S=P S=A T=A S=P T=P T=A
+### 137. C-154 — Lighting L1 Sun-True Faces
 
-Needs:
+Cells not PRESENT: sound, touch, smell, taste, time.
 
-Play a designed destination voice from renderViewportPane when a frame first shows its scene. Call impactSound when that texture is applied to the pane. Tint the destination picture's accent with the frame's S-GLIMMER, not only the bars, and not the destination fog. Animate the first fill of the pane in syncViewports.
+Sound: a tone of the lit face. Touch: an impact on a sun-true face. Smell: a class color in the bake. Taste: a shape that follows the sun. Time: an L1 clock (the shade is static until something else remeshes).
 
-### C-109 — Portal live-view (EE 1915 item, each portal frame shows its destination)
+### 138. C-160 — Melt sound W-2 (Total Immersion)
 
-S=P S=A T=P S=P T=P T=P
+Cells not PRESENT: sight, touch, smell, taste, time.
 
-Needs:
+Touch: call impactSound with M7 at the melt (the press explicitly dropped that call). Sight: a visual that this voice adds. Smell: a class color on the hiss. Taste: a shape of melt versus set. Time: a clock of the voice other than its envelope; do not count M2's flow here.
 
-Play a live-view voice from renderViewportPane when a pane refreshes. Call impactSound from that refresh, not only from useViewport. Tint the live picture's accent with S-GLIMMER instead of destination fog. Give the refreshing pane a shapeRecipe deformation that is the live view.
+### 139. C-170 — M2 batch 1 - time carriers (rows 118/95/43/37)
 
-### C-111 — Small One dodge mechanic, The Scatter (F-GAME-126)
+Cells not PRESENT: sight, sound, touch, smell, taste.
 
-S=P S=P T=P S=A T=A T=A
+Sight: a visible death-band hold and a visible wade pulse (both run without a picture). Sound: a voice of any of the four clocks. Touch: impacts for melt flow, death band, and the stroke (only the wade re-fires one). Smell and taste: none of the four assign them. Row 95's countdown is not read by the fight verdict (world.js:1492). Row 37's duration is received and no verdict reads it (game3.js:18822); the fade is the visible half.
 
-Needs:
+### 140. C-017 — Repo canonical home
 
-Move the Small One mesh on a scatter pose in syncSmallOne when the outcome is dodge, not only the popup. Tint that pose with his S-GLIMMER halo. Give the scatter a shapeRecipe displacement. Play the dodge across a timed arc instead of an instant count of 0.
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-### C-112 — F-GAME-127 (enemy locomotion, enemies walk or run, never teleport)
+Sight, sound, touch, smell, taste, and time each need a player-facing mechanism of the repo home. A git push and a ship stamp are not senses.
 
-S=P S=A T=A S=A T=A T=P
+### 141. C-019 — Current ship (merge + stage, demo20)
 
-Needs:
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-Play a step voice from the interpolated pose when a monster's feet cycle. Call impactSound on that step contact. Tint the moving body with its kind scent for the stride. Give the walk a shapeRecipe gait on the mesh, not only a position blend.
+Every channel is absent: the demo20 merge and stage have no player surface. A stamp, a title hover, and a save-merge are not that ship.
 
-### C-113 — F-GAME-128 (galaxies move slowly)
+### 142. C-022 — Everything ship (demo24)
 
-S=P S=A T=A S=A T=A T=P
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-Needs:
+Every channel is absent. The demo24 merge and stage have no player surface. The later ship log is a different item.
 
-Play a sky voice from the drift in the frame that sets skyGalaxies.rotation. Call impactSound only if a sky-facing contact exists; otherwise add one on the galaxy disc. Put the drift colour on an emissive or UI accent, not galaxyTint in the sky. Give the slow turn a shapeRecipe of the disc that changes with the angle.
+### 143. C-025 — GTM snippet (fox.phext.io)
 
-### C-122 — F-GAME-131 (phone screen busyness fix)
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-S=P S=A T=P S=A T=A T=P
+Every channel is absent. The GTM script tag is not a sight, sound, touch, smell, taste, or time mechanism.
 
-Needs:
+### 144. C-027 — EE 995 feedback batch (11 orders)
 
-Sound: play a cue that belongs to the satchel opening in setTouchSheet, not only the dock's contact tick. Smell: tint the dock stones from a scent-class accent. Taste: give the satchel stone its own silhouette in shapeRecipe. Time: replace the 700 ms ward fade with a cycle that changes the dock itself.
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-### C-124 — F-GAME-133 (context-sensitive mouse capture)
+No channel covers all eleven orders. Sound, touch, smell, taste, and time are missing on the orders that are only a palette, a menu, or a placed mesh. Sight is missing a single surface that is the batch.
 
-S=A S=A T=P S=A T=A T=P
+### 145. C-028 — EE 1023 feedback batch
 
-Needs:
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-Sight: show the intent holdoff or the surplus-motion exit on a HUD mark. Sound: play a cue in m4CaptureContact when cause is intent; the own seam is silent. Smell: colour that mark from a scent class. Taste: give the mark its own shapeRecipe.
+Every channel is only on some of the eight orders. The asked screen-warp is a walked bore (game3.js:13998 says no screen warp). Smell, taste, sound, touch, and time do not cover dialogue, the beacon, and the carve together.
 
-### C-126 — F-GAME-135 (falling damage)
+### 146. C-029 — Full/Lite packaging (two downloads, Lite default)
 
-S=P S=A T=P S=A T=A T=A
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-Needs:
+Every channel is absent. Two downloads with Lite as the default are not a player surface in demo345. The boot bar is not that choice.
 
-Sound: play a fall-damage cue in the dmg > 0 branch, distinct from the landing impact. Smell: tint the damage flash from a scent class. Taste: give the hard landing a silhouette in shapeRecipe. Time: make the bite change over a span of the landing, not only the height formula.
+### 147. C-030 — EE 1034 feedback batch (go-live gate 1 of 2)
 
-### C-137 — EXE+1 R2 Graphics #8 (video tuning surface)
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-S=P S=P T=A S=A T=A T=A
+Sight, sound, touch, smell, and time cover coins or the tunnel, not the flight gate or item-purpose text. Taste needs a silhouette of this batch. The flight gate is still a predicate.
 
-Needs:
+### 148. C-031 — EE 1037 feedback batch (go-live gate 2 of 2)
 
-Touch: move m4Touch(123) out of the comment so a slider input calls impactSound. Smell: tint the slider from a scent-class accent. Taste: give the tuning control a shapeRecipe. Time: let a slider value keep changing the picture over a span, not only on input.
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-### C-146 — Presence rectification Q2 touch to sound (impactSound vocabulary)
+The heart mesh is unwired (shapeRecipe says so) and exo-dreams was not found, so no channel covers every part. Smell needs a scent class on the heart, the slam, the skills, and Joy's fight voice.
 
-S=P S=P T=P S=A T=A T=A
+### 149. C-032 — Build 42 producer set (P-1..P-6, S-1..S-3)
 
-Needs:
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-Sight: call flashContactTell, or a tell of this vocabulary, from every impactSound site, not only the one monster contact. Smell: tint that tell from the material's scent class. Taste: give the contact a shapeRecipe. Time: let the contact change over a span of the hit, not only an envelope decay.
+S-3 copy/docs has no player surface, so no channel can be PRESENT for P-1..P-6 and S-1..S-3 together. Taste needs a silhouette of each named part. Sound, touch, smell, and time are missing on the solver and the docs.
 
-### C-148 — Presence rectification Q4 shape language (taste to shape)
+### 150. C-033 — Build 42 composition (consumer)
 
-S=P S=A T=A S=A T=P T=P
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-Needs:
+Every channel is absent. The consumer merge is not a player surface. Do not credit the producers' pictures as this item.
 
-Play a designed cue from shapeRecipe's own seam (not M6's familyMotif) when a shape is first seen. Call impactSound on contact with that mesh. Tint the shape's emissive or a UI accent from its scent class. Drive a temporal silhouette change for the other Q4 classes the way q4MuffinStageAt changes the muffin, not only the eaten dome.
+### 151. C-035 — Build 42 launch set (T-3, W-1..W-5, MP-1, gravity dial, T-2)
 
-### C-161 — Lighting L3 Glow That Gives Light (Total Immersion)
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-S=P S=A T=A S=A T=A T=P
+W-3's license dialog was not found as a playing panel, so sight cannot cover every named part. Sound, touch, smell, taste, and time are missing on the log, the feedback door, or the bar.
 
-Needs:
+### 152. C-037 — Play 1 feedback batch (build 42 playtest)
 
-Play a designed cue from stepGlowPool when a cluster takes a light. Call impactSound on contact with a glowing block. Color the pool light from a scent class, not glowColorFor's ember table or accent2. Give the cluster a shapeRecipe silhouette distinct from the cubes.
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-### C-165 — BA-1 proving-report surfaces
+Smell and taste are absent. Sight, sound, touch, and time are only on some Play 1 orders (white-out, hurt noise, strike tick, heat fade), not the whole batch.
 
-S=P S=P T=P S=P T=A T=P
+### 153. C-038 — Playtest-fix ship (Grok demo69 playtest fixes, F-GROK batch)
 
-Needs:
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-Play a proving-report cue from ba1ProvingChannels instead of uiSound open and coinDrop. Call impactSound from contact with the checked thing, not from the menu-open stagger. Draw the shapeFamily as a shapeRecipe glyph, not only dataset.family. Feed ba1CheckRecord a real last-run age so ba1CheckLines can show the seconds.
+Smell and taste are absent. The other channels cover only some F-GROK notes (the hit flash, the audio unlock, the heat), not the whole batch.
 
-### C-171 — CAND-LEGS-1 the cheap completions (rows 12/108/111/109, 28/54)
+### 154. C-045 — crossHomeToNova per-attempt logging instrumentation
 
-S=P S=P T=A S=P T=A T=A
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-Needs:
+Sight: the attempt log never reaches the player. Sound: the log is silent. Touch: the log has no impact. Smell: the log has no scent class. Taste: the log has no shape. Time: a harness retry is not a player clock.
 
-Give row 29 a real sound site and play rows 28 and 54 instead of only m5Seam "own". Call impactSound from candLegsSm's own seam. Give the recall key and the meeting floater a shapeRecipe silhouette. Add a temporal mechanism in candLegsSm, not a one-shot record.
+### 155. C-049 — EE 1427 playtest batch (F-GAME-60/61/62/44 + slope/contact harness)
 
-### C-173 — WHISTLER-REWORK - the stop struck, the prowl built
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-S=P S=A T=A S=A T=A T=P
+Sight: the contact-noise fix and the slope harness show nothing. Sound: Joy's station is deliberately silent, and the slope harness is silent. Touch: Joy staying in view has no impact, and the slope harness has none. Smell: no part wears a scent class. Taste: only Joy has a figure. Time: contact is instant and the slope harness is not a player clock.
 
-Needs:
+### 156. C-051 — crossHomeToNova second-call-site timeout follow-up
 
-Play a prowl cue from the flicker transit block when the beat leaves the burst. Call impactSound when the prowl circle or shift meets the fox. Tint the prowl from his scent class inside that block. Give the prowl stance a shapeRecipe silhouette distinct from the burst.
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-### C-174 — SCENT-SPACED-REPETITION - pads replay on a spaced-repetition schedule
+Sight: there is no timeout landing to see. Sound: the follow-up plays nothing. Touch: it strikes nothing. Smell: it has no scent class. Taste: it has no shape. Time: the timeout is a harness wait.
 
-S=A S=P T=A S=A T=A T=P
+### 157. C-065 — F-GAME-77 XS-1 (ExoSand warm sand + melt)
 
-Needs:
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-Show the ladder (which pad, which gap) from scentSrEncounter on a HUD or on the body. Call impactSound on contact when a pad is due. Have the schedule paint the class hue, and withhold it when the pad is not due, instead of leaving the halo to the reveal. Give a due pad a shapeRecipe silhouette.
+Sight: warmth tints the sand, but the melt state this item names is never reached. Sound: only the warm breath plays; there is no melt voice. Touch: warming is not an impact. Smell: the tint is terrain colour. Taste: the sand is not reshaped. Time: only warm and cool tick; melt has no clock here.
 
-## 5 missing
+### 158. C-079 — Modularization Step 1 — MUSIC-CORE extraction (music.js)
 
-### C-002 — Ladder shop
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-S=P S=P T=P S=A T=P T=A
+BA-2 modules menu (game3.js:1330 row 60, "The pieces the world is made from") is a later surface, not this extraction. No player channel on the split itself.
 
-Needs:
+### 159. C-086 — Telemetry client emitter (F-GAME-115..118)
 
-sound (PARTIAL): In buyRungFromPanel, play a shop-owned cue on a successful buyRung (the board's uiSound open is the panel, not the rung). touch (PARTIAL): On the buy button in renderShop, call impactSound for the rung's own material x action; toggleBoard's m4Touch(115) is the board's wood, not the shelf. smell (ABSENT): Tint each rung row from scentUiAccent of a class in SCENT_CLASSES; GEAR_TIERS colors are not that table. taste (PARTIAL): Draw the bought rung from its shapeRecipe silhouette in renderShop; the 11px tierMarkerSVG icons are not the rung. time (ABSENT): Give a rung a cycle, decay, or schedule inside buyRung/renderShop; the Christmas beat lock is not a clock.
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-### C-007 — Fox Vision
+No Q6/BA surface displays the stream. surfaceRecipe kinds are visualbar, deathrecord, report, chemtrace, hardcoreviewer, plus BA rows. This item stays internal.
 
-S=P S=A T=A S=A T=A T=A
+### 160. C-100 — Snapshot/persistence engine (proposals 1+3)
 
-Needs:
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-sound (ABSENT): In toggleFoxVision, play a cue that is Fox Vision's own; the N press is silent. touch (ABSENT): On the vision contact (not KeyN), call impactSound for the vision's own material; t-vision only calls toggleFoxVision. smell (ABSENT): Paint the revealed body or the Heart outline from scentUiAccent of a SCENT_CLASSES class; the boost multiplies the material's own emissive. taste (ABSENT): Give Fox Vision its own shapeRecipe silhouette; it only raises other bodies' opacity. time (ABSENT): Give the vision a cycle or decay in its own substance; the opacity ease is a one-shot fade to a held full presence.
+Internal. ui save and the glass impact at recordSnapshot are not a player surface. Q6 shows deathrecord/report/visualbar, not this engine.
 
-### C-008 — Strike hint
+### 161. C-136 — EXE+1 R2 Graphics #7 (the visual bar itself)
 
-S=P S=A T=A S=A T=A T=A
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-Needs:
+sight: a played record so the six surfaces (light, atmosphere, sky, ground, frames, surface) render current or aged, not the empty "not yet walked" lines. sound, touch, smell, taste, time: assign them on that rendered bar.
 
-sound (ABSENT): In setGuardianEncounter, play a cue that is the hint's own; Joy's guardian-contact line is another item. touch (ABSENT): Give #striker a contact that calls impactSound; it is pointer-events none. smell (ABSENT): Border #striker-cap from scentUiAccent of a SCENT_CLASSES class; #00c8ff is HUD cyan. taste (ABSENT): Replace the F/CLICK/STRIKE letter with a shapeRecipe silhouette of the hint. time (ABSENT): Change the hint's own substance on a clock; strikerbulge is a cosmetic scale loop.
+### 162. C-149 — Presence rectification Q5 visual tells for audio-only features
 
-### C-010 — In-game console
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-S=P S=A T=A S=A T=A T=A
+sight: wire tellRecipe grant and hop so those tells render. sound: not this item. touch: an impact of a tell. smell: a scent class, which this pass refuses. taste: a shape of a tell. time: step grant/hop decay, and a music-tell clock that is not only the CSS loop.
 
-Needs:
+### 163. C-151 — CAND-FH2-1 phantom-attacker dist fix
 
-sound (ABSENT): In nfConsoleToggle, play a console-owned cue; the pane is silent. touch (ABSENT): On nfconsole-close / btn-console touch, call impactSound; tBtn only does that for t-jump, t-strike, and t-more. smell (ABSENT): Accent #nfconsole from scentUiAccent of a SCENT_CLASSES class. taste (ABSENT): Give the console a shapeRecipe silhouette; it is a text log. time (ABSENT): Give the console a cycle or decay of its own; lines stay until cleared.
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-### C-016 — Warp text
+Sight: a player-facing fight tell of the true range (the pass only fills monstersNear.dist). Sound: a voice on the corrected range. Touch: an impact on that range. Smell: a class color of the attacker tied to the fix. Taste: a shape of the range. Time: an age or hold on the reported distance. The fight mesh was not changed.
 
-S=P S=P T=A S=A T=A T=A
+### 164. C-157 — M4 touch to sound (Total Immersion)
 
-Needs:
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-sound (PARTIAL): In showGravityWarp, play a cue that is the warp card's own; sfx.flip and sfx.degauss belong to the inversion. touch (ABSENT): Give #warpcard a contact that calls impactSound; the card is pointer-events none. smell (ABSENT): Color #warp-name from scentUiAccent of a SCENT_CLASSES class; the glow is #00d9ff. taste (ABSENT): Give the warp card a shapeRecipe silhouette; GRAVITY INVERSION!! is a text label. time (ABSENT): Give the card a cycle or decay in its own substance past a one-shot; WARP_MS and the warpin keyframes are a toast hold.
+Touch: play the seam-null rows (world geometry, palettes, sky, sand presence, flight, forms, death band, stroke, variants, and the rest listed at game3.js:412-448) and actually call m4Touch(123) — it is commented out at game3.js:18163. Sight, sound-as-is, smell, taste, and time: this pass assigns none of them.
 
-### C-018 — Scheme preference — AWEF (demo19)
+### 165. C-158 — M5 sound assignments (Total Immersion)
 
-S=P S=P T=A S=A T=A T=A
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-Needs:
+Sound: the own rows (45, 55, 57, 58, 84, 107, 110, 126, and the CAND-LEGS own calls) only increment M5_SEAMS and return null, so their sound is the pre-existing one. No travel seam is called. Wire m5MeltDuration or drop it. Sight, touch, smell, taste, and time are not assigned by this pass.
 
-sound (PARTIAL): Play N-03-AWEF from setScheme itself, not only when renderGuide's current step is move. touch (ABSENT): A scheme key that only walks the fox is not this item's touch; give the scheme control a contact that calls impactSound. smell (ABSENT): Accent the Controls button from scentUiAccent of a SCENT_CLASSES class. taste (ABSENT): Give the scheme a shapeRecipe silhouette; the control is a text button. time (ABSENT): Give the scheme a cycle or schedule of its own; setScheme applies at once.
+### 166. C-162 — M5b sound remainder
 
-### C-019 — Current ship (merge + stage, demo20)
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-S=P S=A T=A S=A T=A T=A
+Sound: row 74 (game3.js:14175) does not call a player; it records the pre-existing rift release. Sight, touch, smell, taste, and time are not assigned by these remainder calls.
 
-Needs:
+### 167. C-163 — M4b touch remainder
 
-Sound: mergeToHosted (game3.js:18073) only writes menu notes. Give the merge its own cue. Touch: the row is a button with no impactSound. Smell: the row has no scent-class accent. Taste: the row is a label, not a shape. Time: the click does not run a clock of its own. The 20s chart probe is the transport, not this row.
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-### C-024 — AWEF canonical mapping fix
+Touch: the unseamed remainder (music wiring, portraits, x-factor toast, Joy hum, telemetry, landscape grid, music-flow, visual bar) still returns null. Sight, sound-as-is, smell, taste, and time are not assigned.
 
-S=P S=P T=A S=A T=A T=A
+### 168. C-171 — CAND-LEGS-1 the cheap completions (rows 12/108/111/109, 28/54)
 
-Needs:
+Cells not PRESENT: sight, sound, touch, smell, taste, time.
 
-sound (PARTIAL): Play the N-03-AWEF take from the mapping itself (the KeyF-forward branch), not only while the guide's move step is current. touch (ABSENT): Walking on F is a keypress that moves the fox, which is not this item's touch. Call impactSound on the scheme control. smell (ABSENT): Accent the AWEF control label from scentUiAccent of a SCENT_CLASSES class. taste (ABSENT): Give the mapping a shapeRecipe silhouette; it is a key table. time (ABSENT): The mapping applies at once in setScheme; it has no cycle of its own.
-
-### C-038 — Playtest-fix ship (Grok demo69 playtest fixes, F-GROK batch)
-
-S=P S=P T=A S=A T=A T=A
-
-Needs:
-
-Sound: play a designed cue from flashStrikeTell, not only sfx.unlock. Touch: call impactSound at the strike-tell seam. Smell: accent the low-hp wash from a scent class, not a sky galaxy. Taste: give the tell a shapeRecipe mark. Time: fade the wash on its own clock instead of setting opacity with transition none.
-
-### C-039 — World geometry batch (F-GAME-7/8/9)
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Sound: play a cue when a wg surface is first stood on. Touch: call impactSound from a landing that can name the wg material. Smell: emissive-tint that surface from SCENT_BLOCK_CLASS, not fog or void. Taste: give the wg form a shapeRecipe. Time: change the wg surface on a clock of its own, not only at realm entry.
-
-### C-064 — F-GAME-88 D1 (dopamine loop readout)
-
-S=P S=P T=P S=A T=A T=A
-
-Needs:
-
-Sound: give the floater its own tone in syncHud instead of uiSound("press"). Touch: impactSound has to come from a contact with the readout, not from the number appearing. Smell: pass a class into coinFloater so the underline uses scentUiAccent. Taste: the +N text needs a shape, which this readout does not have. Time: a 2100 ms removal is not a mechanism; the floater would need its own rise or decay clock.
-
-### C-069 — ExoSand PRESENCE FIX (F-GAME-77/78)
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Sound: the hue correction in thermalWarmMultiplier would need its own voice when the tint first reads as heat. Touch: a contact at the warm face would need impactSound. Smell: the heat hue would have to ride emissive or a UI accent. Taste: the sand face would need a silhouette, not a recolored cube. Time: the fix would need its own clock; warmth's 120 ms step is the thermal field's.
-
-### C-070 — F-GAME-45 FIX (your account on the board)
-
-S=P S=P T=A S=A T=A T=A
-
-Needs:
-
-Sound: renderIdentity would need its own cue when the account section is drawn, not only uiSound on a later home write. Touch: the board section would need impactSound on a real contact. Smell: a class accent on the account heading. Taste: the account is text. Time: the epoch label is not a clock.
-
-### C-087 — F-GAME-119 mobile presentation slice
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Sound, touch, smell, taste, and time: the slice is a media query. It would need its own cue, an impactSound on a control that is this layout's, a class accent, a silhouette, and a clock. Rearranging the dock is only sight.
-
-### C-088 — Historic-variants registry regeneration (pin 1659)
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Sound, touch, smell, taste, and time: the regeneration is data in the dropdown. Those channels would need a voice, a contact, a class accent, a silhouette, and a clock of the registry itself. The play button is the menu's.
-
-### C-093 — F-GAME-119 landscape + the grid (playable at any reasonable resolution)
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Play a designed uiSound from a viewport-grid seam when the F-GAME-119 media query restacks the HUD. Call impactSound from that same layout seam. Tint a grid edge with scentUiAccent. Give the restacked cluster a shapeRecipe silhouette. Animate the restack over time in the F-GAME-119 rules.
-
-### C-100 — Snapshot/persistence engine (proposals 1+3)
-
-S=P S=P T=P S=A T=A T=A
-
-Needs:
-
-Paint the new snapshot entry in renderSaveState when recordSnapshot returns. Call the glass impact from a player contact with a snapshot control, not from the write itself. Tint that control with scentUiAccent("S-COLD") for the glass shutter. Give the snapshot a shapeRecipe mark. Animate the index entry in over a hold in recordSnapshot.
-
-### C-101 — F-GAME-121 (Bouncer chirp frequency retune 2400->560 Hz)
-
-S=P S=P T=P S=A T=A T=P
-
-Needs:
-
-Show the 560 Hz retune on the chirp pose in syncBouncer (a visible mark that is this frequency). Fire m4Touch(83) when the player contacts the Bouncer during the chirp, not only from bouncerSpringDue. Tint the chirp pose with the bouncer S-METAL accent. Give the chirp a shapeRecipe deformation. Make the 560 Hz tone itself sweep or decay as this item's clock inside bouncerSpring.
-
-### C-102 — F-GAME-122 (Bouncer attackability, strikeTarget follows visible body)
-
-S=P S=P T=P S=A T=P T=P
-
-Needs:
-
-Draw the accepted body and head centres in strikeTarget so the player sees the hit volume. Play a bouncer-attack voice from m5LandedStrikeRows instead of family "own". Tint those centres with S-METAL while they are the aim. Give the aim volume a shapeRecipe of the visible body. Give strikeTarget its own sample clock instead of reading bouncerMeshYOffsetAt.
-
-### C-114 — F-GAME-129 (too much text)
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Play a page voice from guidePagesFor when a step advances a page. Call impactSound on that page turn. Tint the guide page mark with scentUiAccent. Give the page a shapeRecipe card. Advance the waiting pages on guidePagesFor's own clock, not the toast timer.
-
-### C-116 — EXE+1 R2 Graphics #1 - realm palettes & colour identity (F-GAME-7/F-GAME-65)
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Play a realm-entry voice from applyRealmPalette. Call impactSound on the first landing after that apply. Put the realm identity on an emissive, halo, or UI accent, not on fog, sky, or the sun. Give the palette a shapeRecipe mark in the HUD. Cycle the applied light in applyRealmPalette instead of a one-shot set.
-
-### C-123 — F-GAME-132 (mouse drag re-capture, either button)
-
-S=A S=A T=P S=A T=A T=A
-
-Needs:
-
-Sight: show a capture state on the HUD when dragCap.canvasOrigin locks. Sound: play a drag-capture cue in m4CaptureContact for cause drag; the own seam is silent. Smell: tint that indicator from a scent class, not the wood stand-in. Taste: give the capture indicator its own shapeRecipe. Time: make the drag's retry change the capture over a real interval, not only the 500 ms floor.
-
-### C-128 — F-GAME-138 (text renders 40 percent larger)
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Sound: play a cue when the scaled text is shown, from the textscale call site. Touch: call impactSound on a tap of a scaled text surface, the seam row 114 leaves null. Smell: tint that surface from a scent-class accent. Taste: give the scaled readout a shapeRecipe. Time: let the scale change on a cycle of this text, not a fixed 1.4.
-
-### C-136 — EXE+1 R2 Graphics #7 (the visual bar itself)
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Sound: play a cue inside q6RenderVisualBar when the lines are drawn. Touch: call impactSound from the visual-bar menu row, the seam row 122 leaves null. Smell: tint those lines from a scent-class accent. Taste: give the bar a shapeRecipe. Time: let a surface verdict change the lines over a span, not a static empty record.
-
-### C-144 — Worldgen: large-scale caves and mountains
-
-S=P S=A T=A S=A T=P T=A
-
-Needs:
-
-Sound: play a cave or range cue at the mouth or the basin edge. Touch: call impactSound when the fox meets a cave mouth or a range step, the seam row 161 leaves null. Smell: tint that mouth from a scent class on a halo. Taste: give the range or gallery its own shapeRecipe. Time: let a cave or range change on a cycle, not a static noise field.
-
-### C-149 — Presence rectification Q5 visual tells for audio-only features
-
-S=P S=A T=A S=A T=A T=P
-
-Needs:
-
-Have the tell seam play the feature's own cue rather than only drawing it. Call impactSound from the contact tell's ring. Color the tell from a scent class, not the cool/violet/ember/crimson table. Give each tell a shapeRecipe silhouette instead of a frame edge or a torus. Replace the one-shot chirp/contact decays and the CSS shimmer with a cycle that changes the tell the way the Joy sway follows the phrase.
-
-### C-150 — Presence rectification Q6 internal set surfaces
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Play a designed cue from q6RenderDeathRecord / q6RenderReport when the surface opens. Call impactSound on contact with that panel. Border it with scentUiAccent of its class. Give the record a shapeRecipe mark instead of only q6line text. Advance the surface on its own clock rather than listing past EEs.
-
-### C-151 — CAND-FH2-1 phantom-attacker dist fix
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Play a designed cue from renderAggroDiag when the readout turns on. Call impactSound on contact with the panel. Tint #aggrodiag from a scent class. Give the distance row a shapeRecipe mark. Add a temporal mechanism in monsterDistFor's own surface, not only a live rewrite of positions.
-
-### C-152 — M1 signatureVoice extension (immersion-gate step 1)
-
-S=A S=P T=A S=A T=A T=A
-
-Needs:
-
-Draw a tell from signatureVoice at the moment the call plays. Call impactSound on contact with that kind as this item's touch. Tint the speaker from its scent class inside the voice seam. Give the call a shapeRecipe silhouette. Replace the one-shot voiceRevealed play with a temporal pattern in the voice itself.
-
-### C-153 — Lighting L2 Glass Catches the Sun
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Play a designed cue from stepGlassGlint when the glint level rises. Call impactSound on contact with the glass face. Tint the glint from a scent class, not viewLight's sunColor. Give glass a shapeRecipe silhouette instead of the cube tile. Drive the glint on a cycle of the glass itself, not only the view angle.
-
-### C-154 — Lighting L1 Sun-True Faces
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Play a designed cue from the L1 mesher when sun-true faces are built. Call impactSound on contact with a sunlit face. Tint the sun-facing shade from a scent class, not sunColor. Give the lit face a shapeRecipe silhouette. Advance sunTrueFaceShades on this item's own clock instead of a one-time bake.
-
-### C-157 — M4 touch to sound (Total Immersion)
-
-S=A S=A T=P S=A T=A T=A
-
-Needs:
-
-Draw a contact mark from m4Touch at the impact point. Add a non-contact cue in m4Touch (a voice or motif), since impactSound is the touch channel. Tint that mark from the material's scent class. Give the contact a shapeRecipe silhouette. Give the contact a cycle or decay of the thing touched, not only the impact envelope.
-
-### C-160 — Melt sound W-2 (Total Immersion)
-
-S=A S=P T=A S=A T=A T=A
-
-Needs:
-
-Draw the melt, set, or break from playMeltVoice at the cells the recipe names. Call impactSound on contact with melting sand. Tint that surface from the sand or glass scent class. Give the melt disc a shapeRecipe silhouette. Keep the voice alive across stepMeltFlow instead of one glide per stage.
-
-### C-162 — M5b sound remainder
-
-S=A S=P T=A S=A T=A T=A
-
-Needs:
-
-Draw a tell from the threat signatureVoice seam and the other M5b uiSound sites. Call impactSound on contact at those sites. Tint them from a scent class. Give the threat a shapeRecipe silhouette. Replace the one-shot presentation with a temporal pattern that lasts while the stance holds.
-
-### C-163 — M4b touch remainder
-
-S=A S=A T=P S=A T=A T=A
-
-Needs:
-
-Draw a contact mark from m4bTouch. Add a non-contact cue beside impactSound. Tint the contact from the row's scent class. Give the control a shapeRecipe silhouette. Give the contact a cycle or hold, not a one-shot impact.
-
-## 6 missing
-
-### C-017 — Repo canonical home
-
-S=A S=A T=A S=A T=A T=A
-
-Needs:
-
-sight (ABSENT): There is no player surface of the canonical-home push. Do not invent one; #ee-line is the ship stamp, not the repo. sound (ABSENT): No function in demo345 sounds the repo home. touch (ABSENT): No contact in demo345 is the repo home. smell (ABSENT): No surface of the repo home carries a SCENT_CLASSES accent. taste (ABSENT): No silhouette in demo345 is the repo home. time (ABSENT): No clock in demo345 is the repo home.
-
-### C-022 — Everything ship (demo24)
-
-S=A S=A T=A S=A T=A T=A
-
-Needs:
-
-sight (ABSENT): The visible stamp and SHIP_LOG headline do not name the demo24 everything-ship. Put that ship on the existing log if that log is its surface. sound (ABSENT): No cue belongs to the demo24 ship act. touch (ABSENT): No contact belongs to the demo24 ship act. smell (ABSENT): The stamp carries no SCENT_CLASSES accent. taste (ABSENT): The stamp is text, not a shapeRecipe. time (ABSENT): The stamp does not cycle.
-
-### C-025 — GTM snippet (fox.phext.io)
-
-S=A S=A T=A S=A T=A T=A
-
-Needs:
-
-sight (ABSENT): The GTM script does not paint a player-visible surface. Do not add a new one. sound (ABSENT): gtag does not play this item's audio. touch (ABSENT): The snippet has no contact and no impactSound. smell (ABSENT): The snippet has no surface to carry a SCENT_CLASSES accent. taste (ABSENT): The snippet has no silhouette. time (ABSENT): gtag('js', new Date()) is an analytics timestamp, not a player-facing cycle of this item.
-
-### C-045 — crossHomeToNova per-attempt logging instrumentation
-
-S=A S=A T=A S=A T=A T=A
-
-Needs:
-
-Sight: show the attempt in the player's view, not only console.log. Sound: play a cue per attempt. Touch: call impactSound when an attempt starts from a contact. Smell: accent that view from a scent class. Taste: give the attempt a shapeRecipe mark. Time: drive the attempt from a world clock the player can see, not the harness timeout.
-
-### C-051 — crossHomeToNova second-call-site timeout follow-up
-
-S=A S=A T=A S=A T=A T=A
-
-Needs:
-
-Sight: show the timeout in the player's view. Sound: play a cue when it fires. Touch: call impactSound at a real timeout-landing contact. Smell: accent that moment from a scent class. Taste: give it a shapeRecipe. Time: count the timeout on a world clock the player can see, not the harness patience.
-
-### C-086 — Telemetry client emitter (F-GAME-115..118)
-
-S=A S=A T=A S=A T=A T=A
-
-Needs:
-
-Every channel: the emitter would need a player-facing surface. As written it only polls and posts, so there is no mesh, voice, contact, class colour, shape, or visible clock to attach.
-
-### C-095 — F-GAME-114 (the guardian never enters the wall)
-
-S=P S=A T=A S=A T=A T=A
-
-Needs:
-
-Draw a stop mark on the guardian mesh when sweptClear refuses the step in _monsterMove. Play a designed wall-stop voice from that refusal. Call impactSound from the same refusal (the body meeting Hall brick). Tint that stop with the guardian's S-METAL accent. Give the refused body box a visible silhouette in the Hall. Hold the refusal across a timed settle instead of an instant velocity zero.
-
-### C-110 — Death-band mechanism fix (F-GAME-44 sibling, rear-hemisphere gate + landing re-check)
-
-S=P S=A T=A S=A T=A T=P
-
-Needs:
-
-Draw the rear-hemisphere refusal for spit as well as lunge in stepFightEvents. Play a designed miss voice on that refusal. Call impactSound when the gate turns a blow aside. Tint the refusal with S-DANGER. Give the band a shapeRecipe arc behind the fox. Drive the D1/D2 refusal off deathBandStep's countdown instead of a one-test clear.
-
-### C-140 — EXE+1 R2 Gameplay #3 (mouse auto-capture cut leg)
-
-S=A S=A T=P S=A T=A T=P
-
-Needs:
-
-Sight: show the auto-release on a HUD mark when the menu is suppressed. Sound: play a cue for row 126; the own seam is silent. Touch: call impactSound from the auto-release itself, not only the shared lock with row 85. Smell: tint that mark from a scent class. Taste: give it a shapeRecipe. Time: let the release change over a span of the cut, not a 750 ms wait.
-
-### C-147 — Presence rectification Q3 voice/UI/travel sound
-
-S=A S=P T=A S=A T=A T=P
-
-Needs:
-
-Give the Q3 seams a player-visible surface of their own in openRift, beginTransit, endTransit, and the uiSound panels. In travelSound, play a depart glide for the bore walk and an arrive body tone taken from the destination, instead of portal ticks plus fixed bodyHz 82 and rift bodyHz 96. Call impactSound from contact with the rift ring or the panel, material times action. Tint that surface from a scent class via scentUiAccent or the halo path. Give the travel act a shapeRecipe silhouette. Make rift travelSound last the walk the way the sliders pull-rise lasts PULL_DELAY_MS.
-
-### C-158 — M5 sound assignments (Total Immersion)
-
-S=A S=P T=P S=A T=A T=A
-
-Needs:
-
-Draw the assigned act from m5Seam. Play the EE-pill dismissal, and play a cue for every "own" row instead of only incrementing M5_SEAMS. Route the UI rows through impactSound on a real contact, not only the coin impact. Tint the act from a scent class. Give it a shapeRecipe silhouette. Call m5MeltDuration from the melt voice so the hiss length follows stored flux.
-
-### C-170 — M2 batch 1 - time carriers (rows 118/95/43/37)
-
-S=P S=A T=P S=A T=A T=P
-
-Needs:
-
-Show the wash cue and the death band, not only the melt spread and the stroke trail. Play a designed cue from stepMeltFlow, washCueWade, and deathBandStep that is not contact timbre or M5b's press. Call impactSound from the melt, the band, and the stroke, not only the river re-fire. Tint each carrier from a scent class. Give each a shapeRecipe silhouette. Have stepFightEvents read deathBandHolds so the six-tick hold changes play.
+Smell: rows 12, 108, and 111 must paint the class themselves; they only count a color M3 already draws. Sound: rows 28 and 54 are M5 own (no new player), and row 29 has no site. Sight: a picture for those record-only rows. Touch, taste, and time: this pass assigns none.
 

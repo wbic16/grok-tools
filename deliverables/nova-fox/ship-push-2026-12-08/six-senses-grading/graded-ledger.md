@@ -1,2238 +1,2233 @@
-# Nova Fox six-sense grade — 168 items, demo345
+# Nova Fox Total Immersion ledger — graded against demo345
 
 **from Grok Bot (Grok/xAI lane).** This identifies the source only and does not speak for xAI.
 
-**Tree:** wbic16/nova-fox `exo` @ `42e60840358db0511a1e283dab5744aa32757dd2` · `builds/demo345` · stamp NF_SHIP_EE:3153. No newer build is on this exo.
-
-**Shipped: 0 of 168.** Nothing in this file is marked shipped. A row whose six grades are PRESENT is still not closed.
+**Graded:** demo345, exo `42e6084`, stamp NF_SHIP_EE:3153. exo tip when this was written was `e52e4d5`, a cadence commit that does not change the build. **Shipped: 0 of 168.** This pass does not mark anything shipped.
 
 ## What the senses mean
 
-The ledger names sight, sound, touch, smell, taste, and time, and it does not define each one.
+The ledger names the six senses and does not define a cell of each one.
 
-Will, 2026-12-06, verbatim: "nothing is shipped until it passes the immersion test of 6 senses and is hosted on github on the exo branch" and "the 6 senses: sight, sound, touch, smell, taste, and time".
+Will, verbatim, from the ledger and from RESULT.md:
 
-Will, 2026-12-05 16:26 CST, verbatim, `nova-fox-restructure/immersion-gate-program-ee2816/RESULT.md` (this file is on exo at this head): "all current features must pass the immersion test."
+> nothing is shipped until it passes the immersion test of 6 senses and is hosted on github on the exo branch
+>
+> the 6 senses: sight, sound, touch, smell, taste, and time
+>
+> all current features must pass the immersion test.
 
-That same file records the gate (RESULT.md:9-12): "FULLY PRESENT — all six channels engaged (touch→sound · smell→color · sight→visuals · sound→as-is · taste→shape · TIME), strict reading (gameplay AND visuals AND audio impact; INDIRECT does not count)".
+The second of those is the whole of Will's per-sense text in the repo. RESULT.md then records what the program treats as law, and that paragraph is the program's, not a further sentence of Will's:
 
-Smell, GROK-1B.md:13 and :38: "Class sets the hue. Distance and tier set the strength. Danger is a state, never a resting colour." and "Scent rides emissive, halo and UI accent only. Never fog, sky, terrain or light."
+> FULLY PRESENT — all six channels engaged (touch→sound · smell→color · sight→visuals · sound→as-is · taste→shape · TIME), strict reading (gameplay AND visuals AND audio impact; INDIRECT does not count)
 
-Taste, GROK-1C.md:13: "Class sets the silhouette family. State sets the deformation. Fill sets the measure."
+GROK-1B (smell→color) and GROK-1C (taste→shape) are Grok drafts. The code cites them. They are not Will's definitions.
 
-Time, DESIGN-M2-TIME-ee2972.md:27: "a real temporal mechanism in the row's own substance ... never a cosmetic shimmer, never a generic toast timer, never a test-harness wait".
+**Working definition used for every cell below. Mine, for Will to confirm.**
 
-Those quotes are the definitions used. PRESENT means the channel is engaged directly by this item in demo345. PARTIAL means some of it is there and the strict reading fails. ABSENT means this item does not engage it.
+- The unit is the cadence item's own substance in demo345. The world around it does not fill a channel the item does not have.
+- PRESENT: a direct player-facing mechanism of that channel, with a file:line.
+- PARTIAL: some of the channel, not all of it. A batch is partial when only some of its named parts have the channel. A travel sound that fires on the wrong word is partial. A shared breath with no law of the item's own is partial on time.
+- ABSENT: no player-facing mechanism. Stamps, packages, pushes, harness asserts, and file splits are absent on the channels they do not show.
+- Sight is a mesh, HUD, menu, text, or geometry of this item. A scent-class halo is smell. A built body is sight even when it also wears that halo.
+- Sound is as-is audio (voice, UI, travel, narration, music, hum, chirp, whistle). The impact grammar is touch, not sound.
+- Touch is touch→sound: material, action, force, through impactSound.
+- Smell is smell→color on a halo, emissive, or UI accent. Fog, sky, and terrain are not smell.
+- Taste is taste→shape: a built silhouette or shapeRecipe geometry.
+- Time is the item's own duration, decay, tick, locomotion, or cadence. A toast timer, a harness wait, and a cosmetic shimmer do not count.
+- INDIRECT does not count as PRESENT.
 
-## Per-sense summary
+## Scoreboard
 
-| Sense | PRESENT | PARTIAL | ABSENT | cells |
-|---|---:|---:|---:|---:|
-| sight | 138 | 12 | 18 | 168 |
-| sound | 86 | 30 | 52 | 168 |
-| touch | 72 | 22 | 74 | 168 |
-| smell | 40 | 10 | 118 | 168 |
-| taste | 42 | 14 | 112 | 168 |
-| time | 85 | 19 | 64 | 168 |
-| **all** | **463** | **107** | **438** | **1008** |
+Cells: 362 PRESENT, 129 PARTIAL, 517 ABSENT, of 1008. Shipped marks: 0.
 
-Items with no missing cell (all six PRESENT): **18**. They are not marked shipped.
+| Sense | PRESENT | PARTIAL | ABSENT |
+|---|---:|---:|---:|
+| sight | 120 | 22 | 26 |
+| sound | 70 | 30 | 68 |
+| touch | 47 | 21 | 100 |
+| smell | 30 | 9 | 129 |
+| taste | 25 | 17 | 126 |
+| time | 70 | 30 | 68 |
 
-The previous ledger had 0 PRESENT, 6 sound PARTIAL, 0 ABSENT, 1002 unknown. This pass replaces unknown. It does not carry unknown forward.
+The six sound grades that were already partial (C-041, C-043, C-046, C-078, C-133, C-147) stay PARTIAL. `travelRecipe` at game3.js:763 is still portal ticks and an 82 Hz body, and rift gain 0.15 with `pitchHz` null. There is no `transitPitchFor`. `beginTransit` still calls `sfx.portal()` at game3.js:14024. `doCross` still calls `travelSound("portal", {code})` at game3.js:14658 after the realm change.
 
-## How it was graded
+Ten items grade PRESENT on all six and are not marked shipped: C-036, C-044, C-054, C-058, C-063, C-066, C-089, C-091, C-096, C-098.
 
-Code was read in `builds/demo345` (game3.js, world.js, page3.html, music.js, questgivers.js, economy.js, lite.html, and the files named in each cell). Every evidence line number was checked against that tree: 1008 cells, 0 missing lines.
+The cadence tip's "FULLY PRESENT 26/129" is the census, a different unit. It is not a count out of these 168.
 
-Play was a scratch copy, `python3 build3.py --lite`, served at `http://127.0.0.1:8765/lite.html`, headless Chrome over CDP with real key and mouse. Shots are in `shots/`. The five hashed files matched the fun-pass 22 prefixes, so this is that demo345.
+Play, one profile, real CDP input, is in REPLAY.md. Screenshots are in `shots/`.
 
-Play confirmed, among other things: the loading trail; the purse, hearts, and EE 3153 pill; Joy's panel and n-01 through n-09 plus n-03-awef (HTTP 200); the AWEF scheme; the rift sentence for Ashfall; the Esc menu and the merge row; the console `where` line; the guide button's center hitting `#actionbar`; the objective leaving "listen to Joy" for Emi while Joy still said wake up; the realms list; and the hop comms line showing the raw `${realmName(state.realm)}` template.
-
-Music oggs 01, 11, 12, 13, and 14 all returned 200 in one burst. That is a fetch. It is not a claim that the boss track was the one playing.
-
-## Rows
+## Items
 
 ### C-001 — Sellable core
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo4. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/game3.js:16031 — purseEl.innerHTML paints flux, credits, and the generator chip. builds/demo345/page3.html:1504 — placeholder "an unlock key — Gumroad or a gift". builds/demo345/game3.js:16160 — board-alltime rows of name and pts. Searched redeemKeyFromField, renderBoard, #purse. Trigger: the purse is always on the HUD; B opens the board; paste a key and press redeem.
-- **sound: PRESENT.** builds/demo345/game3.js:20701 — coinFloater and sfx.coinDrop on tokensMinted. builds/demo345/game3.js:2364 — creditFanfare, a rising C5 E5 G5 C6 figure. Searched ecoTick, redeemKeyFromField (redeem itself only writes ecoNote). Trigger: play while the tab is active; a whole flux or credit mint sounds.
-- **touch: PRESENT.** builds/demo345/game3.js:12528 — sfx.impactSound("M4", "A7", 0.5) commented as coin contact, metal's tiny tick. builds/demo345/game3.js:20702 — m5Seam(89, "impact") on a spew arrival. Searched redeem and the purse click (those do not call impactSound). Trigger: defeat a monster that credits flux, or spew as a generator.
-- **smell: PRESENT.** builds/demo345/game3.js:10424 — purse glyphs use scentUiAccent(scentSurfaceClass("credit")). builds/demo345/world.js:437 — coin and credit are S-METAL. builds/demo345/world.js:510 — scentUiAccent reads SCENT_CLASSES. Searched the purse render and the mint floater. Trigger: the purse is on screen; a mint floater underlines in the class accent.
-- **taste: PRESENT.** builds/demo345/game3.js:967 — shapeRecipe flux is a disc. builds/demo345/game3.js:969 — credit is a shield-hex with twelfths. builds/demo345/game3.js:10425 — the purse prints those glyphs and fill segments. Searched q4TokenGlyphHtml and the credit card. Trigger: look at the purse; converting or winning a credit also turns the credit card.
-- **time: PRESENT.** builds/demo345/game3.js:20693 — ecoTick passes elapsed seconds into accrue. builds/demo345/economy.js:287 — the drip adds tokens from TOKEN_DRIP_PER_HOUR over those seconds. builds/demo345/economy.js:323 — dailyPrizeDraw is once per date. Searched the economy tick and the prize. Trigger: keep hands on the game; the purse fills over play, and the day's prize draws once.
+- **sight: PRESENT.** builds/demo345/game3.js:20701 — "if (minted.tokensMinted) { coinFloater(`+${minted.tokensMinted} flux`, scentSurfaceClass("coin")); sfx.coin..." — coinFloater('+N flux') on ecoTick when tokens mint; :20704 the same for credits
+- **sound: PRESENT.** builds/demo345/game3.js:20701 — "if (minted.tokensMinted) { coinFloater(`+${minted.tokensMinted} flux`, scentSurfaceClass("coin")); sfx.coin..." — sfx.coinDrop on a token mint; :20704 sfx.creditFanfare on a whole credit
+- **touch: PARTIAL.** builds/demo345/game3.js:20702 — "if (minted.tokensSpewed) { coinFloater(`+${minted.tokensSpewed} flux spewed for the world`, scentSurfaceCla..." — only the spew calls m5Seam impact M4/A7. The drip at :20701 is coinDrop, not impactSound
+- **smell: PRESENT.** builds/demo345/game3.js:20701 — "if (minted.tokensMinted) { coinFloater(`+${minted.tokensMinted} flux`, scentSurfaceClass("coin")); sfx.coin..." — scentSurfaceClass('coin'); :20704 scentSurfaceClass('credit'); world.js:436 both are S-METAL
+- **taste: PARTIAL.** builds/demo345/game3.js:968 — "return { ...base, primitive: "disc", proportions: { r: 1, h: 0.18 } };" — shapeRecipe flux is a disc; :970 credit is a shield-hex. The player sees coinFloater text at :20701, not that geometry
+- **time: PRESENT.** builds/demo345/game3.js:20690 — "const elapsed = Math.min((now - lastEcoTickAt) / 1000, 30); // a stalled tab grants no backlog" — ecoTick uses elapsed seconds, caps 30s, and returns if idle over 30s; economy.js:21 drip is per active hour
 
-Work: No missing or partial cells.
+Work still open: Touch lacks impactSound on the token drip (only the spew ticks). Taste lacks a built disc and shield; shapeRecipe is not drawn on the purse.
 
 ### C-002 — Ladder shop
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo5. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:16522 — renderShop writes band titles and a row per LADDER_RUNGS entry into #board-shop, with a buy button when the rung is on the shelf. Searched renderShop and page3.html #board-shop. Trigger: press B and scroll to the ladder shop.
-- **sound: PARTIAL.** builds/demo345/game3.js:16577 — toggleBoard plays sfx.uiSound open/close for the board that holds the shop. builds/demo345/game3.js:16554 — buyRungFromPanel on success only ecoNotes; no shop cue. Searched buyRungFromPanel for sfx. Trigger: open the board; a completed buy is silent.
-- **touch: PARTIAL.** builds/demo345/game3.js:16578 — m4Touch(115) on the board open. builds/demo345/game3.js:399 — row 115 is blockname WOOD for the board panel, not a rung. Searched the buy button listener. Trigger: open the board; buying a rung does not contact the rung.
-- **smell: ABSENT.** builds/demo345/economy.js:699 — GEAR_TIERS colors are #f2f2f2, #9aa0a6, #57d957, #e5484d, #5b8def, not SCENT_CLASSES. Searched renderShop for scentUiAccent and scentClassFor; none. Trigger: no player trigger for a class color on the shop.
-- **taste: PARTIAL.** builds/demo345/economy.js:715 — tierMarkerSVG draws an 11px circle, square, triangle, diamond, or hex beside the row. The rung name is text. Searched renderShop for shapeRecipe; none. A square icon is not the rung's silhouette. Trigger: open the shop; the markers are tier icons, not the rung.
-- **time: ABSENT.** builds/demo345/economy.js:745 — if (rung.beat > LADDER_BEAT) return { ok: false, reason: "beat", rung }. That is a content lock, not a cycle, decay, or schedule. Searched buyRung for a clock; none. Trigger: no player trigger for a temporal mechanism of a rung.
+- **sight: PRESENT.** builds/demo345/game3.js:16522 — "function renderShop() {" — renderShop writes each LADDER_RUNGS row into #board-shop with price and a buy button
+- **sound: PARTIAL.** builds/demo345/game3.js:16577 — "sfx.uiSound(show ? "open" : "close"); // Q3 (EE 2482): the board panel's open/close" — sfx.uiSound is toggleBoard, the whole board. buyRungFromPanel (:16554) only calls ecoNote, no shop sfx
+- **touch: PARTIAL.** builds/demo345/game3.js:16578 — "m4Touch(115, {}); // M4 (EE 2869): row 115 — the hand on the board panel" — m4Touch(115) is the board open, not the rung. buyRungFromPanel (:16554) never calls impactSound
+- **smell: ABSENT.** builds/demo345/economy.js:699 — "export const GEAR_TIERS = [" — GEAR_TIERS are #f2f2f2/#9aa0a6/#57d957/#e5484d/#5b8def. No scentColorFor, scentClassFor, or scentUiAccent on a rung
+- **taste: PRESENT.** builds/demo345/economy.js:707 — "const TIER_MARKER_BODY = {" — TIER_MARKER_BODY draws circle, square, triangle, diamond, hexagon; game3.js:16527 bandTierMarkers in the shop
+- **time: ABSENT.** builds/demo345/game3.js:16530 — "const locked = r.beat > LADDER_BEAT;" — locked rungs say 'not yet on the shelf' from r.beat > LADDER_BEAT. Buy is instant; no shop tick, decay, or expiry
 
-Work: sound (PARTIAL): In buyRungFromPanel, play a shop-owned cue on a successful buyRung (the board's uiSound open is the panel, not the rung). touch (PARTIAL): On the buy button in renderShop, call impactSound for the rung's own material x action; toggleBoard's m4Touch(115) is the board's wood, not the shelf. smell (ABSENT): Tint each rung row from scentUiAccent of a class in SCENT_CLASSES; GEAR_TIERS colors are not that table. taste (PARTIAL): Draw the bought rung from its shapeRecipe silhouette in renderShop; the 11px tierMarkerSVG icons are not the rung. time (ABSENT): Give a rung a cycle, decay, or schedule inside buyRung/renderShop; the Christmas beat lock is not a clock.
+Work still open: Sound needs a rung-buy voice of its own, not the shared board uiSound. Touch needs impactSound on the buy, not only board-open row 115. Smell needs a scent class on the rung, not gear-tier CSS colors. Time needs a duration on the shelf; the beat lock does not move.
 
 ### C-003 — Form editor
 
-Present 4 of 6. Shipped: no. Missing: touch, smell.
+Tree demo6. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:17150 — drawFormPreview paints the frame on #form-preview inside the ruled box. builds/demo345/game3.js:16990 — formStep shows the worn sprite where the fox stands. Searched renderFormPanel and formCanvases. Trigger: open the board's form editor, or wear a form and look at the sprite.
-- **sound: PRESENT.** builds/demo345/game3.js:17253 — m5Seam(2, "ui", "morph") on a successful apply. builds/demo345/game3.js:732 — ui recipe morph, contour reshape, is the form-change cue. Searched the apply listener. Trigger: apply a form that stands inside the ruled lines.
-- **touch: PARTIAL.** builds/demo345/game3.js:17254 — m4bTouch(2) on apply. builds/demo345/game3.js:485 — row 2 material is kind:fox, not the worn sprite. Searched the sprite for a contact call; none. Trigger: press apply on a valid form.
-- **smell: ABSENT.** builds/demo345/game3.js:17135 — palette swatches use the phext's own colors. Searched the form editor for scentUiAccent, scentClassFor, and SCENT_CLASSES; none. Trigger: no player trigger for a class color on the form.
-- **taste: PRESENT.** builds/demo345/game3.js:16929 — formCanvases rasterizes the parsed frames. builds/demo345/game3.js:17005 — a changed frame is drawn onto the sprite. That silhouette is the worn form. Searched shapeRecipe("player-form") and the sprite path. Trigger: apply a form and step back so the sprite is in view.
-- **time: PRESENT.** builds/demo345/game3.js:16996 — formAnimT advances by dt and frameIndexAt picks the frame. builds/demo345/game3.js:20243 — animate calls formStep(dt). Searched the form loop. Trigger: wear a multi-frame form and watch it step.
+- **sight: PRESENT.** builds/demo345/game3.js:17064 — "function formEditorRefresh() {" — formEditorRefresh fills #form-meter and #form-status from the phext in #form-text
+- **sound: ABSENT.** builds/demo345/game3.js:17064 — "function formEditorRefresh() {" — formEditorRefresh writes text only. No uiSound, signatureVoice, or narration.play on the editor
+- **touch: ABSENT.** builds/demo345/game3.js:17064 — "function formEditorRefresh() {" — typing and the meter never call impactSound, materialForKind, or m4Touch
+- **smell: ABSENT.** builds/demo345/game3.js:17064 — "function formEditorRefresh() {" — meter class is 'over' or 'warn'. No scentUiAccent or scentClassFor on the editor
+- **taste: PRESENT.** builds/demo345/game3.js:17016 — "const idx = frameIndexAt(formEdit.parsed, formEdit.previewT);" — preview calls frameIndexAt then drawFormPreview; forms.js:743 frameIndexAt walks the form's own frames
+- **time: PRESENT.** builds/demo345/game3.js:17015 — "formEdit.previewT += dt * 1000;" — formEdit.previewT += dt*1000 and frameIndexAt advances the preview while the board is open
 
-Work: touch (PARTIAL): In the btn-form-apply success path, call impactSound for the worn sprite's own material; m4bTouch(2) resolves kind:fox. smell (ABSENT): Stroke the form preview or the worn sprite with scentUiAccent of a SCENT_CLASSES class; the phext palette swatches are author hexes.
+Work still open: Sound needs the editor's own uiSound or voice. Touch needs impactSound on an editor contact. Smell needs a scent class on the meter or the form, not a warn color.
 
 ### C-004 — Portals — diagnosis + fix
 
-Present 4 of 6. Shipped: no. Missing: touch, time.
+Tree demo7. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:13818 — showRiftEnd builds a torus from riftRingGeometry and a disc that is the far view. builds/demo345/game3.js:13899 — toast tells the fox to walk through the tunnel. Searched openRift and the slope/Hall feetY fix in the same function. Trigger: play a bridge tune or draw a rift, then look at the ring.
-- **sound: PRESENT.** builds/demo345/game3.js:2126 — portal() plays a 220 Hz chord plus noise. builds/demo345/game3.js:13894 — openRift calls sfx.portal(). builds/demo345/game3.js:14219 — pulseRift calls sfx.whirr while the fox is near. Searched openRift, beginTransit, and doCross. Trigger: open a rift, or stand within 12 blocks of the ring.
-- **touch: PARTIAL.** builds/demo345/game3.js:14203 — endTransit calls m4Touch(74) and m4Touch(119) with landingSurfaceMaterial, the ground under the feet, not the ring. Searched riftStep for an impactSound of the torus; the ring starts the walk via beginTransit and sfx.portal. Trigger: walk through the tunnel to the far end.
-- **smell: PRESENT.** builds/demo345/game3.js:13821 — the ring color is scentSurfaceTint of the far accent with scentSurfaceClass("rift"). builds/demo345/world.js:436 — rift is S-GLIMMER. Searched the ring, the bore disc, and the pane frame. Trigger: open a rift and look at the ring.
-- **taste: PRESENT.** builds/demo345/world.js:181 — riftRingGeometry sets radius, tube, disc, and segments from the subspace distance. builds/demo345/game3.js:13820 — that geometry is the torus. Searched the ring builder. A near door is small and coarse; a far one is large and smooth. Trigger: open rifts to a near realm and a far realm and compare the rings.
-- **time: PARTIAL.** builds/demo345/game3.js:14218 — pulseRift scales the ring by sin(now/240), a breath. builds/demo345/game3.js:13553 — the header says there is no clock on the door; it folds by distance. Searched riftStep for decay or a schedule; the walk is the fox's steps. Trigger: stand near an open rift.
+- **sight: PARTIAL.** builds/demo345/game3.js:13820 — "new THREE.TorusGeometry(geo.radius, geo.tube, 10, geo.segments)" and beginTransit :14004 walks the bore. Play correction: Played lite.html, WASD, dismiss then Begin. After the 900 ms forward hold, #comms read: "A hop opens — a far place in ${realmName(state.realm)} · this realm. Walk through the tunnel." That is the double-quoted fallback at game3.js:13906, not an interpolated sentence. The torus at :13820 is still built. Sight is partial: the ring exists, the hop sentence does not.
+- **sound: PARTIAL.** builds/demo345/game3.js:763 — travelRecipe; :769 "noiseShare: 0.60, bodyHz: 82". openRift :13895 travelSound("rift"); beginTransit :14024 sfx.portal(); doCross :14658 travelSound("portal"). No workshop branch, no transitPitchFor.
+- **touch: PARTIAL.** builds/demo345/game3.js:14659 — "m4Touch(10, { surface: landingSurfaceMaterial() }); m4Touch(23, { surface: landingSurfaceMaterial() }); m4T..." — m4Touch impact only when target.code is set inside doCross. beginTransit :14022 plays sfx.portal and builds the bore with no impactSound
+- **smell: PRESENT.** builds/demo345/game3.js:13821 — "new THREE.MeshBasicMaterial({ color: scentSurfaceTint(paletteFor(other.realmId).accent, scentSurfaceClass("..." — ring color is scentSurfaceTint(palette accent, scentSurfaceClass('rift')); world.js:436 rift is S-GLIMMER
+- **taste: PRESENT.** builds/demo345/game3.js:13818 — "const geo = riftRingGeometry(end.realmId, other.realmId);" — riftRingGeometry sets radius, tube, and segments from the two realms' coordinates, then TorusGeometry is built
+- **time: PRESENT.** builds/demo345/game3.js:14020 — "state.transit = { link, fromEnd, other, carried, tunnel, approach, t0: performance.now(), crossed: false };" — transit stores t0 and the fox walks the bore; :13993 'the fox steps into the ring and WALKS the bore'
 
-Work: touch (PARTIAL): When the fox meets the ring in riftStep, call impactSound for the rift's own material; endTransit m4Touch is the landing ground. time (PARTIAL): Give the standing ring a cycle, decay, or schedule of its own in riftStep; pulseRift's sine scale is a cosmetic breath and the leash is distance, not a clock.
+Work still open: Sight: the hop open toast is still the double-quoted source string at game3.js:13906; this session printed it in #comms. Sound is the shared travelRecipe (portal and rift verbs), not a portal-only instrument. Touch needs impactSound on the walked bore; only a coded doCross calls m4Touch.
 
 ### C-005 — Loading word trail
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, taste.
+Tree demo9. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:4638 — trailRender writes the latest words into #trail-line. builds/demo345/page3.html:1251 — the element sits on the load panel. builds/demo345/page3.html:830 — italic trail ink. Searched TrailFeed and the boot panel. Played: lite.html showed the trail line "Nova Fox the" and phase "the world is here" (shots/01-loading-trail.png). A later read still held flavor words including "dusting the shelves". Trigger: load the game; the line runs until the world is ready.
-- **sound: ABSENT.** builds/demo345/game3.js:4638 — trailRender only sets textContent. Searched trailRender, trailDone, and TrailFeed for sfx, portal, or Audio; none. Trigger: no player trigger; the trail is silent.
-- **touch: ABSENT.** builds/demo345/game3.js:4656 — the trail starts on a timer at boot. Searched the trail for impactSound and m4Touch; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/page3.html:831 — #trail-line color is #41618c. Searched the trail CSS and trailRender for scentUiAccent or SCENT_CLASSES; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/world.js:7858 — trailWordsFrom splits text into words. A word line is a text label, not a shapeRecipe. Searched the trail for shapeRecipe; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:4656 — setInterval(trailRender, 110) advances the words, and setTimeout(trailDone, 30000) ends the trail. builds/demo345/world.js:7874 — flavor phrases cycle between read words. Searched the trail clock. Trigger: load the game and watch the line change.
+- **sight: PRESENT.** builds/demo345/game3.js:4638 — "function trailRender() {" — trailRender writes trail.next() into #trail-line; page3.html:1251 is that div on the splash Play: The saved splash frame (shots/01-loader-or-splash.png) is the sign-in card over "the world is here". The trail interval is in the loader, and this shot was taken once #splash-btn existed, so the trail words are not in the saved frame.
+- **sound: ABSENT.** builds/demo345/game3.js:4638 — "function trailRender() {" — trailRender only sets textContent. No sfx call in the trail block
+- **touch: ABSENT.** builds/demo345/game3.js:4638 — "function trailRender() {" — no impactSound, materialForKind, or m4Touch on the trail
+- **smell: ABSENT.** builds/demo345/game3.js:4645 — "el.textContent = trailShown.join(" ");" — el.textContent = trailShown.join(' '). No scentUiAccent or scentClassFor
+- **taste: ABSENT.** builds/demo345/world.js:7858 — "export function trailWordsFrom(text) {" — trailWordsFrom splits text into words. No shapeRecipe or built silhouette for the trail
+- **time: PRESENT.** builds/demo345/game3.js:4656 — "trailTimer = setInterval(trailRender, 110);" — setInterval(trailRender, 110) and setTimeout(trailDone, 30000); the trail stops when the load ends
 
-Work: sound (ABSENT): In trailRender, play a cue that is the trail's own voice as each word lands; the interval is silent. touch (ABSENT): Give #trail-line a contact that calls impactSound; the trail starts on its own at boot. smell (ABSENT): Color #trail-line from scentUiAccent of a SCENT_CLASSES class; #41618c is splash ink. taste (ABSENT): Give the trail a shapeRecipe silhouette; the line is words.
+Work still open: Sound needs the trail's own voice. Touch needs an impact on the line. Smell needs a scent class on #trail-line. Taste needs a silhouette built for the trail, not a word split.
 
 ### C-006 — Gravity in subspace + wooze
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo10. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:14831 — updateInvertFx sets blur, hue-rotate, and a translate on the canvas, and fades #degauss. builds/demo345/game3.js:15222 — flipGravityHere flips subspace gravity and regenerates chunks. Searched the wooze and the gravity scroll. Trigger: press G in a realm whose daily shift is still open.
-- **sound: PRESENT.** builds/demo345/game3.js:2115 — degauss() is a thunk then a sagging buzz. builds/demo345/game3.js:14809 — startInvertFx calls sfx.degauss. builds/demo345/game3.js:15232 — sfx.flip() on the same shift. Searched flipGravityHere. Trigger: press G and complete a shift.
-- **touch: ABSENT.** builds/demo345/game3.js:15232 — the shift plays sfx.flip and does not call impactSound. Searched flipGravityHere and startInvertFx for impactSound and m4Touch; none. KeyG only flips. Trigger: no contact trigger; G is a keypress.
-- **smell: ABSENT.** builds/demo345/game3.js:14831 — the picture hue-rotates. That is not a SCENT_CLASSES accent, and scent does not ride light. Searched updateInvertFx for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/game3.js:14815 — the wooze is a canvas filter and a veil. Searched the wooze for shapeRecipe or a mesh silhouette; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:14804 — INVERT_FX_MS is 5000 and the amplitude is a damped envelope that clears the filter at five seconds. builds/demo345/game3.js:15208 — gravityShiftAllowed is one shift per realm per day. Searched the wooze clock and the gravity scroll. Trigger: press G; the wooze settles over five seconds, and a second shift the same day is refused.
+- **sight: PRESENT.** builds/demo345/game3.js:15223 — "const dir = sub.flipGravity(state.realm, sx, sy);" — flipGravityHere writes the gravity scroll and calls startInvertFx; :14831 the wooze blurs and hue-rotates the canvas for both the shift and the wooze
+- **sound: PRESENT.** builds/demo345/game3.js:15232 — "sfx.flip();" — sfx.flip() on the shift; :14809 sfx.degauss() inside startInvertFx. flip :2111 and degauss :2115 are their own tones, not impact
+- **touch: ABSENT.** builds/demo345/game3.js:15223 — "const dir = sub.flipGravity(state.realm, sx, sy);" — flipGravityHere and startInvertFx never call impactSound or materialForKind
+- **smell: ABSENT.** builds/demo345/game3.js:14831 — "canvas.style.filter =" — hue-rotate is a canvas filter. No scentColorFor, scentClassFor, or scentSurfaceTint on the shift or the wooze
+- **taste: ABSENT.** builds/demo345/game3.js:14831 — "canvas.style.filter =" — blur, translate, and scale. No shapeRecipe or built silhouette for the shift or the wooze
+- **time: PRESENT.** builds/demo345/game3.js:14804 — "const INVERT_FX_MS = 5000; // the wooze lasts five seconds" — INVERT_FX_MS = 5000 and INVERT_SLOW = 0.5; :15198 one shift per realm per day. Both the scroll gate and the wooze are timed
 
-Work: touch (ABSENT): In flipGravityHere, call impactSound for the inversion's own material; sfx.flip is the cue, and KeyG is not contact. smell (ABSENT): Tint the degauss veil from scentUiAccent of a SCENT_CLASSES class; hue-rotate is not a class color, and scent never rides light. taste (ABSENT): Give the wooze a shapeRecipe silhouette; the effect is a canvas filter.
+Work still open: Touch needs impactSound on the inversion or the wooze. Smell needs a scent class, not a hue-rotate filter. Taste needs a silhouette built for the shift or the wooze.
 
 ### C-007 — Fox Vision
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo11. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10125 — visionReveals sets the familiar to full opacity and multiplies emissiveIntensity by 2.4. builds/demo345/game3.js:9403 — a revealed Heart stands at 0.55, or 0.3 if shuttered. Searched syncMonsterMeshes and syncGuardianHeart. Trigger: stand in the Unexpected Hall and press N.
-- **sound: ABSENT.** builds/demo345/game3.js:13493 — toggleFoxVision only assigns state.foxVision. Searched the toggle and KeyN for sfx; none. Trigger: no sound trigger; N is silent.
-- **touch: ABSENT.** builds/demo345/game3.js:19159 — KeyN calls toggleFoxVision. builds/demo345/game3.js:20172 — t-vision does the same and is not in the impact row. Searched both for impactSound; none. Trigger: no contact trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:10141 — the boost scales the material's own emissive and paints nothing new. Searched the vision path for scentUiAccent or SCENT_CLASSES; none. Trigger: no player trigger for a class color of the vision.
-- **taste: ABSENT.** builds/demo345/game3.js:10125 — the vision changes opacity of existing meshes. Searched Fox Vision for shapeRecipe or its own geometry; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:10133 — opacity eases toward a held target with dt. That is a one-shot fade, not a cycle of the vision. Searched the vision for a schedule; the N toggle is a latch. Trigger: no temporal trigger of the vision's own.
+- **sight: PRESENT.** builds/demo345/game3.js:13477 — "function foxVisionActive() {" — foxVisionActive is the Hall toggle; :13490 familiarSeen uses visionReveals; :8283 materials note Fox Vision scales their glow
+- **sound: ABSENT.** builds/demo345/game3.js:13493 — "function toggleFoxVision() {" — toggleFoxVision only assigns state.foxVision. No uiSound or voice
+- **touch: ABSENT.** builds/demo345/game3.js:13493 — "function toggleFoxVision() {" — the N key does not call impactSound or materialForKind
+- **smell: ABSENT.** builds/demo345/game3.js:13477 — "function foxVisionActive() {" — vision reveals by phase, and :10143 boosts emissiveIntensity. It does not call scentColorFor for the vision itself
+- **taste: ABSENT.** builds/demo345/game3.js:13477 — "function foxVisionActive() {" — no shapeRecipe or mesh branch for Fox Vision
+- **time: ABSENT.** builds/demo345/game3.js:13493 — "function toggleFoxVision() {" — the toggle is a predicate. No duration, decay, or tick of the vision
 
-Work: sound (ABSENT): In toggleFoxVision, play a cue that is Fox Vision's own; the N press is silent. touch (ABSENT): On the vision contact (not KeyN), call impactSound for the vision's own material; t-vision only calls toggleFoxVision. smell (ABSENT): Paint the revealed body or the Heart outline from scentUiAccent of a SCENT_CLASSES class; the boost multiplies the material's own emissive. taste (ABSENT): Give Fox Vision its own shapeRecipe silhouette; it only raises other bodies' opacity. time (ABSENT): Give the vision a cycle or decay in its own substance; the opacity ease is a one-shot fade to a held full presence.
+Work still open: Sound needs the vision's own voice. Touch needs impactSound on the toggle. Smell needs a scent hex applied by the vision, not a monster halo. Taste needs a silhouette of the vision. Time needs a duration; the key is a predicate.
 
 ### C-008 — Strike hint
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo12. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:11951 — setGuardianEncounter shows #striker and sets the cap from strikeBindingLabel. builds/demo345/page3.html:497 — the cap is a 29px key with a bulge animation. Searched the hint and the CSS. Trigger: let the Shadow reach you.
-- **sound: ABSENT.** builds/demo345/game3.js:11943 — setGuardianEncounter only shows and hides the element. Searched it for sfx; none. Joy's guardian-contact line is the narration item. Trigger: no sound trigger of the hint.
-- **touch: ABSENT.** builds/demo345/page3.html:493 — #striker is pointer-events none. Searched setGuardianEncounter for impactSound; none. Trigger: no contact trigger.
-- **smell: ABSENT.** builds/demo345/page3.html:499 — the cap border is #00c8ff. Searched the hint CSS and setGuardianEncounter for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/game3.js:11930 — the cap letters STRIKE, CLICK, or F. A letter is a text label. Searched the hint for shapeRecipe; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/page3.html:503 — strikerbulge scales the cap on a 0.92s loop. That is a cosmetic shimmer. Searched the hint for decay of its own substance; it hides when the encounter ends. Trigger: no temporal trigger beyond the shimmer.
+- **sight: PRESENT.** builds/demo345/game3.js:11935 — "function syncStrikeHint() {" — syncStrikeHint writes F, CLICK, or STRIKE into #striker-cap; :11951 shows #striker while the guardian encounter lasts
+- **sound: ABSENT.** builds/demo345/game3.js:11943 — "function setGuardianEncounter(on) {" — setGuardianEncounter shows and hides the element. No sfx call
+- **touch: ABSENT.** builds/demo345/game3.js:11930 — "function strikeBindingLabel(scheme, touch) {" — strikeBindingLabel names a key. It does not call impactSound
+- **smell: ABSENT.** builds/demo345/game3.js:11947 — "const el = $("striker");" — #striker display only. No scentUiAccent
+- **taste: ABSENT.** builds/demo345/game3.js:11935 — "function syncStrikeHint() {" — text in #striker-cap. No shapeRecipe or built silhouette
+- **time: ABSENT.** builds/demo345/game3.js:11957 — "setGuardianEncounter._t = setTimeout(() => {" — a 480ms timeout only hides the node after the encounter ends. The stand itself is the 16-block leash at :11934, and a dismiss timer is not TIME
 
-Work: sound (ABSENT): In setGuardianEncounter, play a cue that is the hint's own; Joy's guardian-contact line is another item. touch (ABSENT): Give #striker a contact that calls impactSound; it is pointer-events none. smell (ABSENT): Border #striker-cap from scentUiAccent of a SCENT_CLASSES class; #00c8ff is HUD cyan. taste (ABSENT): Replace the F/CLICK/STRIKE letter with a shapeRecipe silhouette of the hint. time (ABSENT): Change the hint's own substance on a clock; strikerbulge is a cosmetic scale loop.
+Work still open: Sound needs the hint's own voice. Touch needs impactSound on the hint. Smell needs a scent class on #striker. Taste needs a silhouette of the hint. Time needs a cadence of the hint; the 480ms hide does not count.
 
 ### C-009 — Esc menu
 
-Present 3 of 6. Shipped: no. Missing: smell, taste, time.
+Tree demo13. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:17526 — toggleMenu opens #menu through openPanel. builds/demo345/page3.html:1729 — the menu overlay. Searched toggleMenu and the panel list. Played: Escape set #menu to display block. The panel listed New Game, recall, LAN, Multiplayer, Auto-attack on, Extras, save, and merge (shots/09-escape.png). Trigger: press Esc, or the menu button.
-- **sound: PRESENT.** builds/demo345/game3.js:17528 — sfx.uiSound open or close on the menu edge. Searched toggleMenu. Trigger: press Esc.
-- **touch: PRESENT.** builds/demo345/game3.js:17529 — m4Touch(116) on the same edge. builds/demo345/game3.js:400 — row 116 is A4 on WOOD, the menu's open/close contact. Searched toggleMenu. Trigger: press Esc or the menu button.
-- **smell: ABSENT.** builds/demo345/page3.html:682 — #menu is the shared dark panel. Searched toggleMenu and the menu CSS for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/game3.js:17540 — the menu is a list of buttons. Searched the menu for shapeRecipe; none. A panel of labels is not a silhouette. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:17526 — the menu shows or hides. Searched it for a cycle or decay of the panel; none. Trigger: no temporal trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:17526 — "function toggleMenu(force) {" — toggleMenu calls openPanel('menu'); page3.html:1729 is #menu Play: Escape set #menu to display block. shots/04-escape-menu.png shows Menu, Start a New Game, Auto-attack on, Extras off, Save the world to .phext.
+- **sound: PRESENT.** builds/demo345/game3.js:17528 — "sfx.uiSound(show ? "open" : "close"); // Q3 (EE 2482): the Esc menu's open/close edges" — sfx.uiSound('open' or 'close') on toggleMenu Play: The open click is a real Escape. uiSound is synthesized; no file was requested for the menu.
+- **touch: PRESENT.** builds/demo345/game3.js:17529 — "m4Touch(116, {}); // M4 (EE 2869): row 116 — the hand on the menu rows" — m4Touch(116) calls impactSound through m4Touch at :548 on the menu open
+- **smell: ABSENT.** builds/demo345/game3.js:17521 — "function openPanel(id) {" — openPanel sets display. No scentUiAccent on #menu
+- **taste: ABSENT.** builds/demo345/game3.js:17512 — "const MENU_PANELS = ["menu", "bindings-panel", "video-panel", "audio-panel", "collect-panel"];" — MENU_PANELS is a list of panel ids. No shapeRecipe or silhouette for the menu
+- **time: ABSENT.** builds/demo345/game3.js:17526 — "function toggleMenu(force) {" — toggleMenu shows or hides immediately. No menu duration, tick, or expiry
 
-Work: smell (ABSENT): Accent #menu from scentUiAccent of a SCENT_CLASSES class; the panel ink is not that table. taste (ABSENT): Give the Esc menu a shapeRecipe silhouette; it is a text panel. time (ABSENT): Give the open menu a cycle or decay of its own; it is a static layout until Esc closes it.
+Work still open: Smell needs a scent class on the menu. Taste needs a silhouette built for the menu. Time needs a duration of the menu itself.
 
 ### C-010 — In-game console
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo15. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:20765 — nfPrint appends a line to #nfconsole-out. builds/demo345/game3.js:20772 — nfConsoleToggle sets the pane to display block. Searched the console toggle. Played: Backquote opened the Test console. The command where printed "Nova Prime (nova) · pos 13.0, 17.0, 12.9 · scroll 0,0 · block 13, 17, 12 · facing 135° · keys: AWEF" (shots/11-console-where.png). Trigger: press backtick after the splash.
-- **sound: ABSENT.** builds/demo345/game3.js:20772 — nfConsoleToggle changes display and focus only. Searched it for sfx and impactSound; none. Trigger: no sound trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:20834 — tBtn on nfconsole-close calls nfConsoleToggle. builds/demo345/game3.js:20161 — tBtn calls m4bTouch only when the id is in M4B_TOUCH_ROW (t-jump, t-strike, t-more). Searched the console buttons. Trigger: no contact sound; a phone tap only toggles the pane.
-- **smell: ABSENT.** builds/demo345/game3.js:20765 — lines are plain text. Searched nfPrint and the console for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/game3.js:20765 — the console is a text log. Searched it for shapeRecipe; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:20772 — open and close are immediate. Searched the console for a cycle or decay of the pane; a running probe is a command, not the console's own clock. Trigger: no temporal trigger of the pane.
+- **sight: PRESENT.** builds/demo345/game3.js:20772 — "function nfConsoleToggle(force) {" — nfConsoleToggle sets #nfconsole display; page3.html:1622 is that panel Play: The HUD #btn-console rect was 0×0 and the click hit the canvas. #nfconsole-out stayed empty. The console was not opened. Grade stays the code grade.
+- **sound: ABSENT.** builds/demo345/game3.js:20772 — "function nfConsoleToggle(force) {" — nfConsoleToggle changes display and focus. No uiSound or other sfx
+- **touch: ABSENT.** builds/demo345/game3.js:20772 — "function nfConsoleToggle(force) {" — no impactSound. Touch buttons at :20834 only focus and close
+- **smell: ABSENT.** builds/demo345/game3.js:20781 — "nfCon.el.style.display = want ? "block" : "none";" — display and nfPrint. No scentUiAccent on #nfconsole
+- **taste: ABSENT.** builds/demo345/game3.js:20772 — "function nfConsoleToggle(force) {" — a text pane. No shapeRecipe or built silhouette
+- **time: ABSENT.** builds/demo345/game3.js:20772 — "function nfConsoleToggle(force) {" — open and close are immediate. A running probe is not a clock of the console
 
-Work: sound (ABSENT): In nfConsoleToggle, play a console-owned cue; the pane is silent. touch (ABSENT): On nfconsole-close / btn-console touch, call impactSound; tBtn only does that for t-jump, t-strike, and t-more. smell (ABSENT): Accent #nfconsole from scentUiAccent of a SCENT_CLASSES class. taste (ABSENT): Give the console a shapeRecipe silhouette; it is a text log. time (ABSENT): Give the console a cycle or decay of its own; lines stay until cleared.
+Work still open: Sound needs the console's own uiSound. Touch needs impactSound on the pane, not a finger button. Smell needs a scent class. Taste needs a silhouette. Time needs a duration of the console itself.
 
 ### C-011 — Speedrun modes
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, taste.
+Tree demo16. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:21381 — srRenderTimer writes formatRunTime into #runtimer. builds/demo345/page3.html:322 — the timer's own dress under the objective. Searched the speedrun HUD. Trigger: arm a speed run from the menu.
-- **sound: ABSENT.** builds/demo345/game3.js:21217 — arming toasts and does not call sfx. Searched srArm, srRenderTimer, and speedrun.js for a cue; none. Trigger: no sound trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:21206 — arming sets phase and the recording. Searched that path for impactSound; none. The menu button's contact is the menu's. Trigger: no contact trigger of the run.
-- **smell: ABSENT.** builds/demo345/page3.html:327 — #runtimer color is #e8f6ff. Searched the timer for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/speedrun.js:66 — formatRunTime returns a time string. A text timer is not a silhouette. Searched the timer for shapeRecipe; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:21226 — srNow is performance.now() minus sr.t0, the run's one clock. builds/demo345/game3.js:21388 — the live phase prints that elapsed time. Searched the clock. Trigger: arm a run and move; the clock starts.
+- **sight: PRESENT.** builds/demo345/page3.html:1636 — "<div class="overlay hudpanel" id="speedrun">" — #speedrun explains arm, clock, and splits; game3.js:21381 srRenderTimer writes the clock into #runtimer
+- **sound: ABSENT.** builds/demo345/game3.js:21284 — "function speedrunTick(now) {" — speedrunTick records pos, cross, and death. No sfx call in the tick or srRenderTimer
+- **touch: ABSENT.** builds/demo345/game3.js:21284 — "function speedrunTick(now) {" — no impactSound on arm, split, or finish
+- **smell: ABSENT.** builds/demo345/game3.js:21381 — "function srRenderTimer(now) {" — textContent of the clock. No scentUiAccent
+- **taste: ABSENT.** builds/demo345/page3.html:1636 — "<div class="overlay hudpanel" id="speedrun">" — a text panel. No shapeRecipe or silhouette for a run
+- **time: PRESENT.** builds/demo345/game3.js:21388 — "else el.textContent = formatRunTime(now - sr.t0);" — while running, the clock is formatRunTime(now - sr.t0); :21288 samples the path every 250ms
 
-Work: sound (ABSENT): In srArm / the move that starts the clock, play a speedrun-owned cue; the arm only toasts. touch (ABSENT): On arming or finishing the run, call impactSound for the run's own material; the menu click is the menu's contact. smell (ABSENT): Color #runtimer from scentUiAccent of a SCENT_CLASSES class; the timer is HUD cyan. taste (ABSENT): Give the timer a shapeRecipe silhouette; formatRunTime is text.
+Work still open: Sound needs the run's own voice on arm, split, or finish. Touch needs impactSound on those events. Smell needs a scent class on the clock. Taste needs a silhouette of the mode.
 
 ### C-014 — Joy recording (35 takes)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree narration-audio-joy. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:3503 — BEAT_LINES are the words the recording speaks, and the fire sites toast that line. builds/demo345/game3.js:15532 — the guide writes the step's page into #guide-lines. Searched the beat table and the guide. Trigger: advance Joy's guide, or trip a beat (a crossing, a flip, the Shadow).
-- **sound: PRESENT.** builds/demo345/index.html:55305 — NARRATION_AUDIO embeds 38 mpeg data URIs (10 JOY, 18 BEAT, 10 N- takes). builds/demo345/game3.js:3243 — narration.play queues the id. builds/demo345/game3.js:3263 — speak builds window.Audio from that URI. Searched the audio map and play(). The row's 35 is not the embedded count. Trigger: the first pointer or key unlocks the queue; a guide step or a beat then speaks.
-- **touch: ABSENT.** builds/demo345/game3.js:3432 — playBeat only calls narration.play. Searched play and speak for impactSound; none. Trigger: no contact trigger of a take.
-- **smell: ABSENT.** builds/demo345/page3.html:375 — guide lines are #e8f6ff. Searched BEAT_LINES and the guide for scentUiAccent; none. Trigger: no player trigger for a class color of a take.
-- **taste: ABSENT.** builds/demo345/game3.js:3503 — a take's visible face is a sentence. Searched the audio map for shapeRecipe of a take; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:3116 — EVENT_MAX_AGE_MS is 10000. builds/demo345/game3.js:3257 — pump drops a stale event beat. builds/demo345/game3.js:3263 — speak plays the element through to ended. Searched the queue. Trigger: fire a beat and let it play, or leave an event beat waiting.
+- **sight: PARTIAL.** builds/demo345/game3.js:3243 — "play(id) {" — narration.play queues a take id. The guide shows the current line, but no panel lists the 35 takes
+- **sound: PRESENT.** builds/demo345/game3.js:3234 — "a = new window.Audio(src); // NOT bare Audio — see above" — element(id) does new window.Audio(src) from NARRATION_AUDIO; :3287 a.play() speaks the take Play: The page fetched n-01.mp3 through n-09.mp3, each HTTP 200, from assets/3153/. n-03 was n-03-wasd.mp3, matching the WASD coin.
+- **touch: ABSENT.** builds/demo345/game3.js:3243 — "play(id) {" — play() queues audio. No impactSound on a take
+- **smell: ABSENT.** builds/demo345/game3.js:3234 — "a = new window.Audio(src); // NOT bare Audio — see above" — an Audio element. No scent class on a take
+- **taste: ABSENT.** builds/demo345/game3.js:3234 — "a = new window.Audio(src); // NOT bare Audio — see above" — no shapeRecipe or mesh for a recording
+- **time: PRESENT.** builds/demo345/game3.js:3283 — "a.currentTime = 0;" — a.currentTime = 0 then play; :3313 onEnded clears speakingId and calls breath
 
-Work: touch (ABSENT): On a take's contact, call impactSound; playBeat only queues window.Audio. smell (ABSENT): Accent the beat's on-screen line from scentUiAccent of a SCENT_CLASSES class. taste (ABSENT): Give a take its own shapeRecipe silhouette; the words are a text line and Joy's mesh is a different item.
+Work still open: Sight needs a surface that is the 35 takes, not only the one line now speaking. Touch, smell, and taste need impact, a scent class, and a silhouette of a take.
 
 ### C-015 — Banter wiring
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo17. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:3664 — banterSay writes the line and fades #banter-line. builds/demo345/page3.html:1371 — the line and its portrait sit on the bottom bar. Searched banterSay. Trigger: play until Joy speaks (a crossing, a long absence, the handover).
-- **sound: PRESENT.** builds/demo345/game3.js:3673 — banterSay calls narration.play(line.id), and those ids are the JOY takes in NARRATION_AUDIO. builds/demo345/game3.js:3641 — her hum is sfx.humTone on its own clock. Searched banterSay and humTick. Trigger: do something Joy comments on, or keep moving so she hums.
-- **touch: ABSENT.** builds/demo345/game3.js:501 — the hum and dance cue record says nothing the fox touches. Searched banterFire and banterSay for impactSound; none. Trigger: no contact trigger.
-- **smell: ABSENT.** builds/demo345/page3.html:351 — #banter-line color is #e8f6ff. Searched banterSay for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/game3.js:3664 — the line is text. Searched banter for shapeRecipe; the portrait is a canvas picture, not the line's silhouette. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/banter.js:278 — a long absence (longAbsenceMs) selects line 29. builds/demo345/banter.js:293 — a return after 5 minutes arms the away line. Searched banterEvent. Trigger: leave and come back, or stay away and return to a realm.
+- **sight: PRESENT.** builds/demo345/game3.js:3659 — "const el = $("banter-line");" — banterSay writes line.text into #banter-text and draws the Joy portrait
+- **sound: PRESENT.** builds/demo345/game3.js:3673 — "narration.play(line.id); // the audio hook: attaches by ID when a take exists" — narration.play(line.id) attaches the take when one exists
+- **touch: ABSENT.** builds/demo345/game3.js:3648 — "function banterSay(line) {" — banterSay sets text and plays audio. No impactSound
+- **smell: ABSENT.** builds/demo345/game3.js:3659 — "const el = $("banter-line");" — text and a portrait. No scentUiAccent on the banter line
+- **taste: ABSENT.** builds/demo345/game3.js:3664 — "if (bp) { bp.style.display = "inline-block"; drawPortraitFor("joy", bp, joyPortraitOpts()); }" — drawPortraitFor is a portrait bitmap, not shapeRecipe or a built silhouette
+- **time: PRESENT.** builds/demo345/banter.js:140 — "globalGapMs: 20000, // minimum ms between any two banter lines (EE 1023, item 2: more frequent random dialo..." — globalGapMs 20000 and groupGapMs 40000 between lines; game3.js:3666 holds the line for max(4200, length*95)
 
-Work: touch (ABSENT): On a banter line's contact, call impactSound; banterFire only speaks. smell (ABSENT): Color #banter-line from scentUiAccent of a SCENT_CLASSES class; #e8f6ff is the guide dress. taste (ABSENT): Give a banter line a shapeRecipe silhouette; #banter-text is a text label.
+Work still open: Touch needs impactSound on a banter line. Smell needs a scent class on the line. Taste needs a geometric silhouette of the banter, not a portrait bitmap.
 
 ### C-016 — Warp text
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo18. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:14861 — showGravityWarp shows #warpcard. builds/demo345/page3.html:1294 — the card reads GRAVITY INVERSION!!. builds/demo345/page3.html:553 — warpin skews it and settles. Searched the card and the keyframes. Trigger: press G and complete a gravity shift.
-- **sound: PARTIAL.** builds/demo345/game3.js:15231 — showGravityWarp is called beside sfx.flip() and the wooze. The card function itself plays nothing. Searched showGravityWarp for sfx; none. The flip tone is the inversion's. Trigger: the card appears with the flip; it has no voice of its own.
-- **touch: ABSENT.** builds/demo345/page3.html:544 — #warpcard is pointer-events none. Searched showGravityWarp for impactSound; none. Trigger: no contact trigger.
-- **smell: ABSENT.** builds/demo345/page3.html:549 — the name glow is rgba(0, 217, 255). Searched the card CSS for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/game3.js:14857 — WARP_TEXT is the sentence GRAVITY INVERSION!!. A text label is not a silhouette. Searched the card for shapeRecipe; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:14858 — WARP_MS is 2600 and the card is then hidden. builds/demo345/page3.html:551 — warpin is one 2.6s pass. A one-shot hold is not a cycle of the card. Searched showGravityWarp. Trigger: no temporal trigger beyond the one-shot.
+- **sight: PRESENT.** builds/demo345/game3.js:14861 — "function showGravityWarp() {" — showGravityWarp shows #warpcard with class 'show'; page3.html:1293 is the card. Text is GRAVITY INVERSION!!
+- **sound: ABSENT.** builds/demo345/game3.js:14861 — "function showGravityWarp() {" — showGravityWarp only shows the card. sfx.flip and sfx.degauss belong to the gravity shift, not this card
+- **touch: ABSENT.** builds/demo345/game3.js:14861 — "function showGravityWarp() {" — no impactSound on the card
+- **smell: ABSENT.** builds/demo345/game3.js:14857 — "const WARP_TEXT = "GRAVITY INVERSION!!";" — WARP_TEXT is a string. No scentUiAccent on #warpcard
+- **taste: ABSENT.** builds/demo345/game3.js:14861 — "function showGravityWarp() {" — a DOM card. No shapeRecipe or built silhouette of the warp text
+- **time: PRESENT.** builds/demo345/game3.js:14858 — "const WARP_MS = 2600; // on screen: lands with the inversion, clears well inside the wooze's 5000" — WARP_MS = 2600; :14871 setTimeout hides the card after that hold, and the warpin keyframes run
 
-Work: sound (PARTIAL): In showGravityWarp, play a cue that is the warp card's own; sfx.flip and sfx.degauss belong to the inversion. touch (ABSENT): Give #warpcard a contact that calls impactSound; the card is pointer-events none. smell (ABSENT): Color #warp-name from scentUiAccent of a SCENT_CLASSES class; the glow is #00d9ff. taste (ABSENT): Give the warp card a shapeRecipe silhouette; GRAVITY INVERSION!! is a text label. time (ABSENT): Give the card a cycle or decay in its own substance past a one-shot; WARP_MS and the warpin keyframes are a toast hold.
+Work still open: Sound needs the card's own voice, not the shift's flip or degauss. Touch needs impactSound on the card. Smell needs a scent class. Taste needs a silhouette built for the warp text.
 
 ### C-017 — Repo canonical home
 
-Present 0 of 6. Shipped: no. Missing: sight, sound, touch, smell, taste, time.
+Tree wbic16/nova-fox@exo. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: ABSENT.** builds/demo345/game3.js:19797 — #ee-line prints EE 3153, the ship stamp, not a repo home. Searched game3.js, page3.html, lite.html, and index.html for github.com/wbic16 and for a canonical-home surface; none. Trigger: no player trigger.
-- **sound: ABSENT.** builds/demo345/game3.js:19797 — the stamp write is silent. Searched game3.js, page3.html, lite.html, and index.html for a sound of the repo home; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:19797 — the stamp has no contact. Searched game3.js, page3.html, and lite.html for impactSound of the repo; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:19797 — #ee-line is plain text. Searched the stamp and builds/demo345/SHIPLOG.md for scentUiAccent of a home; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:19797 — the stamp is the text EE plus a number. Searched game3.js and page3.html for a silhouette of the repo home; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:23 — NF_SHIP_EE is the fixed string 3153. Searched it for a clock of the repo home; none. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:23 — "const NF_SHIP_EE = "NF_SHIP_EE:3153";" — NF_SHIP_EE is a stamp string. Searched game3.js, page3.html, and world.js for a player panel of wbic16/nova-fox or the git home. None
+- **sound: ABSENT.** builds/demo345/game3.js:23 — "const NF_SHIP_EE = "NF_SHIP_EE:3153";" — no uiSound, voice, or track for a canonical home. Searched the same three files
+- **touch: ABSENT.** builds/demo345/game3.js:23 — "const NF_SHIP_EE = "NF_SHIP_EE:3153";" — no impactSound for a repo home. Searched game3.js for github/canonical player contact. None
+- **smell: ABSENT.** builds/demo345/world.js:358 — "export const SCENT_COLORS = {" — SCENT_COLORS has no repo or github kind. Searched scent tables
+- **taste: ABSENT.** builds/demo345/game3.js:924 — "function shapeRecipe(classId, state) {" — shapeRecipe has no repo class. Searched shapeRecipe and page3 for a home silhouette. None
+- **time: ABSENT.** builds/demo345/game3.js:23 — "const NF_SHIP_EE = "NF_SHIP_EE:3153";" — the stamp does not tick. No duration of the repo home in the game
 
-Work: sight (ABSENT): There is no player surface of the canonical-home push. Do not invent one; #ee-line is the ship stamp, not the repo. sound (ABSENT): No function in demo345 sounds the repo home. touch (ABSENT): No contact in demo345 is the repo home. smell (ABSENT): No surface of the repo home carries a SCENT_CLASSES accent. taste (ABSENT): No silhouette in demo345 is the repo home. time (ABSENT): No clock in demo345 is the repo home.
+Work still open: Sight, sound, touch, smell, taste, and time each need a player-facing mechanism of the repo home. A git push and a ship stamp are not senses.
 
 ### C-018 — Scheme preference — AWEF (demo19)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo19. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:4349 — syncSchemeControls sets the buttons to Controls: plus state.scheme. builds/demo345/game3.js:11438 — movement reads AWEF as F forward, A back, W left, E right. Searched setScheme and the movement table. Played: the same where line ended keys: AWEF, and n-03-awef.mp3 returned 200. Trigger: press the keys button, or the splash scheme button.
-- **sound: PARTIAL.** builds/demo345/game3.js:15524 — while the guide step is move, renderGuide plays N-03-AWEF. builds/demo345/game3.js:4341 — setScheme itself only saves and re-renders; a later toggle toasts and does not play the take. Searched setScheme and the scheme toast. Trigger: switch to AWEF during the move lesson to hear it; a later switch is silent.
-- **touch: ABSENT.** builds/demo345/game3.js:11438 — AWEF keys move the body. A keypress that only moves the fox is not this item's touch. Searched setScheme for impactSound; none. Trigger: no contact trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:4351 — the control is a text button. Searched syncSchemeControls for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/game3.js:4351 — the control is a label. Searched the scheme for shapeRecipe; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:4343 — state.scheme is assigned at once. Searched setScheme for a cycle; none. Trigger: no temporal trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:15289 — "AWEF: "Feet first, Fox — and your hands get the other layout. F walks forwards, A walks backwards, W strafe..." — MOVE_LINES.AWEF states F/A/W/E; :11932 the strike hint shows CLICK under AWEF
+- **sound: PRESENT.** builds/demo345/game3.js:15524 — "beat = state.scheme === "AWEF" ? "N-03-AWEF" : "N-03-WASD";" — the move beat is N-03-AWEF when scheme is AWEF, and narration.play speaks that take Play: Scheme coin was WASD. The page fetched assets/3153/n-03-wasd.mp3 (200) and did not fetch n-03-awef.mp3. W, not F, was the forward key.
+- **touch: ABSENT.** builds/demo345/game3.js:18582 — "const kF = state.scheme === "AWEF" ? "KeyF" : "KeyW";" — AWEF remaps KeyF/KeyA/KeyW/KeyE. No impactSound. A keyboard scheme is not touch
+- **smell: ABSENT.** builds/demo345/game3.js:155 — "scheme: "WASD", // control scheme (feedback #5); the other is AWEF" — state.scheme is 'WASD' or 'AWEF'. No scent class on the preference
+- **taste: ABSENT.** builds/demo345/game3.js:15287 — "const MOVE_LINES = {" — MOVE_LINES is text. No shapeRecipe for AWEF
+- **time: ABSENT.** builds/demo345/game3.js:4322 — "flip: () => (Math.random() < 0.5 ? "AWEF" : "WASD")," — the unresolved scheme is a coin flip once. The map does not tick or expire
 
-Work: sound (PARTIAL): Play N-03-AWEF from setScheme itself, not only when renderGuide's current step is move. touch (ABSENT): A scheme key that only walks the fox is not this item's touch; give the scheme control a contact that calls impactSound. smell (ABSENT): Accent the Controls button from scentUiAccent of a SCENT_CLASSES class. taste (ABSENT): Give the scheme a shapeRecipe silhouette; the control is a text button. time (ABSENT): Give the scheme a cycle or schedule of its own; setScheme applies at once.
+Work still open: Touch needs the impact grammar; key remaps do not count. Smell needs a scent class on the preference. Taste needs a silhouette of AWEF. Time needs a duration of the preference, not a one-time flip.
 
 ### C-019 — Current ship (merge + stage, demo20)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree integration -> awsbox staging. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/page3.html:1739 — button #menu-merge reads "Merge the local game to fox.phext.io". builds/demo345/game3.js:18073 — mergeToHosted writes menu notes (reaching, offline, needs sign-in, merged). Played: Escape opened #menu and the row "Merge the local game to fox.phext.io" was on the panel, with "the shared map is out of reach" (shots/09-escape.png). This is the player surface of the demo20 merge. The EE stamp is a different line. Trigger: press Escape and read the merge row.
-- **sound: ABSENT.** builds/demo345/game3.js:19795 — the stamp write is silent. Searched it and renderShipLog for a demo20 cue; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:19797 — the stamp has no contact. Searched the stamp and builds/demo345/SHIPLOG.md for impactSound of this ship; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:19797 — #ee-line is plain text. Searched it and builds/demo345/SHIPLOG.md for a SCENT_CLASSES accent of this ship; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:19797 — the stamp is the text EE plus a number. Searched for a shape of the demo20 ship; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:23 — the epoch string does not change. Searched the stamp for a cycle of the demo20 ship; none. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:23 — "const NF_SHIP_EE = "NF_SHIP_EE:3153";" — NF_SHIP_EE:3153 is a later stamp, and the comment says it stands nowhere on screen except a title hover. Searched game3.js and page3.html for a demo20 merge/stage panel. None. menu-merge is a save merge
+- **sound: ABSENT.** builds/demo345/game3.js:23 — "const NF_SHIP_EE = "NF_SHIP_EE:3153";" — no sfx of the merge or the stage. Searched game3.js for a ship-act voice. None
+- **touch: ABSENT.** builds/demo345/game3.js:23 — "const NF_SHIP_EE = "NF_SHIP_EE:3153";" — no impactSound of the stage. Searched the stamp and menu-merge
+- **smell: ABSENT.** builds/demo345/world.js:358 — "export const SCENT_COLORS = {" — SCENT_COLORS has no ship or stage entry. Searched scent tables and the stamp
+- **taste: ABSENT.** builds/demo345/game3.js:924 — "function shapeRecipe(classId, state) {" — shapeRecipe has no ship class. Searched page3 for a stage silhouette. None
+- **time: ABSENT.** builds/demo345/game3.js:23 — "const NF_SHIP_EE = "NF_SHIP_EE:3153";" — the stamp is a constant. No duration of the demo20 merge
 
-Work: Sound: mergeToHosted (game3.js:18073) only writes menu notes. Give the merge its own cue. Touch: the row is a button with no impactSound. Smell: the row has no scent-class accent. Taste: the row is a label, not a shape. Time: the click does not run a clock of its own. The 20s chart probe is the transport, not this row.
+Work still open: Every channel is absent: the demo20 merge and stage have no player surface. A stamp, a title hover, and a save-merge are not that ship.
 
 ### C-020 — Idea door (dev-loop Item #1)
 
-Present 4 of 6. Shipped: no. Missing: taste, time.
+Tree demo8 -> demo14 -> demo23 -> demo24. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:7652 — buildTellingDoor stands posts, a lintel, and a warm pane in Nova Prime. builds/demo345/game3.js:7708 — aiming at it writes "the telling door — leave an idea for the world". Searched the door and #ideas. Trigger: walk to the door east of Arrival, or press I.
-- **sound: PRESENT.** builds/demo345/game3.js:16763 — toggleIdeas calls m5Seam(1, "ui", "door") when the panel opens. builds/demo345/game3.js:731 — the door recipe's contour is creak-open. Searched toggleIdeas. Trigger: click the door, or walk up until the panel opens.
-- **touch: PRESENT.** builds/demo345/game3.js:18742 — a click aimed at the door calls m4Touch(1) with block WOOD, then opens the panel. Searched the click path. Trigger: look at the door and click.
-- **smell: PRESENT.** builds/demo345/game3.js:10861 — the door plaque stroke is scentUiAccent(desc.accent). builds/demo345/game3.js:1217 — provingdoor's accent is S-GLIMMER. Searched the plaque. The pane's 0xffb84d and its lamp are not the class color. Trigger: approach the door and read the plaque.
-- **taste: PARTIAL.** builds/demo345/game3.js:7657 — the frame is BoxGeometry posts and a lintel around a plane. A doorway made of boxes is not a shapeRecipe silhouette. Searched buildTellingDoor for shapeRecipe; none. Trigger: look at the door in Nova Prime.
-- **time: ABSENT.** builds/demo345/game3.js:7699 — doorStep shows a line and a once-ever toast. Searched it for a cycle or decay of the door; the toast duration is not time. Trigger: no temporal trigger of the door.
+- **sight: PRESENT.** builds/demo345/game3.js:16757 — "function toggleIdeas(force) {" — toggleIdeas shows #ideas and renderIdeas; page3.html:1683 is the panel
+- **sound: PRESENT.** builds/demo345/game3.js:16763 — "if (show && !m5DoorWas) m5Seam(1, "ui", "door"); // M5 (EE 2869) row 1: the telling door sounds as it opens..." — m5Seam(1, 'ui', 'door') calls sfx.uiSound('door') when the panel opens
+- **touch: ABSENT.** builds/demo345/game3.js:16757 — "function toggleIdeas(force) {" — toggleIdeas and submitIdea do not call impactSound
+- **smell: ABSENT.** builds/demo345/game3.js:16762 — "el.style.display = show ? "block" : "none";" — display toggle only. No scentUiAccent on #ideas
+- **taste: ABSENT.** builds/demo345/game3.js:16757 — "function toggleIdeas(force) {" — a text panel. No shapeRecipe or silhouette of the door
+- **time: PARTIAL.** builds/demo345/game3.js:16771 — "let lastIdeaSubmitAt = 0;" — lastIdeaSubmitAt gates a double-tap. The panel itself does not tick, animate, or expire
 
-Work: taste (PARTIAL): Build the telling door from a shapeRecipe silhouette; posts and lintel are BoxGeometry. time (ABSENT): Give the door a cycle or decay of its own in doorStep; the approach toast is a toast duration.
+Work still open: Touch needs impactSound on the door. Smell needs a scent class on #ideas. Taste needs a silhouette of the door. Time needs a real duration; the double-tap guard is not one.
 
 ### C-021 — Narration wiring (Joy script + Voice 1)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo22. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:3489 — GUIDE_BEATS maps each guide step to an N- id. builds/demo345/game3.js:15532 — renderGuide writes that step's words into #guide-lines. Searched the guide wiring. Trigger: follow Joy's guide from wake.
-- **sound: PRESENT.** builds/demo345/game3.js:15528 — renderGuide calls playBeat for the step, and the move step picks N-03-AWEF or N-03-WASD. builds/demo345/game3.js:3243 — play queues the take and speak plays it. Searched the wiring, not the file bytes. Trigger: advance the guide, or fire an event beat.
-- **touch: ABSENT.** builds/demo345/game3.js:3439 — pointerdown and keydown only unlock the queue. Searched play and the unlock for impactSound; none. Trigger: no contact trigger.
-- **smell: ABSENT.** builds/demo345/page3.html:375 — #guide-lines are #e8f6ff. Searched renderGuide for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/game3.js:15532 — the wired surface is a paragraph. Searched the wiring for shapeRecipe; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:3089 — beats speak one at a time through to the end, with a breath between them. builds/demo345/game3.js:3257 — an event beat older than EVENT_MAX_AGE_MS is dropped. Searched the queue. Trigger: let Joy finish a line; a late event beat is let go.
+- **sight: PRESENT.** builds/demo345/game3.js:15287 — "const MOVE_LINES = {" — MOVE_LINES is the script the guide shows, and :15524 picks the beat for that step. Both the script and Voice 1 share that line
+- **sound: PRESENT.** builds/demo345/game3.js:3287 — "const pr = a.play();" — a.play() on the Audio element for the beat; :15524 N-03-AWEF or N-03-WASD is Voice 1 for the move line Play: Same narration fetches as C-014. n-03-wasd.mp3 is the Voice 1 move take for the scheme this session rolled.
+- **touch: ABSENT.** builds/demo345/game3.js:3243 — "play(id) {" — narration.play queues audio. No impactSound on the script or the voice
+- **smell: ABSENT.** builds/demo345/game3.js:3234 — "a = new window.Audio(src); // NOT bare Audio — see above" — Audio and guide text. No scent class on the script or Voice 1
+- **taste: ABSENT.** builds/demo345/game3.js:15287 — "const MOVE_LINES = {" — MOVE_LINES is prose. No shapeRecipe for the script or the voice
+- **time: PRESENT.** builds/demo345/game3.js:3286 — "try { a.playbackRate = entry.id && entry.id.startsWith("N-") ? this.OPENING_RATE : 1; } catch (e) { /* the ..." — N-* lines set playbackRate to OPENING_RATE; :3313 onEnded then breath(). The script and the voice share that clock
 
-Work: touch (ABSENT): On narration.play's speak, call impactSound for the voice's own contact; a gesture only unlocks the queue. smell (ABSENT): Accent #guide-lines from scentUiAccent of a SCENT_CLASSES class. taste (ABSENT): Give the wired beat a shapeRecipe silhouette; the guide line is text.
+Work still open: Touch needs impactSound on a spoken line. Smell needs a scent class on the script or the voice. Taste needs a silhouette of the narration.
 
 ### C-022 — Everything ship (demo24)
 
-Present 0 of 6. Shipped: no. Missing: sight, sound, touch, smell, taste, time.
+Tree integration -> awsbox staging. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: ABSENT.** builds/demo345/game3.js:19797 — #ee-line is EE 3153. builds/demo345/SHIPLOG.md:18 — the headline does not name demo24. Searched SHIPLOG.md for demo24; none. Features that rode that ship have their own items. Trigger: no player trigger of the demo24 ship act.
-- **sound: ABSENT.** builds/demo345/game3.js:16644 — renderShipLog only writes text rows. Searched it and the stamp for a cue of the demo24 ship; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:19797 — the stamp has no contact. Searched the stamp path for impactSound of this ship; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:19797 — #ee-line is plain text. Searched it for a SCENT_CLASSES accent of this ship; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:19797 — the stamp is text. Searched for a silhouette of the demo24 ship; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:23 — the epoch is a fixed string. Searched for a clock of this ship act; none. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:16644 — "function renderShipLog() {" — renderShipLog is the later ship log (W-5), not the demo24 merge. Searched game3.js and page3.html for an everything-ship panel. None
+- **sound: ABSENT.** builds/demo345/game3.js:16644 — "function renderShipLog() {" — renderShipLog writes text nodes. No sfx of the demo24 ship. Searched both files
+- **touch: ABSENT.** builds/demo345/game3.js:16644 — "function renderShipLog() {" — no impactSound of the everything-ship. Searched the stamp and the log
+- **smell: ABSENT.** builds/demo345/world.js:358 — "export const SCENT_COLORS = {" — no ship class in SCENT_COLORS. Searched scent tables and page3
+- **taste: ABSENT.** builds/demo345/game3.js:924 — "function shapeRecipe(classId, state) {" — shapeRecipe has no everything-ship class. Searched page3 for a ship silhouette. None
+- **time: ABSENT.** builds/demo345/game3.js:23 — "const NF_SHIP_EE = "NF_SHIP_EE:3153";" — SHIP_EE is a constant. No duration of the demo24 merge in play
 
-Work: sight (ABSENT): The visible stamp and SHIP_LOG headline do not name the demo24 everything-ship. Put that ship on the existing log if that log is its surface. sound (ABSENT): No cue belongs to the demo24 ship act. touch (ABSENT): No contact belongs to the demo24 ship act. smell (ABSENT): The stamp carries no SCENT_CLASSES accent. taste (ABSENT): The stamp is text, not a shapeRecipe. time (ABSENT): The stamp does not cycle.
+Work still open: Every channel is absent. The demo24 merge and stage have no player surface. The later ship log is a different item.
 
 ### C-024 — AWEF canonical mapping fix
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo26. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:20925 — the scheme's forward key is KeyF under AWEF. builds/demo345/game3.js:11438 — the live movement table uses that map. builds/demo345/game3.js:19780 — the toast says F walks forward. Searched the mapping. Trigger: switch to AWEF and hold F.
-- **sound: PARTIAL.** builds/demo345/game3.js:15524 — N-03-AWEF plays only while the guide step is move. The mapping branch at game3.js:11438 is silent. Searched the KeyF walk for a cue of the fix; none. Trigger: hear it only during the move lesson.
-- **touch: ABSENT.** builds/demo345/game3.js:11442 — KeyF adds forward speed. A keypress that only moves the fox is not this item's touch. Searched that branch for impactSound; none. Trigger: no contact trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:11438 — the AWEF table is key codes. Searched it and the scheme toast for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/game3.js:11438 — the mapping is four key codes. Searched it for shapeRecipe; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:4343 — setScheme assigns the scheme at once. Searched the mapping for a cycle; none. Trigger: no temporal trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:15289 — "AWEF: "Feet first, Fox — and your hands get the other layout. F walks forwards, A walks backwards, W strafe..." — the AWEF line says F forwards, A backwards, W left, E right; :18582 the live map is KeyF/KeyA/KeyW/KeyE Play: The splash button and the live keys agreed: scheme WASD, forward KeyW. This session did not flip the coin.
+- **sound: PRESENT.** builds/demo345/game3.js:15524 — "beat = state.scheme === "AWEF" ? "N-03-AWEF" : "N-03-WASD";" — N-03-AWEF is the take for that corrected map, played by narration.play
+- **touch: ABSENT.** builds/demo345/game3.js:18582 — "const kF = state.scheme === "AWEF" ? "KeyF" : "KeyW";" — the map is keys. No impactSound. A keyboard scheme is not touch
+- **smell: ABSENT.** builds/demo345/game3.js:18582 — "const kF = state.scheme === "AWEF" ? "KeyF" : "KeyW";" — key codes only. No scent class on the mapping
+- **taste: ABSENT.** builds/demo345/game3.js:15289 — "AWEF: "Feet first, Fox — and your hands get the other layout. F walks forwards, A walks backwards, W strafe..." — the mapping is a sentence. No shapeRecipe
+- **time: ABSENT.** builds/demo345/game3.js:18582 — "const kF = state.scheme === "AWEF" ? "KeyF" : "KeyW";" — the four keys are a static table. No tick or expiry of the mapping
 
-Work: sound (PARTIAL): Play the N-03-AWEF take from the mapping itself (the KeyF-forward branch), not only while the guide's move step is current. touch (ABSENT): Walking on F is a keypress that moves the fox, which is not this item's touch. Call impactSound on the scheme control. smell (ABSENT): Accent the AWEF control label from scentUiAccent of a SCENT_CLASSES class. taste (ABSENT): Give the mapping a shapeRecipe silhouette; it is a key table. time (ABSENT): The mapping applies at once in setScheme; it has no cycle of its own.
+Work still open: Touch needs the impact grammar; the corrected keys do not play it. Smell, taste, and time need a scent class, a silhouette, and a duration of the mapping.
 
 ### C-025 — GTM snippet (fox.phext.io)
 
-Present 0 of 6. Shipped: no. Missing: sight, sound, touch, smell, taste, time.
+Tree demo26 index head. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: ABSENT.** builds/demo345/page3.html:104 — a script loads googletagmanager.com/gtm.js?id=GTM-WKWHLW6B. It paints nothing the player sees. Searched page3.html and index.html for a visible GTM surface; none. Trigger: no player trigger.
-- **sound: ABSENT.** builds/demo345/page3.html:108 — gtag only pushes to dataLayer. Searched the snippet for audio; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/page3.html:104 — the snippet has no element to contact. Searched it for impactSound; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/page3.html:104 — the snippet has no surface. Searched the head script for scentUiAccent; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/page3.html:104 — the snippet has no silhouette. Searched it for shapeRecipe; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/page3.html:108 — gtag('js', new Date()) is an analytics timestamp, not a cycle the player sees. Searched the snippet. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/page3.html:104 — "<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WKWHLW6B"></script>" — script src googletagmanager.com/gtm.js?id=GTM-WKWHLW6B. A script tag is not a sense. Searched game3.js for a gtag player surface. None
+- **sound: ABSENT.** builds/demo345/page3.html:104 — "<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WKWHLW6B"></script>" — the snippet has no sfx. Searched game3.js for gtag audio. None
+- **touch: ABSENT.** builds/demo345/page3.html:107 — "function gtag(){dataLayer.push(arguments);}" — gtag() only pushes dataLayer. No impactSound
+- **smell: ABSENT.** builds/demo345/page3.html:104 — "<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WKWHLW6B"></script>" — no scent class on the snippet. Searched world.js SCENT_COLORS for gtm. None
+- **taste: ABSENT.** builds/demo345/page3.html:104 — "<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WKWHLW6B"></script>" — no shapeRecipe or silhouette of the tag
+- **time: ABSENT.** builds/demo345/page3.html:108 — "gtag('js', new Date());" — gtag('js', new Date()) is a timestamp for the tag, not a player duration
 
-Work: sight (ABSENT): The GTM script does not paint a player-visible surface. Do not add a new one. sound (ABSENT): gtag does not play this item's audio. touch (ABSENT): The snippet has no contact and no impactSound. smell (ABSENT): The snippet has no surface to carry a SCENT_CLASSES accent. taste (ABSENT): The snippet has no silhouette. time (ABSENT): gtag('js', new Date()) is an analytics timestamp, not a player-facing cycle of this item.
+Work still open: Every channel is absent. The GTM script tag is not a sight, sound, touch, smell, taste, or time mechanism.
 
 ### C-026 — Phone fix (console touch + tune entry + layout)
 
-Present 2 of 6. Shipped: no. Missing: touch, smell, taste, time.
+Tree demo28 -> demo30. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/page3.html:1419 — #touchui holds the stick and the strike, jump, run, recall, and more buttons. builds/demo345/page3.html:1108 — short screens resize the menu panels. Searched the touch dock and the phone layout rules. Trigger: load on a phone, or a coarse pointer.
-- **sound: PRESENT.** builds/demo345/game3.js:19674 — a tune pad's touchstart calls playNote. builds/demo345/game3.js:13507 — playNote calls sfx.pluck. Searched the instrument touch path. Trigger: tap a note pad.
-- **touch: PARTIAL.** builds/demo345/game3.js:20161 — tBtn calls m4bTouch(106) only for t-jump, t-strike, and t-more. builds/demo345/game3.js:20834 — the console close uses tBtn but is not in that set, so it does not call impactSound. The tune pad plucks and does not call impactSound. Searched both handlers. Trigger: tap jump, strike, or more for a contact tick; a tune tap or the console close does not.
-- **smell: ABSENT.** builds/demo345/page3.html:966 — slot borders are a hue list, not SCENT_CLASSES. Searched the touch dock and the pads for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/page3.html:956 — a slot is a 58px rectangle. Searched the phone dock for shapeRecipe; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/page3.html:1108 — the phone rules are a static layout. Searched the touch dock for a cycle of this fix; none. Trigger: no temporal trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:19953 — "const TOUCH_UI = "#touchui, #bottombar, #bottomright, #readout, " +" — TOUCH_UI includes #nfconsole and the bars; :20834 tBtn on the console; page3.html:1419 #touchui and :357 .notepad for tune entry. All three parts are on screen
+- **sound: PARTIAL.** builds/demo345/game3.js:13505 — "function playNote(n) {" — playNote calls sfx.pluck for tune entry. nfConsoleToggle :20772 and the layout have no sfx
+- **touch: ABSENT.** builds/demo345/game3.js:20834 — "tBtn("nfconsole-close", () => nfConsoleToggle(false));" — tBtn focuses or closes. No impactSound. Finger UI is not the impact grammar
+- **smell: ABSENT.** builds/demo345/page3.html:1419 — "<div id="touchui">" — #touchui has no scentUiAccent. Searched the touch block and the notepad CSS
+- **taste: ABSENT.** builds/demo345/page3.html:357 — ".notepad {" — .notepad is a CSS button. No shapeRecipe built for console touch, tune entry, or the layout
+- **time: PARTIAL.** builds/demo345/game3.js:13505 — "function playNote(n) {" — playNote sequences notes, so only tune entry has time. Console touch and the layout do not tick
 
-Work: touch (PARTIAL): Call impactSound from the tune-pad touchstart and from nfconsole-close's tBtn; today only t-jump, t-strike, and t-more do, and a pad only plucks. smell (ABSENT): Accent the touch dock or the pads from scentUiAccent of a SCENT_CLASSES class. taste (ABSENT): Give the phone dock a shapeRecipe silhouette; the controls are rectangles. time (ABSENT): Give the phone layout a cycle or decay of its own; the media rules are a static layout.
+Work still open: Sound is missing on console touch and the layout (only tune entry plucks). Touch needs impactSound; finger buttons do not count. Smell and taste need a scent class and a silhouette on all three parts. Time is missing on console touch and the layout.
 
 ### C-027 — EE 995 feedback batch (11 orders)
 
-Present 3 of 6. Shipped: no. Missing: sight, smell, time.
+Tree demo29. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PARTIAL.** builds/demo345/game3.js:11012 — Joy's core is an octahedron, and game3.js:11014 the ring is a torus. builds/demo345/game3.js:10894 — the Small Sword is blade, tip, guard, and grip. builds/demo345/page3.html:132 — .overlay is z-index 5, and page3.html:945 — #actionbar is z-index 8 at the same bottom center, so #bottombar's guide sits under the bar. Searched Joy, the sword, the powerup card, and the two bars. Played on demo345 (headless Chrome, CDP, 1280x720, lite.html): #guide-btn rect left 319 top 523.4 size 126.9x41, center (382.4, 543.9). elementFromPoint at the center was #actionbar. The top edge was #guide-btn. Screenshot shots/12-guide-center-click.png. Trigger: click the guide button's center after Begin.
-- **sound: PRESENT.** builds/demo345/game3.js:2160 — powerup() is a rising major climb, commented as EE 995 item 10. builds/demo345/game3.js:11288 — a pickup calls sfx.powerup() and showPowerup. Searched the pickup. Trigger: walk over a powerup or the sword.
-- **touch: PRESENT.** builds/demo345/game3.js:11289 — the same pickup calls impactSound M4 for sword or lance and M8 otherwise, action A7. Searched the pickup. Trigger: walk onto the sword or a powerup.
-- **smell: ABSENT.** builds/demo345/game3.js:11006 — JOY_GOLD is 0xf9dd74, and game3.js:11015 the ring is 0x00d9ff. Realm ROYGBIV in this batch is palette, which is not smell. Searched Joy and buildSwordInto for scentUiAccent; none. Trigger: no player trigger for a class color of this batch.
-- **taste: PRESENT.** builds/demo345/game3.js:945 — shapeRecipe sword is blade-guard-grip. builds/demo345/game3.js:10894 — buildSwordInto is that blade, guard, and grip. builds/demo345/game3.js:962 — shapeRecipe joy is octahedron-torus, and buildJoy is that core and ring. Searched both meshes. Trigger: look at Joy, or at the Small Sword.
-- **time: ABSENT.** builds/demo345/game3.js:11101 — Joy bobs by sin(now/340). That is a cosmetic shimmer. The intro-once latch and engagement persistence are flags, not a clock of this batch. Searched those orders. Trigger: no temporal trigger beyond the bob.
+- **sight: PARTIAL.** builds/demo345/game3.js:11009 — "function buildJoy() {" — Joy mesh; :10894 the Small Sword; :14875 #powercard; :14004 the walked bore; :15555 guide saved once. Not every order was a picture: worlds and the spawn latch are not this batch's own panel
+- **sound: PARTIAL.** builds/demo345/game3.js:11288 — "sfx.powerup(); // EE 995 (item 10): a found powerup SOUNDS..." — sfx.powerup on a found powerup; :13894 sfx.portal on a rift. Color schemes, the sword mesh, and Joy's body have no own call
+- **touch: PARTIAL.** builds/demo345/game3.js:11289 — "sfx.impactSound(def.kind === "sword" || def.kind === "lance" ? "M4" : "M8", "A7", 0.5); // Q2 (EE 2469): th..." — pickup impactSound M4 for sword/lance, M8 otherwise. The guide, the palettes, and Joy's body do not strike
+- **smell: PARTIAL.** builds/demo345/game3.js:13821 — "new THREE.MeshBasicMaterial({ color: scentSurfaceTint(paletteFor(other.realmId).accent, scentSurfaceClass("..." — only the rift ring uses scentSurfaceTint. Realm ROYGBIV is palette, and world.js:250 says palettes are not a scent
+- **taste: PARTIAL.** builds/demo345/game3.js:10895 — "const blade = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.8, 0.17), glow(0xdfe9ff));" — sword blade, guard, and grip; :11012 Joy is an octahedron plus a torus. The guide, palettes, and menu have no silhouette
+- **time: PARTIAL.** builds/demo345/game3.js:15555 — "localStorage.setItem("nova-phox-guide"," — the guide is saved so it plays once; :14020 the bore is walked. Palettes and the sword's placement do not tick
 
-Work: Sight: raise #bottombar above #actionbar (page3.html:338 has no z-index; page3.html:943 #actionbar is z-index 8), or move #guide-btn, so a click at the button center hits #guide-btn. Played center was #actionbar. sight (PARTIAL): Raise #bottombar (z-index 5) above #actionbar (z-index 8), or move #guide-btn out from under the bar, so the center guide is visible. smell (ABSENT): Tint Joy or the Small Sword from scentUiAccent of a SCENT_CLASSES class; JOY_GOLD and the blade hexes are not that table, and realm ROYGBIV is not smell. time (ABSENT): Give this batch's own surface (Joy, the sword, or the powerup card) a cycle or decay; Joy's sin bob is a cosmetic shimmer and the intro-once latch is not a clock.
+Work still open: No channel covers all eleven orders. Sound, touch, smell, taste, and time are missing on the orders that are only a palette, a menu, or a placed mesh. Sight is missing a single surface that is the batch.
 
 ### C-028 — EE 1023 feedback batch
 
-Present 3 of 6. Shipped: no. Missing: sound, touch, smell.
+Tree demo31. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:11030 — a golden pillar stands over the Hall shaft until the quest is done, and a diamond points the way. builds/demo345/game3.js:10145 — a struck thing burns hot, commented EE 1023 item 3. Searched the beacon and the heat. Trigger: walk Nova before the Deep Stone, or strike a monster.
-- **sound: PARTIAL.** builds/demo345/game3.js:14024 — beginTransit calls sfx.portal, and game3.js:14141 — the bore calls sfx.whirr. Those are the rift's sounds, shared with the portal item. Searched the beacon, the carve, and the grudge for a cue of their own; none. Trigger: walk a rift; the waypoint and the grudge are silent.
-- **touch: PARTIAL.** builds/demo345/game3.js:13247 — a carve plays sfx.noise, not impactSound of the block. Searched tryChisel. The sword's swing impact is the strike, not this carve. Trigger: chisel a block.
-- **smell: ABSENT.** builds/demo345/game3.js:11032 — the beacon is 0xffd76a. Searched buildHallBeacon for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: PRESENT.** builds/demo345/game3.js:20252 — with the Small Sword in hand the view shows that sword. builds/demo345/game3.js:10894 — buildSwordInto is blade, guard, and grip, the shape the batch equips. Searched the held-sword view. Trigger: equip the Small Sword and swing.
-- **time: PRESENT.** builds/demo345/world.js:1026 — AGGRO_TICKS is 300, about three minutes. builds/demo345/world.js:5038 — a struck thing sets aggroTicks to that and hunts until the grudge cools. Searched the grudge clock. Trigger: strike a monster and wait, or keep running.
+- **sight: PARTIAL.** builds/demo345/game3.js:14004 — "function beginTransit() {" — the bore is in the world, and :13890 says no screen warp; :10145 struck things burn; :6890 the held sword; :11030 the Hall beacon. Dialogue speed and single-click carve are not pictures of their own
+- **sound: PARTIAL.** builds/demo345/game3.js:3673 — "narration.play(line.id); // the audio hook: attaches by ID when a take exists" — banter plays more often (banter.js:140); :13894 a rift calls sfx.portal. The red flash and the beacon do not
+- **touch: PARTIAL.** builds/demo345/game3.js:12847 — "sfx.impactSound(materialForKind(m.kind), "A1", swingLanded);" — a landed strike calls impactSound(materialForKind). The beacon, the dialogue gap, and the 40% rate do not
+- **smell: PARTIAL.** builds/demo345/game3.js:8269 — "const RED_HOT = new THREE.Color(STRUCK_AIR_SCENT); // Q1 (EE 2460) S3: the hit-heat path burns in the struc..." — RED_HOT is STRUCK_AIR_SCENT and :10158 lerps a struck body toward it. The bore, the sword, and the beacon do not use a scent class of this batch
+- **taste: PARTIAL.** builds/demo345/game3.js:6890 — "// EE 1023 (item 5): the held Small Sword — the world item's own" — the held sword is built; :11036 the beacon is a cylinder and an octahedron. Faster lines and the red flash have no silhouette
+- **time: PARTIAL.** builds/demo345/game3.js:10148 — "const hitAge = now - (monsterHitAt.get(m.id) ?? -Infinity);" — hit heat decays over 700ms; banter.js:140 shortens the gaps; :3286 N-* lines play at OPENING_RATE. Not every order moves
 
-Work: sound (PARTIAL): Play a cue owned by the waypoint, the carve, or the grudge; sfx.portal and sfx.whirr are the shared rift sting. touch (PARTIAL): In tryChisel, call impactSound for the carved block's material; the stroke plays sfx.noise. smell (ABSENT): Tint the hall beacon from scentUiAccent of a SCENT_CLASSES class; 0xffd76a is not that table.
+Work still open: Every channel is only on some of the eight orders. The asked screen-warp is a walked bore (game3.js:13998 says no screen warp). Smell, taste, sound, touch, and time do not cover dialogue, the beacon, and the carve together.
 
 ### C-029 — Full/Lite packaging (two downloads, Lite default)
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, taste.
+Tree demo32. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/lite.html:57 — the Lite splash shows the cover, the word phext, and NOVA FOX. builds/demo345/lite.html:67 — the error row links "the full version, in one file" to index.html. builds/demo345/lite.html:81 — LOADER names the phext package and fullUrl index.html. Searched the loader. Trigger: open lite.html.
-- **sound: ABSENT.** builds/demo345/lite.html:168 — setPhase only updates the bar text. Searched the loader for Audio or sfx; none. Trigger: no sound trigger.
-- **touch: ABSENT.** builds/demo345/lite.html:105 — retry reloads and the full link is a plain anchor. Searched both for impactSound; none. Trigger: no contact sound.
-- **smell: ABSENT.** builds/demo345/lite.html:42 — the bar gradient is #cc964d to #f9dd74. Searched the loader CSS for scentUiAccent or SCENT_CLASSES; none. Trigger: no player trigger for a class color.
-- **taste: ABSENT.** builds/demo345/lite.html:57 — the cover is a photograph. Searched the loader for shapeRecipe; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/lite.html:169 — the bar width is fetched bytes over packageBytes, then opened bytes, then scrolls parsed. That is the load changing as the package arrives. The 5s hold at lite.html:209 is a minimum visibility after the work, not the bar's mechanism. Searched boot(). Trigger: open lite.html and watch the bar.
+- **sight: ABSENT.** builds/demo345/page3.html:1269 — "<div id="nf-progress" hidden><div id="nf-progress-track"><div id="nf-progress-bar"></div></div><div id="nf-..." — #nf-progress is an in-game boot bar, not a download page. Searched page3.html and game3.js for a Full/Lite download choice. None
+- **sound: ABSENT.** builds/demo345/page3.html:1269 — "<div id="nf-progress" hidden><div id="nf-progress-track"><div id="nf-progress-bar"></div></div><div id="nf-..." — the progress node has no sfx of a package choice. Searched both files
+- **touch: ABSENT.** builds/demo345/game3.js:41 — "const bootProgress = {" — bootProgress only sets a bar width. No impactSound of a download
+- **smell: ABSENT.** builds/demo345/world.js:358 — "export const SCENT_COLORS = {" — no package class in SCENT_COLORS. Searched page3 for a download scent. None
+- **taste: ABSENT.** builds/demo345/game3.js:924 — "function shapeRecipe(classId, state) {" — shapeRecipe has no lite or full package class
+- **time: ABSENT.** builds/demo345/game3.js:40 — "const BOOT_MIN_VISIBLE_MS = 5000;" — BOOT_MIN_VISIBLE_MS belongs to the boot bar, not to two downloads. Searched for a packaging clock. None
 
-Work: sound (ABSENT): Play a cue owned by the Lite loader as bytes arrive; the splash is silent. touch (ABSENT): On #nf-load-retry or the full-version link, call impactSound; the click is silent. smell (ABSENT): Fill #nf-load-fill from scentUiAccent of a SCENT_CLASSES class; the gold gradient is not that table. taste (ABSENT): Give the two downloads a shapeRecipe silhouette; the cover is a photograph and the rest is text.
+Work still open: Every channel is absent. Two downloads with Lite as the default are not a player surface in demo345. The boot bar is not that choice.
 
 ### C-030 — EE 1034 feedback batch (go-live gate 1 of 2)
 
-Present 5 of 6. Shipped: no. Missing: touch.
+Tree demo34. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:16019 — the purse is its own HUD element, always on, commented EE 1034 item 4. builds/demo345/game3.js:12361 — a locked flight toasts that it belongs to those who have bought the game. Searched the purse and toggleFlight. Trigger: look at the purse; press H while unpaid.
-- **sound: PRESENT.** builds/demo345/game3.js:20701 — a whole flux mint plays sfx.coinDrop and a whole credit plays sfx.creditFanfare, in the block the EE 1034 comment owns. builds/demo345/game3.js:12360 — a locked flight plays a falling tone. Searched ecoTick and toggleFlight. Trigger: play until a coin mints, or press H while unpaid.
-- **touch: PARTIAL.** builds/demo345/game3.js:12528 — a defeat's coin calls impactSound M4 A7. builds/demo345/game3.js:433 — flight's M4 row 9 has no seam, and toggleFlight does not call impactSound. Searched toggleFlight and the purse click. Trigger: defeat a monster for the coin tick; asking to fly does not contact flight.
-- **smell: PRESENT.** builds/demo345/game3.js:20701 — the mint floater passes scentSurfaceClass("coin") and scentSurfaceClass("credit"). builds/demo345/game3.js:15840 — coinFloater underlines with scentUiAccent. Searched the mint. Trigger: earn a whole flux or credit and read the floater.
-- **taste: PRESENT.** builds/demo345/game3.js:10419 — the purse the batch shows calls shapeRecipe flux (disc) and credit (shield-hex) and prints those glyphs. Searched q4TokenGlyphHtml, which syncHud uses. Trigger: look at the purse glyphs.
-- **time: PRESENT.** builds/demo345/game3.js:20693 — ecoTick feeds elapsed seconds to accrue, and the same block shows each whole coin as it lands. The drip is the purse's clock. Searched ecoTick. Trigger: keep playing; the purse numbers move when a whole coin lands.
+- **sight: PARTIAL.** builds/demo345/game3.js:13891 — "ensureTunnelsForLink(state.riftLink); // EE 1034 (item 1): a standing wormhole serves this link, or this fo..." — ensureTunnelsForLink keeps a shared wormhole; :20701 mint floaters show coins; flightUnlocked is economy.js:258, a predicate with no picture of its own
+- **sound: PARTIAL.** builds/demo345/game3.js:20701 — "if (minted.tokensMinted) { coinFloater(`+${minted.tokensMinted} flux`, scentSurfaceClass("coin")); sfx.coin..." — coinDrop and creditFanfare on mint. The tunnel reuses sfx.portal. Flight and item-purpose text have no own call
+- **touch: PARTIAL.** builds/demo345/game3.js:20702 — "if (minted.tokensSpewed) { coinFloater(`+${minted.tokensSpewed} flux spewed for the world`, scentSurfaceCla..." — spew impact only. flightUnlocked (:economy.js:258) and the tunnel craft do not strike in the lines read
+- **smell: PARTIAL.** builds/demo345/game3.js:20701 — "if (minted.tokensMinted) { coinFloater(`+${minted.tokensMinted} flux`, scentSurfaceClass("coin")); sfx.coin..." — the coin floater uses scentSurfaceClass('coin'). The tunnel and the flight gate do not
+- **taste: ABSENT.** builds/demo345/game3.js:13818 — "const geo = riftRingGeometry(end.realmId, other.realmId);" — the rift torus is the portal, not this batch's five orders. No shapeRecipe for the flight gate, the coin account, or item purpose
+- **time: PARTIAL.** builds/demo345/game3.js:20690 — "const elapsed = Math.min((now - lastEcoTickAt) / 1000, 30); // a stalled tab grants no backlog" — coins accrue on ecoTick. economy.js:258 flightUnlocked is an instant predicate, which is not TIME
 
-Work: touch (PARTIAL): Call impactSound when the player meets the purse or takes flight; flightUnlocked's toggle has no contact (M4 row 9 is an empty seam) and the coin tick is only the defeat/spew mint.
+Work still open: Sight, sound, touch, smell, and time cover coins or the tunnel, not the flight gate or item-purpose text. Taste needs a silhouette of this batch. The flight gate is still a predicate.
 
 ### C-031 — EE 1037 feedback batch (go-live gate 2 of 2)
 
-Present 5 of 6. Shipped: no. Missing: smell.
+Tree demo35 -> demo40. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:6313 — heartPath is two bezier curves, a heart, not a diamond. builds/demo345/game3.js:8478 — the Shadow wears that canvas on a chest plane. builds/demo345/game3.js:9399 — syncGuardianHeart sets the Heart to full on exposed and 0.9 on telegraph. Searched the heart and the fight tell. Trigger: reach the Shadow and watch the Heart.
-- **sound: PRESENT.** builds/demo345/game3.js:2310 — slam() is a low sine drop, commented EE 1037 item 3. builds/demo345/game3.js:12074 — stepGuardianSlam calls sfx.slam(). The re-recorded fight beats sit in NARRATION_AUDIO and play through playBeat. Searched the slam and the beat map. Trigger: let the Shadow slam, or reach a fight beat.
-- **touch: PRESENT.** builds/demo345/game3.js:12080 — a slam in reach calls hurtPlayer. builds/demo345/game3.js:11878 — hurtPlayer calls q2HurtSound, and game3.js:13327 that calls impactSound("M1", "A2", amount). Searched stepGuardianSlam and hurtPlayer. Trigger: stand in the slam's reach.
-- **smell: ABSENT.** builds/demo345/game3.js:6336 — the heart braid is #a14a56, #a46e3f, #cc964d, #f9dd74. builds/demo345/game3.js:12066 — the slam ring is 0xf9dd74. Searched both for scentUiAccent; none. Trigger: no player trigger for a class color.
-- **taste: PRESENT.** builds/demo345/game3.js:6313 — heartPath's silhouette is a heart. builds/demo345/game3.js:6328 — heartCanvas fills that path and the chest mesh maps it. Searched heartPath. The plane is only the card the heart is drawn on. Trigger: look at the Shadow's chest.
-- **time: PRESENT.** builds/demo345/world.js:5231 — the boss clock b.t increments and stalk becomes telegraph. builds/demo345/game3.js:9397 — the Heart's brightness follows that state. Searched the boss step and syncGuardianHeart. Trigger: wake the Shadow and stay in the hall.
+- **sight: PARTIAL.** builds/demo345/game3.js:11976 — "// EE 1037 (item 3): the Shadow's slam, applied. subspace raises the" — the Shadow's slam draws a ring; Joy's fight line is playBeat. A heart mesh and an exo-dreams skin were not in the lines read (shapeRecipe heart-piece at :981 says wiring deferred)
+- **sound: PARTIAL.** builds/demo345/game3.js:12855 — "playBeat(m.kind === "guardian" ? "BEAT-guardian-kill" : "BEAT-strike-kill");" — playBeat on a kill and :12856 windsOfChange when the guardian falls. Fight skills and the heart have no call in the lines read
+- **touch: PARTIAL.** builds/demo345/game3.js:12847 — "sfx.impactSound(materialForKind(m.kind), "A1", swingLanded);" — a landed strike calls impactSound. The heart render and Joy's voice do not
+- **smell: ABSENT.** builds/demo345/game3.js:981 — "case "heart-piece": { // DESIGNED (§6.3, D-19): wiring deferred — no seam exists yet" — heart-piece shape has no scent class, and the slam comment at :11976 names a ring, not scentColorFor
+- **taste: PARTIAL.** builds/demo345/game3.js:981 — "case "heart-piece": { // DESIGNED (§6.3, D-19): wiring deferred — no seam exists yet" — shapeRecipe heart-piece returns heart-arc but says wiring deferred, no seam. The slam ring is not the heart
+- **time: PARTIAL.** builds/demo345/game3.js:11976 — "// EE 1037 (item 3): the Shadow's slam, applied. subspace raises the" — the slam is a timed fall in the fight clock. The heart recipe does not tick
 
-Work: smell (ABSENT): Stroke the heartPath braid or the slam ring from scentUiAccent of a SCENT_CLASSES class; the rose, gold, and teal are not that table.
+Work still open: The heart mesh is unwired (shapeRecipe says so) and exo-dreams was not found, so no channel covers every part. Smell needs a scent class on the heart, the slam, the skills, and Joy's fight voice.
 
 ### C-032 — Build 42 producer set (P-1..P-6, S-1..S-3)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo44-demo54. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/world.js:2073 — 'export const REALM_GEN' with nova roll/meadow and logos terrace/sand. Searched game3.js and world.js for P-1..P-6 and S-1..S-3; S-3 as a build-42 label is not in those files (later XS-3 is a different feature). Trigger: walk a realm; the generation record is what the chunk mesh wears.
-- **sound: PRESENT.** builds/demo345/game3.js:3433 — 'return narration.play(id);' inside playBeat, and S-1 shows the guardian line at game3.js:12165. Searched the producer comments; S-2 is a console gate with no cue of its own. Trigger: a guardian contact, or any beat fire, speaks the recorded line.
-- **touch: PARTIAL.** builds/demo345/game3.js:12629 — 'sfx.noise({ peak: 0.08, decay: 0.08, freq: 2000 }); // the swing itself' inside tryShapeStrike (P-4). Searched that function for impactSound; the swing is a raw noise, not material x action. Trigger: fire the shaping strike at a solid block.
-- **smell: ABSENT.** builds/demo345/world.js:2073 — REALM_GEN mix/canopy is terrain generation. Searched SCENT_COLORS and SCENT_KIND_CLASS for a producer-set surface; terrain and realm mix are not a scent class. Trigger: no player trigger.
-- **taste: PARTIAL.** builds/demo345/world.js:2076 — 'canopy: "pillar"' and 'canopy: "oak"' on the realm records. Searched shapeRecipe for P-1..P-6; no Q4 class, and placed blocks stay cubes. Trigger: look at a pillar realm versus an oak realm.
-- **time: PRESENT.** builds/demo345/game3.js:12624 — 'if (now - state.shapeWindowStart >= SHAPE_STRIKE_WINDOW_MS)' then the window resets. Searched P-4; the gather window is the strike's own clock. Trigger: swing the shaping strike twice inside the gather window.
+- **sight: PARTIAL.** builds/demo345/game3.js:5951 — "function solverTick() {" — P-6 solverTick calls renderSolver; :15520 S-1 guide lines; :20701 S-2 mint floaters. S-3 copy/docs has no panel in the lines read
+- **sound: PARTIAL.** builds/demo345/game3.js:3287 — "const pr = a.play();" — S-1 speaks takes; :20701 S-2 coinDrop. solverTick :5951 is silent, and S-3 has no call
+- **touch: PARTIAL.** builds/demo345/game3.js:20702 — "if (minted.tokensSpewed) { coinFloater(`+${minted.tokensSpewed} flux spewed for the world`, scentSurfaceCla..." — S-2 spew can impact. P-6 solverTick and S-1 play() do not call impactSound
+- **smell: PARTIAL.** builds/demo345/game3.js:20701 — "if (minted.tokensMinted) { coinFloater(`+${minted.tokensMinted} flux`, scentSurfaceClass("coin")); sfx.coin..." — S-2 floater uses scentSurfaceClass('coin'). P-6 and S-1 and S-3 do not
+- **taste: ABSENT.** builds/demo345/game3.js:5951 — "function solverTick() {" — solverTick has no shapeRecipe. S-3 docs were not a silhouette. Searched shapeRecipe for solver, geometry scroll, and docs. None
+- **time: PARTIAL.** builds/demo345/game3.js:5962 — "setInterval(solverTick, 1000);" — setInterval(solverTick, 1000); :20690 ecoTick. S-3 has no clock in the lines read
 
-Work: Touch: call impactSound with materialForBlockName of the block tryShapeStrike hits, beside the swing noise. Smell: put a SCENT_BLOCK_CLASS tint on the edited cell's emissive, not on fog or terrain fill. Taste: give the shaped cell a shapeRecipe silhouette instead of a generic cube.
+Work still open: S-3 copy/docs has no player surface, so no channel can be PRESENT for P-1..P-6 and S-1..S-3 together. Taste needs a silhouette of each named part. Sound, touch, smell, and time are missing on the solver and the docs.
 
 ### C-033 — Build 42 composition (consumer)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo55 -> demo65 -> demo66. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:7340 — 'function applyRealmPalette(realmId)' sets scene.background and the chunk tint from viewPalette. Searched the consumer path that dresses a realm the producer records name. Trigger: enter a realm; the composed client applies that realm's look.
-- **sound: PRESENT.** builds/demo345/game3.js:12159 — 'playBeat("BEAT-guardian-contact")' on a landed guardian hit, the S-1 line the consumer fires. Searched playBeat call sites in game3.js. Trigger: let the guardian's contact dwell and land.
-- **touch: PARTIAL.** builds/demo345/game3.js:12629 — the composed shaping strike still calls sfx.noise, not impactSound. Searched tryShapeStrike in the running client. Trigger: fire the shaping strike.
-- **smell: ABSENT.** builds/demo345/game3.js:7344 — 'scene.background = new THREE.Color(pal.void)' and fog from the palette. Searched this apply path for SCENT_COLORS; void and fog are excluded from smell. Trigger: no player trigger.
-- **taste: PARTIAL.** builds/demo345/world.js:2076 — canopy pillar versus oak is the composed world's outline, with no shapeRecipe. Searched shapeRecipe for a realm-gen class. Trigger: stand in Ni-Knight and look at the pillar canopy.
-- **time: PRESENT.** builds/demo345/game3.js:12624 — the composed client still gates the shaping strike on SHAPE_STRIKE_WINDOW_MS. Searched the same window in game3.js. Trigger: repeat the shaping strike inside one gather window.
+- **sight: ABSENT.** builds/demo345/game3.js:5951 — "function solverTick() {" — solverTick is P-6, not the consumer merge. Searched game3.js and page3.html for a composition panel. None
+- **sound: ABSENT.** builds/demo345/game3.js:3287 — "const pr = a.play();" — narration.play is S-1, not the composition. Searched for a composition sfx. None
+- **touch: ABSENT.** builds/demo345/game3.js:548 — "function m4Touch(row, ctx = {}) {" — m4Touch rows are later features, not a composition contact. Searched for a merge impact. None
+- **smell: ABSENT.** builds/demo345/world.js:358 — "export const SCENT_COLORS = {" — no composition class in SCENT_COLORS
+- **taste: ABSENT.** builds/demo345/game3.js:924 — "function shapeRecipe(classId, state) {" — shapeRecipe has no composition class
+- **time: ABSENT.** builds/demo345/game3.js:23 — "const NF_SHIP_EE = "NF_SHIP_EE:3153";" — a stamp constant is not the consumer's clock. Searched for a composition duration. None
 
-Work: Touch: have the composed tryShapeStrike call impactSound on the hit block's material. Smell: tint the edited or realm-character surface from SCENT_BLOCK_CLASS, not from void or fog. Taste: route the realm canopy through shapeRecipe so the silhouette is a Q4 identity.
+Work still open: Every channel is absent. The consumer merge is not a player surface. Do not credit the producers' pictures as this item.
 
 ### C-034 — F-1/F-2 Libby playtest fixes
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, taste.
+Tree demo59 -> demo66 -> demo73. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:11681 — 'toast("Back at this realm's Arrival.", 4000)' after unstickToArrival, and game3.js:11703 places the fox with surfaceStandY. Searched menu-unstick. Trigger: open the Esc menu and press unstick.
-- **sound: ABSENT.** builds/demo345/game3.js:18316 — 'menu-unstick' click calls closeMenu and unstickToArrival only. Searched that listener and unstickToArrival for sfx, playBeat, and impactSound; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:18316 — the click moves the fox via respawnAtArrival. Searched the handler for impactSound; a menu press that only relocates the fox is not this item's contact. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:11679 — unstickToArrival toasts and respawns. Searched the function for SCENT_COLORS or scentUiAccent; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:11703 — 'surfaceStandY(state.realm, a.x, a.z)'. Searched shapeRecipe for an unstick or gravity-correction class; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:5566 — 'export const GRAVITY_CORRECTION_MS = 120000' and gravityCorrection returns null once now - latest.ts exceeds it. Searched the F-2 window. Trigger: flip gravity, then correct it inside two minutes.
+- **sight: PARTIAL.** builds/demo345/game3.js:11679 — "function unstickToArrival() {" — unstickToArrival moves the fox and toasts. F-1 skipLine :3342 only pauses audio. The voice cut has no picture of its own
+- **sound: PARTIAL.** builds/demo345/game3.js:3348 — "try { a.pause(); } catch (e) { /* already silent */ }" — F-1 skipLine pauses the speaking take. unstickToArrival :11679 has no sfx
+- **touch: ABSENT.** builds/demo345/game3.js:11679 — "function unstickToArrival() {" — unstickToArrival and skipLine do not call impactSound
+- **smell: ABSENT.** builds/demo345/game3.js:11679 — "function unstickToArrival() {" — a toast and a pause. No scent class on F-1 or F-2
+- **taste: ABSENT.** builds/demo345/game3.js:3342 — "skipLine() {" — skipLine and unstick build no silhouette
+- **time: PRESENT.** builds/demo345/game3.js:3335 — "// while speaking — beats speak one at a time, each heard" — F-1 lets a speaking beat finish (heard through) ; :15209 F-2 gravityCorrection is the window that undoes a same-day softlock
 
-Work: Sound: play a uiSound or a gravity beat from the menu-unstick click. Touch: call impactSound on that click with a named material. Smell: underline the unstick row with scentUiAccent of a class. Taste: give the correction a shapeRecipe mark instead of a text toast alone.
+Work still open: Sight is missing on F-1 (it only cuts audio). Sound is missing on F-2 (unstick is silent). Touch, smell, and taste need impact, a scent class, and a silhouette for both fixes.
 
 ### C-035 — Build 42 launch set (T-3, W-1..W-5, MP-1, gravity dial, T-2)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo56-demo64 -> demo65. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:14979 — 'renderDial()' after a dial commit, and shiplog.js:1 'the start screen's Recent builds panel' (W-5). Searched the launch-set surfaces. Trigger: open the gravity dial, or read Recent builds on the start screen.
-- **sound: PRESENT.** builds/demo345/game3.js:14978 — 'sfx.partial(pitch.hz, { peak: 0.08, decay: 0.4 })' from dialPitch, and game3.js:15021 'sfx.sidetone(el, state.dialFreq)' on a Morse tap. Searched the dial block. Trigger: set a dial stop, or tap dot or dash.
-- **touch: ABSENT.** builds/demo345/game3.js:14978 — the commit plays partials and renderDial, not impactSound. Searched commitDialStops and dialTap for impactSound; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:15116 — 'const mag = MAG_STOPS[state.dialMag], freq = FREQ_STOPS[state.dialFreq]'. Searched renderDial for scentUiAccent; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/shiplog.js:37 — a row is lettered as text, 'EE ... name ... note'. Searched shapeRecipe for dial, shiplog, or lite loader; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/gdial.js:266 — 'const ripple = hz > 0 ? 1 + FREQ_RIPPLE * Math.sin(2 * Math.PI * hz * t) : 1' and game3.js:11534 feeds performance.now()/1000 into gravityStep. Searched the pull applied each movement frame. Trigger: set the dial frequency off Still and stand; the pull ripples.
+- **sight: PARTIAL.** builds/demo345/game3.js:44 — "show(frac, note) {" — T-3 boot bar; :16644 W-5 shiplog; :18311 W-2 opens a wiki tab; :17933 MP-1 buildRemoteFoxMesh; :14934 the dial reading. W-3's license dialog was only a comment at :396, not a panel read here
+- **sound: PARTIAL.** builds/demo345/game3.js:15524 — "beat = state.scheme === "AWEF" ? "N-03-AWEF" : "N-03-WASD";" — W-1 speaks N-03. openFeedbackDoor :18311, renderShipLog :16644, and bootProgress :44 have no sfx
+- **touch: ABSENT.** builds/demo345/game3.js:17928 — "function mpSyncMeshes(now) {" — mpSyncMeshes moves meshes and does not call impactSound. The license row at :396 is a table, not a call site read as playing
+- **smell: ABSENT.** builds/demo345/game3.js:17884 — "const fur = mat(0xd9822b), cream = mat(0xf3e2c2), dark = mat(0x2a1a0e);" — remote fur is 0xd9822b, a mesh color, not scentColorFor. The log and the bar have no scent class
+- **taste: PARTIAL.** builds/demo345/economy.js:707 — "const TIER_MARKER_BODY = {" — W-4 tier silhouettes; game3.js:17885 MP-1 fox boxes. The shiplog and the boot bar are text
+- **time: PARTIAL.** builds/demo345/game3.js:40 — "const BOOT_MIN_VISIBLE_MS = 5000;" — T-3 holds the bar BOOT_MIN_VISIBLE_MS 5000; :17928 remote foxes lerp. renderShipLog :16644 is a static list
 
-Work: Touch: call impactSound from commitDialStops or a dial button press. Smell: paint the on-stop with scentUiAccent. Taste: give the dial a shapeRecipe glyph for magnitude instead of a text button row.
+Work still open: W-3's license dialog was not found as a playing panel, so sight cannot cover every named part. Sound, touch, smell, taste, and time are missing on the log, the feedback door, or the bar.
 
 ### C-036 — Item #6 — The Cinder Husk
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo67 -> demo68. On exo: yes. Shipped: no. Cells not PRESENT: 0.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8645 — 'Item #6 (THE CINDER HUSK): a glimmer that burned and did not' then scale 1.3 and ember seam boxes. Searched buildMonsterMesh for kind === husk. Trigger: a cinder husk rises in the realm you are in.
-- **sound: PRESENT.** builds/demo345/game3.js:1900 — huskCrackle 'three low noise bursts' and signatureVoice at game3.js:2045 'else if (kind === "husk") this.huskCrackle()'. Searched the voice dispatch; monsterHurt also has a husk branch at game3.js:1716. Trigger: approach until the scent halo shows, or strike it.
-- **touch: PRESENT.** builds/demo345/game3.js:12847 — 'sfx.impactSound(materialForKind(m.kind), "A1", swingLanded)' and materialForKind at game3.js:300 returns M1 for a kind not in the table. Searched IMPACT_KIND_MATERIAL; husk is the living default. Trigger: land a strike on a husk, or let its contact dwell.
-- **smell: PRESENT.** builds/demo345/world.js:359 — 'husk: 0xff5a00' in SCENT_COLORS, class S-EMBER at world.js:413, halo lerp at game3.js:10187 'mt.emissive.copy(...).lerp(SCENT_TMP.set(scentHex), sk)'. Searched the halo block. Trigger: walk toward a husk until the halo strength rises.
-- **taste: PRESENT.** builds/demo345/game3.js:1005 — 'near-black, ember seams' in M6_SILHOUETTE_KEYS, and shapeRecipe at game3.js:937 returns primitive monster-husk. Searched Q4_MONSTER_KINDS; husk is listed. Trigger: see the husk; the mesh branch is the silhouette.
-- **time: PRESENT.** builds/demo345/world.js:4982 — 'if (m.kind === "husk") return m.phase !== 2' and FIGHT_STAGE_TICKS husk [12, 28] at world.js:1422. Searched monsterVisible; it stays shown two phases of three and kindles on its own pair. Trigger: watch it across phase changes, or fight it until it morphs.
-
-Work: No missing or partial cell.
+- **sight: PRESENT.** builds/demo345/game3.js:8648 — "g.scale.setScalar(1.3);" near-black body, ember seams, point light. Eye :8305 is 0xff5a00, matching world.js:359 husk.
+- **sound: PRESENT.** builds/demo345/game3.js:2045 — "else if (kind === "husk") this.huskCrackle();" — signatureVoice routes husk to huskCrackle; :1900 three low noise bursts under a 92 Hz body, once at scent reveal
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — "sfx.impactSound(materialForKind(m.kind), "A1", swingLanded);" — impactSound(materialForKind(m.kind), 'A1'). husk is absent from IMPACT_KIND_MATERIAL :296, so materialForKind :300 returns M1 flesh
+- **smell: PRESENT.** builds/demo345/game3.js:10173 — "const scentHex = scentColorFor(m.kind);" — scentColorFor(m.kind) is lerped onto the body; world.js:359 husk 0xff5a00 and :413 class S-EMBER. The halo uses the scent hex, and the eye matches it
+- **taste: PRESENT.** builds/demo345/game3.js:8648 — "g.scale.setScalar(1.3);" the branch is the shape. M6 key :1005 "near-black, ember seams, ×1.3".
+- **time: PRESENT.** builds/demo345/world.js:6012 — "any window it takes exactly half the steps a glimmer takes." Fight ticks husk: 7 at :1480.
 
 ### C-037 — Play 1 feedback batch (build 42 playtest)
 
-Present 4 of 6. Shipped: no. Missing: smell, taste.
+Tree demo69. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10239 — 'A2-MONSTER: the recoil shows' offsets the mesh, and game3.js:10145 'EE 1023 (item 3): red when attacked'. Searched the mesh sync for the Play 1 fight tells. Trigger: strike a monster so the flinch and the red heat play.
-- **sound: PRESENT.** builds/demo345/game3.js:1652 — 'A2-MONSTER (Play 1):' opens monsterHurt, which runs per kind. Searched the strike path; game3.js:12843 calls sfx.monsterHurt on a landed hit. Trigger: land a strike.
-- **touch: PRESENT.** builds/demo345/game3.js:12129 — contact must dwell '~0.35 s' then game3.js:12167 'sfx.contactNoise(m.kind)' which calls impactSound at game3.js:2300. Searched the dwell gate. Trigger: stand in a monster's contact until the dwell elapses.
-- **smell: PARTIAL.** builds/demo345/game3.js:10151 — heat 'lerps toward STRUCK_AIR_SCENT' as a danger state. Searched the Play 1 heat for a resting SCENT_COLORS entry of the batch; danger is a state, not a resting class of this item. Trigger: strike something and watch the red while heat is up.
-- **taste: ABSENT.** builds/demo345/game3.js:10234 — fight stage only multiplies scale '(1 + (m.fightStage || 0) * 0.26)'. Searched shapeRecipe for a Play 1 class; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:1404 — 'Attempt 2 (A2-MONSTER): the fight clock' accrues while engaged and morphs at the kind's thresholds, and the dwell is 350 ms at game3.js:12136. Searched the Play 1 clocks. Trigger: stay in a fight until a stage changes, or hold still in contact.
+- **sight: PARTIAL.** builds/demo345/game3.js:25 — "document.title = `Nova Fox (EE${SHIP_EE})`; // A2-MOVE (Play 1, item 3): the titlebar carries the ship EE" — the title carries the ship EE; :15976 low-HP white overlay. The sky note in world.js:8059 is a comment, not a batch panel
+- **sound: PARTIAL.** builds/demo345/game3.js:12843 — "if ((m.hurtSeq || 0) > hurtBefore) { sfx.monsterHurt(m.kind); if (m.kind === "mesa") m._lastSoundAt = perfo..." — sfx.monsterHurt(m.kind) on a landed strike (Play 1 hurt noise). Other Play 1 orders have no call in the lines read
+- **touch: PARTIAL.** builds/demo345/game3.js:12847 — "sfx.impactSound(materialForKind(m.kind), "A1", swingLanded);" — the strike impact is the Q2 grammar beside the Play 1 tell, not a contact of every Play 1 order
+- **smell: ABSENT.** builds/demo345/game3.js:15976 — "// A2-MONSTER (Play 1): "screen starts to go white when the player" — lowHpWhite sets opacity. No scent class on the Play 1 overlay or the title
+- **taste: ABSENT.** builds/demo345/game3.js:25 — "document.title = `Nova Fox (EE${SHIP_EE})`; // A2-MOVE (Play 1, item 3): the titlebar carries the ship EE" — a title string and an overlay. No shapeRecipe of the Play 1 batch
+- **time: PARTIAL.** builds/demo345/game3.js:10148 — "const hitAge = now - (monsterHitAt.get(m.id) ?? -Infinity);" — struck heat decays over 700ms (the Play 1 red). The title EE at :25 does not move
 
-Work: Smell: give the Play 1 heat a resting class hex on the body when heat is 0, not only the danger overlay. Taste: add a shapeRecipe for the morph stage so the silhouette changes, not only the scale.
+Work still open: Smell and taste are absent. Sight, sound, touch, and time are only on some Play 1 orders (white-out, hurt noise, strike tick, heat fade), not the whole batch.
 
 ### C-038 — Playtest-fix ship (Grok demo69 playtest fixes, F-GROK batch)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo71. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:15978 — lowhp wash 'el.style.opacity = String(lw.opacity)' marked F-GROK-9 (c), and game3.js:12844 flashStrikeTell on a landed strike. Searched F-GROK comments in game3.js. Trigger: take a hit, or land a strike and watch the tell.
-- **sound: PARTIAL.** builds/demo345/game3.js:3440 — 'F-GROK-11: the synthesized audio unlocks on the same first'. Searched that listener; it calls sfx.unlock(), which starts the shared engine and is not a cue of this batch. Trigger: press any key or pointer once so the audio context starts.
-- **touch: ABSENT.** builds/demo345/game3.js:3444 — the unlock listener has no impactSound. Searched F-GROK-9 flashStrikeTell and the lowhp write for a contact call; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:7408 — F-GROK-13 galaxy points. Searched those comments for SCENT_COLORS; galaxies are sky-side and not a scent class. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:15978 — the low-hp wash is an opacity on #lowhp. Searched shapeRecipe for an F-GROK class; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:15978 — 'transition = "none"' so the wash snaps to the computed opacity. Searched the F-GROK-9 and F-GROK-11 sites for a cycle of this batch; none. Trigger: no player trigger.
+- **sight: PARTIAL.** builds/demo345/game3.js:15978 — "{ const lw = lowHpWhite(state.hp, state.maxHp); const el = $("lowhp"); if (el) { el.style.transition = "non..." — F-GROK-9 kills the low-HP transition so the wash hits at once; :12844 flashStrikeTell on a landed hit. Not every F-GROK number has a picture in the lines read
+- **sound: PARTIAL.** builds/demo345/game3.js:3441 — "// gesture as the narration -- a keyboard start (any key, e.g." — F-GROK-11 unlocks sfx on the first key. F-GROK-13 sky work in the lines read has no sfx
+- **touch: PARTIAL.** builds/demo345/game3.js:12847 — "sfx.impactSound(materialForKind(m.kind), "A1", swingLanded);" — impactSound on the strike next to the F-GROK-9 tell. The unlock and the sky do not strike
+- **smell: ABSENT.** builds/demo345/game3.js:15978 — "{ const lw = lowHpWhite(state.hp, state.maxHp); const el = $("lowhp"); if (el) { el.style.transition = "non..." — opacity and a flash. No scent class on an F-GROK fix in the lines read
+- **taste: ABSENT.** builds/demo345/game3.js:7408 — "// F-GROK-13 (EE 1286 rework): points alone read as pinpricks, so" — F-GROK-13 comment says points read as pinpricks. No shapeRecipe branch named for the F-GROK batch
+- **time: PARTIAL.** builds/demo345/game3.js:10148 — "const hitAge = now - (monsterHitAt.get(m.id) ?? -Infinity);" — the 700ms heat sits beside the F-GROK tell. F-GROK-11 unlock is a one-shot
 
-Work: Sound: play a designed cue from flashStrikeTell, not only sfx.unlock. Touch: call impactSound at the strike-tell seam. Smell: accent the low-hp wash from a scent class, not a sky galaxy. Taste: give the tell a shapeRecipe mark. Time: fade the wash on its own clock instead of setting opacity with transition none.
+Work still open: Smell and taste are absent. The other channels cover only some F-GROK notes (the hit flash, the audio unlock, the heat), not the whole batch.
 
 ### C-039 — World geometry batch (F-GAME-7/8/9)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo72. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:7340 — applyRealmPalette sets void, fog, and lights from viewPalette, and world.js:316 derivedPaletteFor is what paletteFor returns. Searched the F-GAME-7 apply path. Trigger: enter a realm; the sky and ground tint change with it.
-- **sound: ABSENT.** builds/demo345/game3.js:412 — M4 row 5 'World geometry wg7+wg8+wg9' seam null, 'no wg identity at landing'. Searched that record and applyRealmPalette for a play call; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:412 — the same row says a landing cannot tell a wg surface from any ground. Searched for an impactSound keyed to wg7; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:7344 — 'scene.background' and scene.fog take the palette. Searched this function for SCENT_COLORS; fog, void, and terrain tint are not smell. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:7340 — the batch applies colors, not a silhouette. Searched shapeRecipe for wg7, wg8, or wg9; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:7340 — applyRealmPalette runs on entry and sets the palette whole. Searched the function for a cycle that changes the geometry batch; none. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/world.js:260 — "// wg7 (F-GAME-7, WORLDGEO-DESIGN-EE1311 \§2): NON-COLOR constants only." — wg7 colors come from derivedPaletteFor; :2196 wg8 adds deltaH to height; :1909 wg9 places muffins and gummies. All three are in the world the player sees
+- **sound: ABSENT.** builds/demo345/world.js:1909 — "// ---------- wg9: nature (F-GAME-9, WORLDGEO-DESIGN-EE1311 \u00a74/\u00a75) -------" — wg9 muffins use the shared pickup later. No sfx in the wg7, wg8, or wg9 blocks themselves
+- **touch: PARTIAL.** builds/demo345/game3.js:11289 — "sfx.impactSound(def.kind === "sword" || def.kind === "lance" ? "M4" : "M8", "A7", 0.5); // Q2 (EE 2469): th..." — a muffin pickup can impactSound like any item. wg7 palettes and wg8 heightAt have no contact of their own
+- **smell: ABSENT.** builds/demo345/world.js:250 — "// home — the starting realm — and keeps the palette-v4 identity" — wg7 palettes are fog, sky, and terrain color, which is not smell. :11286 in game3 says a muffin's glow stays the realm accent
+- **taste: PARTIAL.** builds/demo345/game3.js:956 — "}" — shapeRecipe muffin is a fluted cup, and wg8's deltaH is ground. wg7 is color only, with no silhouette
+- **time: PARTIAL.** builds/demo345/world.js:3766 — "_gummyTick(player) {" — _gummyTick steps gummies. wg7 derivedPaletteFor and wg8 heightAt are pure and do not move
 
-Work: Sound: play a cue when a wg surface is first stood on. Touch: call impactSound from a landing that can name the wg material. Smell: emissive-tint that surface from SCENT_BLOCK_CLASS, not fog or void. Taste: give the wg form a shapeRecipe. Time: change the wg surface on a clock of its own, not only at realm entry.
+Work still open: Sound is missing on all three. Touch is missing on wg7 and wg8. Smell is missing because palettes are not scent. Taste is missing on wg7. Time is missing on wg7 and wg8.
 
 ### C-040 — Music Wiring MW-1..MW-4
 
-Present 2 of 6. Shipped: no. Missing: sight, touch, smell, taste.
+Tree demo73. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: ABSENT.** builds/demo345/music.js:28 — MUSIC_TRACK_BY_REALM maps realms to ogg names, and game3.js:2537 playBase only crossfades a slot. Searched the music block for a HUD or mesh; none. Trigger: no player trigger.
-- **sound: PRESENT.** builds/demo345/game3.js:2537 — 'playBase(realm, fadeS = MUSIC_XFADE_S)' loads musicTrackForRealm and crossfades the buffer. Searched the audible path; workshop and unknown realms get null and silence. Trigger: enter a mapped realm, or enter a fight or a transit so the state resolver swaps tracks.
-- **touch: ABSENT.** builds/demo345/game3.js:498 — M4B row 7 'Music wiring MW-1..MW-4' seam null, 'never touches impactSound'. Searched the music controller for impactSound; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/music.js:44 — musicResolveState returns FIGHT, TRANSIT, or BASE. Searched music.js for SCENT_COLORS or scentUiAccent; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/music.js:28 — tracks are file names. Searched shapeRecipe for a music class; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/music.js:25 — 'MUSIC_XFADE_S = 2.5' and music.js:77 musicBarPhase, used by game3.js:2590 to delay a swap until the next bar. Searched the swap planner. Trigger: change realm or fight state and wait for the crossfade and the bar boundary.
+- **sight: ABSENT.** builds/demo345/music.js:1 — "// ---------- music core: the realm loops' pure heart (MW-1/MW-2) ----------" — the module is pure, no DOM. game3.js:423 says the wiring has no contact of its own, and playBase :2537 only assigns a file
+- **sound: PRESENT.** builds/demo345/music.js:40 — "export function musicTrackForRealm(realmId) {" — musicTrackForRealm maps each realm; game3.js:2537 playBase crossfades that file. MW-3 bar math is music.js:77; MW-4 is the slot swap at game3.js:2567 Play: While the fox stood in Nova Prime, assets/3153/music/01-nova-prime.ogg returned 200 (612219 bytes). The session also requested 11-monster-fight, 12-rift-traversal, 13-guardian-boss, and 14-exploration, all 200. Which element was the playing track was not read.
+- **touch: ABSENT.** builds/demo345/game3.js:498 — "7: { fam: "M4B-F4", feature: "Music wiring MW-1..MW-4", seam: null, why: "no contact event of its own: the ..." — the music controller never touches impactSound. playBase :2537 only crossfades
+- **smell: ABSENT.** builds/demo345/music.js:28 — "export const MUSIC_TRACK_BY_REALM = {" — MUSIC_TRACK_BY_REALM is filenames. No scent class on a track
+- **taste: ABSENT.** builds/demo345/music.js:40 — "export function musicTrackForRealm(realmId) {" — a filename. No shapeRecipe or silhouette of a track
+- **time: PRESENT.** builds/demo345/music.js:25 — "export const MUSIC_XFADE_S = 2.5; // §1.2 realm crossfade, equal-power" — crossfade 2.5s, duck attack 0.12s; :77 musicBarPhase; :39 explore only after 10s. MW-4 swaps on that clock at game3.js:2567
 
-Work: Sight: draw the current track or bar on a HUD the player sees. Touch: call impactSound on a music-specific contact, which the M4B row says does not exist yet. Smell: accent that HUD from a scent class. Taste: give the now-playing mark a shapeRecipe instead of a filename only.
+Work still open: Sight needs a panel or mesh that is the wiring. Touch needs impactSound, which the music block explicitly does not call. Smell needs a scent class on a track. Taste needs a silhouette of the music.
 
 ### C-041 — EE 1338 ruling batch + collectibles encounter + X-factor surfaces
 
-Present 4 of 6. Shipped: no. Missing: sound, time.
+Tree demo73. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:5340 — a collectible is a box body and head, and game3.js:5760 toasts view.beatText from xFactorLogin. Searched both surfaces. Trigger: walk up to a collectible, or boot while signed in so the x-factor read can toast.
-- **sound: PARTIAL.** builds/demo345/game3.js:5294 — 'sfx.chime()' on a first meeting, but game3.js:14658 still 'sfx.travelSound("portal", { code: target.code })' inside doCross, and travelRecipe portal at game3.js:769 has pitchHz null. Searched openRift, beginTransit, endTransit; beginTransit still calls sfx.portal() at game3.js:14024 with no separate depart glide. Trigger: meet a collectible, or cross with a portal code.
-- **touch: PRESENT.** builds/demo345/game3.js:5295 — 'sfx.impactSound("M8", "A7", 0.5)' on the first meeting, and game3.js:14659 m4Touch on the portal landing. Searched collectMeet and doCross. Trigger: meet a collectible for the first time, or cross a portal code.
-- **smell: PRESENT.** builds/demo345/game3.js:15839 — coinFloater sets 'borderBottom' from scentUiAccent, and collectMeet passes scentSurfaceClass("collectible") at game3.js:5297. world.js:436 maps collectible to S-GLIMMER. Searched the floater. Trigger: first meeting of a collectible; the floater underline is the class accent.
-- **taste: PRESENT.** builds/demo345/game3.js:5349 — 'const q4fig = shapeRecipe("collect", entry.id)' then body.scale uses q4fig.proportions and a hat-brim or ear-columns appendage. Searched the mesh builder. Trigger: look at a collectible; its tall, broad, or slight figure is the shape.
-- **time: ABSENT.** builds/demo345/game3.js:15842 — the floater 'setTimeout(() => el.remove(), 2100)' is a toast duration. Searched collectMeet and xFactorLogin for a cycle of the encounter; the meeting fires once per variant. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:5332 — buildCollectMesh builds a block person; :12364 state.flying = true with a sky toast; :15628 drawPortraitFor paints G-12; :16116 the HUD appends xCopyLineNow(); openRift :13893 shows the rift end.
+- **sound: PARTIAL.** builds/demo345/game3.js:769 — portal returns bodyHz: 82, pitchHz: null; rift at :775 gain: 0.15, lowBody: 0.5, pitchHz: null. No transitPitchFor. doCross :14658 still sfx.travelSound("portal") after the realm change. Collectibles chime at :5294; flight only tones a locked denial at :12360.
+- **touch: PARTIAL.** builds/demo345/game3.js:5295 — sfx.impactSound("M8", "A7", 0.5) on a first meeting; doCross :14659 m4Touch(10/23/119) on a coded landing. Flight :12350, portraits :15628, and the x-factor toast have no impactSound.
+- **smell: PARTIAL.** builds/demo345/game3.js:5297 — coinFloater(meetFloater, scentSurfaceClass("collectible")) and :15839 paints that class as a border. Flight, portal codes, G-12 plates (:15645 palette fog), and x-factor text apply no scent class.
+- **taste: PARTIAL.** builds/demo345/game3.js:5349 — shapeRecipe("collect", entry.id) scales the body and may add a hat brim. Flight, portal codes, portrait plates, and x-factor copy build no silhouette.
+- **time: PARTIAL.** builds/demo345/game3.js:12368 — flight tells the fox to hold jump to rise; beginTransit :14020 stores t0 and the bore is walked. Portraits and the x-factor line do not decay, and a meeting toast is not a mechanism.
 
-Work: Sound: move the portal-code ticks out of doCross onto the open, and give arrival a destination root tone instead of travelRecipe portal with pitchHz null. Time: change the collectible figure on a clock of the encounter, not a 2100 ms floater removal.
+Work still open: Sound: portal ticks stay a generic 82 Hz body with pitchHz null, and flight, portraits, and x-factor do not each sound. Touch: only the meeting tick and the coded landing strike; flight, portraits, and x-factor have no impact. Smell: only the collectible floater wears a scent class. Taste: only the collectible figure has a shapeRecipe. Time: portraits, x-factor, and the meeting have no duration of their own.
 
 ### C-042 — Monster movement tuning v2 + THE FLICKER
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo73 -> demo77. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8676 — 'THE WHISTLER' clears the shared brick and builds round ears, jointed hands, and a tail chain. Searched buildMonsterMesh for kind === flicker. Tuning half: world.js:1025 FAMILIAR_RANGE_CELLS 24. Trigger: a flicker rises where you can see it.
-- **sound: PRESENT.** builds/demo345/game3.js:2055 — 'else if (kind === "flicker") this.whistlerWhistle()' and monsterHurt at game3.js:1660 plays a 980 Hz chirp. Searched signatureVoice; a day scent reveal can stay silent because the kind is nightOnlyCall, but the threat call and the hurt chirp still use this voice. Trigger: let it engage, or strike it.
-- **touch: PRESENT.** builds/demo345/game3.js:12847 — impactSound(materialForKind(m.kind), A1) and materialForKind at game3.js:303 returns M1 when the kind is absent from IMPACT_KIND_MATERIAL. Searched the table; flicker is the living default. Contact dwell also calls contactNoise. Trigger: land a strike on a flicker.
-- **smell: PRESENT.** builds/demo345/world.js:362 — 'flicker: 0xe8ffff' in SCENT_COLORS, class S-COLD at world.js:418, applied by the halo at game3.js:10173 'const scentHex = scentColorFor(m.kind)'. Searched the halo; the flicker uses whistlerHaloAt instead of a pulse. Trigger: approach a flicker.
-- **taste: PRESENT.** builds/demo345/game3.js:1007 — 'flicker: "round ears, jointed hands, tail chain"' and shapeRecipe returns monster-flicker at game3.js:937. Searched Q4_MONSTER_KINDS. Trigger: see the whistler mesh.
-- **time: PRESENT.** builds/demo345/world.js:4141 — 'if (m.kind === "flicker")' advances _flickerClock and sets _flickerBursting from FLICKER_BURST_TICKS. Searched the hunt step; syncWhistler at game3.js:9652 also blinks and lags the tail. The tuning cap is world.js:4168 PURSUIT_CAP_CELLS. Trigger: watch a flicker burst, then prowl, while it hunts.
+- **sight: PRESENT.** builds/demo345/game3.js:8675 — the flicker is rebuilt with round ears, jointed hands, and a tail chain; :10275 mesh.rotation.y = monsterMeshYaw so the tuning's heading is what you see. Eyes at :8305 use flicker 0xe8ffff, matching world.js:362.
+- **sound: PARTIAL.** builds/demo345/game3.js:10219 — sfx.signatureVoice(m.kind) and :2055 routes flicker to whistlerWhistle. The turn cap and disengage ticks (world.js:1036 MONSTER_TURN_RAD_PER_TICK, :1030 DISENGAGE_TICKS) have no voice.
+- **touch: PARTIAL.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded); flicker is not in IMPACT_KIND_MATERIAL :296 so :303 falls through to M1. The tuning constants do not strike.
+- **smell: PARTIAL.** builds/demo345/game3.js:10173 — const scentHex = scentColorFor(m.kind); :10187 lerps emissive to that hex. world.js:362 flicker is 0xe8ffff. The shared turn and disengage laws set no scent.
+- **taste: PARTIAL.** builds/demo345/game3.js:8678 — "round ears on a round head" and :8874 stores whistlerTail; M6 key :1007 "round ears, jointed hands, tail chain". Tuning v2 builds no shape.
+- **time: PRESENT.** builds/demo345/world.js:4148 — bursting = pos < FLICKER_BURST_TICKS and _flickerClock increments; :1036 the heading may turn at most 25 deg per tick. Both named parts are locomotion clocks, not the shared sin(now/260) breath.
 
-Work: No missing or partial cell.
+Work still open: Sound: movement tuning v2 never speaks; only the flicker whistles. Touch: the tuning has no impact timbre; only a flicker strike uses M1. Smell: the tuning has no scent hex; only the flicker halo does. Taste: the tuning builds no silhouette; only the flicker mesh does.
 
 ### C-043 — Portal 168 Workshop + #24 harness hardening
 
-Present 2 of 6. Shipped: no. Missing: sound, smell, taste, time.
+Tree demo80. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:7330 — toggleWorkshopLights flips state.workshopLights and applyRealmPalette("workshop"), and openRift toasts 'The Workshop waits beyond it' at game3.js:13905. Searched the workshop entry. Trigger: cross portal 168, or press the Workshop lights binding inside it.
-- **sound: PARTIAL.** builds/demo345/game3.js:13894 — openRift calls sfx.portal() and travelSound("rift", { preview: true }); beginTransit at game3.js:14024 calls sfx.portal() again; endTransit at game3.js:14204 calls travelSound("rift") with pitchHz null at game3.js:776. music.js:40 musicTrackForRealm returns null for workshop. Searched those four sites; no depart glide and no arrival root tone. Trigger: open a rift toward the Workshop and walk through.
-- **touch: PRESENT.** builds/demo345/game3.js:14659 — 'm4Touch(10' and m4Touch(23) and m4Touch(119) when target.code is set, which includes a portal-code crossing. Searched doCross. Trigger: cross with a portal code, including 168.
-- **smell: ABSENT.** builds/demo345/game3.js:7344 — the workshop path paints void and fog. Searched SCENT_KIND_CLASS and SCENT_SURFACE_CLASS for workshop; no workshop entry. The palette exception is not a scent class. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:13905 — the arrival is a toast string. Searched shapeRecipe for workshop; none. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/game3.js:14218 — pulseRift 'r.mesh.scale.setScalar(1 + 0.045 * Math.sin(now / 240))' is the shared standing-rift breath, not a Workshop clock. Searched toggleWorkshopLights; the light flip is immediate. Trigger: stand near an open rift and watch the ring breathe.
+- **sight: PRESENT.** builds/demo345/world.js:958 — workshopPalette returns void, fog, and accent all 0xffffff or 0x000000, and :111 names the realm The Workshop. The harness has no view.
+- **sound: PARTIAL.** builds/demo345/game3.js:763 — travelRecipe has portal and rift only, no workshop branch; portal bodyHz 82 pitchHz null (:769), rift gain 0.15 lowBody 0.5 pitchHz null (:776). beginTransit :14024 still sfx.portal() on depart. No transitPitchFor. A dry arrive is not what plays.
+- **touch: ABSENT.** builds/demo345/game3.js:14663 — entering workshop only sets state.workshopLights. No impactSound is keyed to the Workshop. The #24 harness is not a contact.
+- **smell: ABSENT.** builds/demo345/world.js:960 — workshopPalette sets fog, void, sun, and accent to the same white or black. That is realm fog and sky, not a scent class on a halo, emissive, or UI accent.
+- **taste: ABSENT.** builds/demo345/world.js:2089 — workshop gen is mode roll, amp 0, mix flat. No shapeRecipe builds a Workshop silhouette.
+- **time: PARTIAL.** builds/demo345/game3.js:14020 — state.transit stores t0 and the bore is walked, the same rift clock as every realm. The Workshop record has no duration of its own, and a harness wait is not time.
 
-Work: Sound: play a depart glide from beginTransit and an arrival root tone from endTransit, and a workshop track from musicTrackForRealm. Smell: accent the workshop from a scent class, not void or fog. Taste: give the workshop gate a shapeRecipe. Time: run a workshop-own cycle instead of the shared rift sine.
+Work still open: Sound: travelRecipe never plays a Workshop arrive; portal and rift stay generic and pitchless. Touch: nothing in the Workshop strikes or lands in its own material. Smell: the palette is fog and void, not a scent hex. Taste: the flat workshop has no built silhouette. Time: the only clock is the shared rift walk.
 
 ### C-044 — THE BRACEHOLD (new monster kind)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo81. On exo: yes. Shipped: no. Cells not PRESENT: 0.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8662 — 'THE BRACEHOLD: squat and wide, planted on a flat terrace-step' then a wide body and a plinth. Searched buildMonsterMesh. Trigger: a bracehold rises in Ni-Knight or Logos Prime.
-- **sound: PRESENT.** builds/demo345/game3.js:1924 — braceholdSet 'two planting thunks' and signatureVoice at game3.js:2047 dispatches it. monsterHurt at game3.js:1664 is a 74 Hz thud. Searched the voice table. Trigger: approach until the halo shows, or strike it.
-- **touch: PRESENT.** builds/demo345/game3.js:12847 — impactSound uses materialForKind, and game3.js:303 returns M1 for bracehold because it is not in IMPACT_KIND_MATERIAL. Searched the kind table. contactNoise at game3.js:12167 is the dwell contact. Trigger: land a strike on a bracehold.
-- **smell: PRESENT.** builds/demo345/world.js:359 — 'bracehold: 0xffd27a' and class S-STONE at world.js:415. The halo at game3.js:10187 lerps emissive toward that hex. Searched SCENT_COLORS. Trigger: walk toward a bracehold.
-- **taste: PRESENT.** builds/demo345/game3.js:1006 — 'bracehold: "squat, wide, on a terrace plinth"' and shapeRecipe monster-bracehold at game3.js:937. Searched M6_SILHOUETTE_KEYS. Trigger: see the plinth and the wide body.
-- **time: PRESENT.** builds/demo345/world.js:4983 — 'if (m.kind === "bracehold") return m.phase !== 2' and FIGHT_STAGE_TICKS bracehold [8, 20] at world.js:1424. Searched monsterVisible; it is shown two phases of three and kindles on its own pair. Trigger: watch it across phases, or fight until Rooted.
-
-Work: No missing or partial cell.
+- **sight: PRESENT.** builds/demo345/game3.js:8662 — "squat and wide, planted on a flat terrace-step plinth"; body.scale.set(1.35, 0.72, 1.15). Eyes at :8305 are 0xffd27a, the same hex as world.js:359.
+- **sound: PRESENT.** builds/demo345/game3.js:10219 — sfx.signatureVoice(m.kind, bearingDeg); :2047 routes bracehold to braceholdSet, two planting thunks at :1924.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded). bracehold is absent from IMPACT_KIND_MATERIAL :296, so :303 resolves M1 flesh, a real timbre.
+- **smell: PRESENT.** builds/demo345/game3.js:10187 — emissive lerps to SCENT_TMP.set(scentHex) from scentColorFor at :10173. world.js:359 bracehold is 0xffd27a.
+- **taste: PRESENT.** builds/demo345/game3.js:8668 — body.scale.set(1.35, 0.72, 1.15) and a terrace plinth at :8670. M6 key :1006 is "squat, wide, on a terrace plinth".
+- **time: PRESENT.** builds/demo345/world.js:4191 — "THE BRACEHOLD: the slowest hunter — half pace by nature" via pace = steps * SNARE_FACTOR, and again on the drift home at :4263. That is its own locomotion, past the shared sin(now/260) breath.
 
 ### C-045 — crossHomeToNova per-attempt logging instrumentation
 
-Present 0 of 6. Shipped: no. Missing: sight, sound, touch, smell, taste, time.
+Tree demo82. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: ABSENT.** builds/demo345/cdp_test3.mjs:356 — 'await crossHomeSnap(`attempt ${attempt} start`)' logs to the console. Searched game3.js for crossHomeToNova; the only hit is an M4 comment, not a player view. Trigger: no player trigger.
-- **sound: ABSENT.** builds/demo345/cdp_test3.mjs:313 — 'async function crossHomeToNova()' is the harness walker. Searched that function for sfx or playBeat; the snaps are console.log. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/cdp_test3.mjs:356 — the attempt log is not a contact. Searched the function for impactSound; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/cdp_test3.mjs:313 — harness function. Searched it for SCENT_COLORS; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/cdp_test3.mjs:313 — no mesh. Searched shapeRecipe for crossHomeToNova; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/cdp_test3.mjs:364 — 'per-attempt patience of ~30 s' is the harness wait. Searched the function; that wait is not a mechanism in the player's world. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/cdp_test3.mjs:356 — await crossHomeSnap(`attempt ${attempt} start`) only console.logs. game3.js has no player readout of those attempts.
+- **sound: ABSENT.** builds/demo345/cdp_test3.mjs:390 — console.log of a failed attempt. No travelSound or voice is added for the log line.
+- **touch: ABSENT.** builds/demo345/cdp_test3.mjs:350 — the retry loop is harness CDP. No impactSound is tied to an attempt log.
+- **smell: ABSENT.** builds/demo345/cdp_test3.mjs:356 — the attempt snap is a console string. No scent class is applied.
+- **taste: ABSENT.** builds/demo345/cdp_test3.mjs:356 — no mesh or shapeRecipe is built for the log.
+- **time: ABSENT.** builds/demo345/cdp_test3.mjs:350 — for (attempt = 1; attempt <= 3) is a harness retry. A harness wait is not the game's time.
 
-Work: Sight: show the attempt in the player's view, not only console.log. Sound: play a cue per attempt. Touch: call impactSound when an attempt starts from a contact. Smell: accent that view from a scent class. Taste: give the attempt a shapeRecipe mark. Time: drive the attempt from a world clock the player can see, not the harness timeout.
+Work still open: Sight: the attempt log never reaches the player. Sound: the log is silent. Touch: the log has no impact. Smell: the log has no scent class. Taste: the log has no shape. Time: a harness retry is not a player clock.
 
 ### C-046 — EE 1405 playtest batch (F-GAME-50/51/52)
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, taste.
+Tree demo86. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:13894 — openRift calls showRiftEnd("a") and a toast, the F-GAME-52 crossing the player sees. Searched game3.js, world.js, and test3.mjs for the string F-GAME-50; no hits. F-GAME-51 is the accel cap at world.js:4168. Trigger: play a portal code so the rift mesh appears.
-- **sound: PARTIAL.** builds/demo345/game3.js:14658 — doCross still calls travelSound("portal") after the realm change, and travelRecipe at game3.js:769 sets pitchHz null. beginTransit at game3.js:14024 calls sfx.portal() with no depart glide. Searched the three travel seams. Trigger: cross a portal code.
-- **touch: PARTIAL.** builds/demo345/game3.js:14659 — m4Touch on the portal landing, but game3.js:417 row 24 F-GAME-51 'seam: null' because no per-contact speed exists. Searched both; only the portal half contacts. Trigger: land a portal-code crossing.
-- **smell: PARTIAL.** builds/demo345/game3.js:14048 — the bore disc uses scentSurfaceTint(..., scentSurfaceClass("bore")) which is S-GLIMMER. Searched F-GAME-51 for a scent class; the accel path has none, and F-GAME-50 is absent. Trigger: look at the far disc during a transit.
-- **taste: ABSENT.** builds/demo345/game3.js:14043 — the far end is a CircleGeometry disc shared by every rift. Searched shapeRecipe for portal or accel; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:4168 — 'PURSUIT_CAP_CELLS' caps the chase, and the same line names F-GAME-51 as the desired-velocity ceiling, so speed changes across ticks. Searched the hunt step. Trigger: let a monster chase; its speed spools under the cap.
+- **sight: PRESENT.** builds/demo345/game3.js:3524 — BEAT-barrow says "The Unexpected Hall"; world.js:1037 monsters accelerate so the body you see changes speed; doCross :14696 applyRealmSky and :14712 toasts the destination's own line.
+- **sound: PARTIAL.** builds/demo345/game3.js:14658 — sfx.travelSound("portal", { code }) still runs after the realm swap, through travelRecipe :769 bodyHz 82 pitchHz null. F-GAME-51's accel law at world.js:1044 has no sound. No transitPitchFor.
+- **touch: PARTIAL.** builds/demo345/game3.js:14659 — m4Touch(23) on the portal landing calls impactSound. The Hall name and the accel table do not.
+- **smell: ABSENT.** builds/demo345/game3.js:14696 — applyRealmSky is the destination sky. world.js:351 scent on a realm is palette fog, which is not a halo, emissive, or UI scent class. The Hall line and the accel law set none.
+- **taste: ABSENT.** builds/demo345/world.js:1044 — MONSTER_ACCEL is a rate table. The Hall name and the realm crossing build no shapeRecipe silhouette.
+- **time: PARTIAL.** builds/demo345/world.js:1037 — velocity changes only through a bounded acceleration, the F-GAME-51 clock. The Hall name is a line, not a duration, so the batch is not all temporal.
 
-Work: Sound: give the crossing a depart glide and an arrival root tone, and stop playing the code ticks only inside doCross. Touch: call impactSound from a contact that can read the accel, which row 24 says is missing. Smell: give the accel leg a scent class of its own; F-GAME-50 has no code to tint. Taste: give the portal a shapeRecipe instead of the shared circle.
+Work still open: Sound: portal travel stays the generic pitchless recipe, and acceleration is silent. Touch: only the portal landing impacts; the Hall name and the accel law do not. Smell: none of the three parts puts a scent class on a halo or accent. Taste: none builds a silhouette. Time: the Hall name has no clock.
 
 ### C-047 — THE UNDERCUT (monster)
 
-Present 5 of 6. Shipped: no. Missing: time.
+Tree demo85 -> demo86. On exo: yes. Shipped: no. Cells not PRESENT: 1.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8881 — 'THE UNDERCUT: a long, low dark-thing hugging the channel bed' plus a scored flank. Searched buildMonsterMesh. Trigger: an undercut rises in Delta Wood.
-- **sound: PRESENT.** builds/demo345/game3.js:1938 — undercutSlice 'two descending bandpass noise sweeps' and signatureVoice at game3.js:2048 dispatches it. monsterHurt at game3.js:1712 is the wet scrape. Searched the voice table. Trigger: approach until the halo shows, or strike it.
-- **touch: PRESENT.** builds/demo345/game3.js:12847 — impactSound(materialForKind) and game3.js:303 returns M1 for undercut. Searched IMPACT_KIND_MATERIAL; undercut is not listed. contactNoise uses the same resolver. Trigger: land a strike on an undercut.
-- **smell: PRESENT.** builds/demo345/world.js:359 — 'undercut: 0xd8e2c8' and class S-GROWTH at world.js:417. Halo at game3.js:10187. Searched SCENT_COLORS. Trigger: walk toward an undercut.
-- **taste: PRESENT.** builds/demo345/game3.js:1008 — 'undercut: "long, low, sunk, scored flank"' via shapeRecipe monster-undercut. Searched M6_SILHOUETTE_KEYS. Trigger: see the long body and the score.
-- **time: PARTIAL.** builds/demo345/world.js:1425 — undercut stages [4, 14] 'its escalation is the shared pack clock, not a slower private kindling', and monsterVisible falls through to 'return m.phase === 0' at world.js:4991. The mesh also wears the shared breath at game3.js:10234. Searched for a syncUndercut or a private clock; none. Trigger: watch it phase and breathe; that motion is the shared dark-thing clock.
+- **sight: PRESENT.** builds/demo345/game3.js:8881 — "long, low" body.scale.set(1.6, 0.55, 0.9) plus a scored flank at :8891. Eyes at :8305 are 0xd8e2c8, matching world.js:359.
+- **sound: PRESENT.** builds/demo345/game3.js:10219 — sfx.signatureVoice(m.kind, bearingDeg); :2048 routes undercut to undercutSlice.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded). undercut is not in :296, so :303 uses M1.
+- **smell: PRESENT.** builds/demo345/game3.js:10187 — emissive lerps to scentHex from scentColorFor (:10173). world.js:359 undercut is 0xd8e2c8.
+- **taste: PRESENT.** builds/demo345/game3.js:8888 — body.scale.set(1.6, 0.55, 0.9) and a scored flank. M6 key :1008 is "long, low, sunk, scored flank".
+- **time: PARTIAL.** builds/demo345/game3.js:10234 — the awake scale is 1 + Math.sin(now / 260) * 0.05, the shared breath. world.js has no undercut pace branch; it shares the pack hunt.
 
-Work: Time: add a private clock on the undercut, the way _flickerClock bursts the flicker, instead of the shared phase === 0 fade and the surface fight-stage pair.
+Work still open: Time: the undercut has no motion law of its own beyond the shared breath and the shared hunt.
 
 ### C-048 — PLAYER IDENTITY (F-GAME-45/46/54/55/56/57/58)
 
-Present 3 of 6. Shipped: no. Missing: smell, taste, time.
+Tree demo87 -> demo91. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:16357 — renderIdentity writes 'Your account' into #board-identity, including the issued number and home. Searched the board render. Trigger: open the board; the account section is drawn even when no home choice is offered.
-- **sound: PRESENT.** builds/demo345/game3.js:4158 — maybeIssueIdentity calls 'm5Seam(26, "ui", "accept")' and m5Seam at game3.js:811 plays sfx.uiSound for family ui. Searched the issue path. Trigger: receive a generator claim so the identity number is issued.
-- **touch: PRESENT.** builds/demo345/game3.js:4158 — 'm4Touch(26, {})' on issue, and M4 row 26 at game3.js:409 is impact A7 on CRYSTAL. Searched m4Touch; it calls impactSound. Trigger: the claim read-back that issues the id.
-- **smell: ABSENT.** builds/demo345/game3.js:16367 — the account HTML is plain text. Searched renderIdentity for scentUiAccent or SCENT_COLORS; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:16380 — home is number inputs. Searched shapeRecipe for identity or account; the player-form class is a different item. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:16370 — 'the number never changes and never moves.' Searched renderIdentity and maybeIssueIdentity for a cycle; the id is issued once. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:16367 — renderIdentity always writes "Your account" plus home fields; :14612 viewportStep draws a look that can open a rift. Hardcore and the rescue relocate the same fox you see.
+- **sound: PARTIAL.** builds/demo345/game3.js:14621 — a viewport step calls openRift, which :13894 sfx.portal() and :13895 travelSound("rift") through the pitchless recipe at :776. The account text, home fields, and hardcore toggle do not sound. Rescue arrival is silent (:14708).
+- **touch: ABSENT.** builds/demo345/game3.js:16389 — "write this home" is a button click. No impactSound is called from renderIdentity, setHardcore, or the rescue.
+- **smell: ABSENT.** builds/demo345/game3.js:16367 — the account block is plain text. No scent class is applied to the ID, the home fields, or a viewport.
+- **taste: ABSENT.** builds/demo345/identity.js:291 — the account surface is numbers and a coordinate. No shapeRecipe builds an identity silhouette.
+- **time: PARTIAL.** builds/demo345/game3.js:14614 — viewportStep returns while now - viewportCrossAt < 1500. The account, the home choice, and hardcore are static records.
 
-Work: Smell: underline the account block with scentUiAccent. Taste: show the home coordinate through shapeRecipe instead of only digits. Time: change the account surface on a clock, which the issued number currently refuses.
+Work still open: Sound: only a viewport crossing makes the generic rift noise; the account, home, hardcore, and silent rescue do not. Touch: no identity act calls impactSound. Smell: the account wears no scent class. Taste: the record has no silhouette. Time: only the viewport lock is a clock.
 
 ### C-049 — EE 1427 playtest batch (F-GAME-60/61/62/44 + slope/contact harness)
 
-Present 4 of 6. Shipped: no. Missing: smell, taste.
+Tree demo88-demo91. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:11086 — 'F-GAME-62: Joy's station is the front-quarter anchor' so she stands ahead of the fox, and game3.js:13868 grounds a Hall rift at the fox's feet (F-GAME-60). Searched stepJoy and openRift. Trigger: walk; Joy stays in front. In the Hall, open a rift underground.
-- **sound: PRESENT.** builds/demo345/game3.js:12159 — a landed guardian hit calls playBeat("BEAT-guardian-contact"), the F-GAME-61 boss contact. Searched the contact branch. Trigger: let the Hall guardian's contact land.
-- **touch: PRESENT.** builds/demo345/game3.js:12160 — 'm4bTouch(28, {})' on the guardian's first landed hit, and syncMonsterMeshes calls m4bTouch(30) on the engaged edge (F-GAME-44). Searched those two seams. Trigger: be hit by the guardian, or let a monster become engaged.
-- **smell: ABSENT.** builds/demo345/game3.js:11089 — stepJoy only moves the anchor. Searched stepJoy and the Hall rift override for SCENT_COLORS; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:11089 — 'let anchor = joyAnchor(state.pos, state.yaw)' is a point, not a silhouette. Searched shapeRecipe for joy-station or hall-exit; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:11083 — stepJoy runs with dt and keeps Joy on the moving anchor every frame. Searched the function; her place changes as the fox moves. Trigger: walk and turn; Joy's station follows.
+- **sight: PARTIAL.** builds/demo345/game3.js:11086 — Joy's station is joyAnchor, ahead of the fox; :11012 she is an octahedron and a torus. world.js:9464 the bubble mesh stands on edited ground. contactNoise :2293 adds no picture, and the slope harness has no view.
+- **sound: PARTIAL.** builds/demo345/game3.js:2293 — contactNoise calls impactSound(materialForKind(kind), "A2", 0.55). :866 says Joy staying in view has site null, no sound. The slope harness is silent.
+- **touch: PARTIAL.** builds/demo345/game3.js:2300 — contactNoise is impactSound A2 on the contacting kind. F-GAME-62's own note at :866 refuses a contact seam. The slope probe is not a hit.
+- **smell: ABSENT.** builds/demo345/game3.js:11013 — Joy's core is 0xfff3c4 and the ring 0x00d9ff, fixed materials, not a scent class. The bubble, the Hall exits, and contact noise set none.
+- **taste: PARTIAL.** builds/demo345/game3.js:11012 — Joy is an OctahedronGeometry plus a Torus. The dead-zone bubble, the Hall exit, and the contact noise build no shape.
+- **time: PARTIAL.** builds/demo345/world.js:1744 — JOY_FOLLOW_RATE = 10 and stepJoy :11102 chases with 1 - exp(-dt * rate). Contact noise is instant. A slope-harness wait is not time.
 
-Work: Smell: accent Joy's station or the Hall exit from a scent class. Taste: give that station a shapeRecipe instead of only a followed point.
+Work still open: Sight: the contact-noise fix and the slope harness show nothing. Sound: Joy's station is deliberately silent, and the slope harness is silent. Touch: Joy staying in view has no impact, and the slope harness has none. Smell: no part wears a scent class. Taste: only Joy has a figure. Time: contact is instant and the slope harness is not a player clock.
 
 ### C-050 — THE STRATUM (monster)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo92. On exo: yes. Shipped: no. Cells not PRESENT: 1.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8896 — 'THE STRATUM: a layered strata-slab body' stacks three band boxes. Searched buildMonsterMesh. Trigger: a stratum rises in view.
-- **sound: PRESENT.** builds/demo345/game3.js:1949 — stratumFault plays 98/147/196 then a slip, dispatched at game3.js:2049. monsterHurt at game3.js:1668 is the layered crack. Searched the voice table. Trigger: approach until the halo shows, or strike it.
-- **touch: PRESENT.** builds/demo345/game3.js:297 — 'stratum: "M3"' in IMPACT_KIND_MATERIAL, and game3.js:12847 plays that material on A1. Searched the strike path and contactNoise. Trigger: land a strike on a stratum.
-- **smell: PRESENT.** builds/demo345/world.js:359 — 'stratum: 0xc8d4e0' and class S-COLD at world.js:418. Halo at game3.js:10187. Searched SCENT_COLORS. Trigger: walk toward a stratum.
-- **taste: PRESENT.** builds/demo345/game3.js:1009 — 'stratum: "stacked bands"' via shapeRecipe. Searched M6_SILHOUETTE_KEYS. Trigger: see the three bands.
-- **time: PRESENT.** builds/demo345/world.js:1426 — stratum stages [8, 20] 'Layered at 8, Faulted at 20', and game3.js:10234 scales the mesh by fightStage. Searched for a syncStratum; the kindle pair is the clock that changes it. It still also wears the shared phase fade. Trigger: fight a stratum until the mesh grows a stage.
+- **sight: PRESENT.** builds/demo345/game3.js:8896 — stacked bands, three shades, body a slab. Eyes at :8305 are 0xc8d4e0, matching world.js:359.
+- **sound: PRESENT.** builds/demo345/game3.js:10219 — sfx.signatureVoice(m.kind, bearingDeg); :2049 routes stratum to stratumFault.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded). IMPACT_KIND_MATERIAL :297 maps stratum to M3.
+- **smell: PRESENT.** builds/demo345/game3.js:10187 — emissive lerps to scentHex from scentColorFor (:10173). world.js:359 stratum is 0xc8d4e0.
+- **taste: PRESENT.** builds/demo345/game3.js:8905 — three stacked band meshes. M6 key :1009 is "stacked bands".
+- **time: PARTIAL.** builds/demo345/game3.js:10234 — awake motion is the shared sin(now / 260) breath. world.js gives stratum no accel entry and no pace branch of its own.
 
-Work: No missing or partial cell.
+Work still open: Time: the stratum has no motion law past the shared breath and the shared hunt.
 
 ### C-051 — crossHomeToNova second-call-site timeout follow-up
 
-Present 0 of 6. Shipped: no. Missing: sight, sound, touch, smell, taste, time.
+Tree demo93. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: ABSENT.** builds/demo345/game3.js:438 — M4 row 35 names 'crossHomeToNova timeout follow-up' with seam null. Searched game3.js for a second player-facing call site; the function itself is only in cdp_test3.mjs. Trigger: no player trigger.
-- **sound: ABSENT.** builds/demo345/game3.js:438 — 'no timeout-landing event located'. Searched that row and cdp_test3.mjs crossHomeToNova for a player cue; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:438 — seam null, so m4Resolve returns null. Searched for impactSound on a timeout landing; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:438 — the row is a missing event. Searched it for a scent class; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:438 — no mesh. Searched shapeRecipe for the timeout; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/cdp_test3.mjs:364 — the follow-up is still the harness 'per-attempt patience'. Searched for a world timer of this follow-up; a harness wait is not this item's time. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:438 — the row's seam is null, "no timeout-landing event located". Nothing is drawn for the timeout.
+- **sound: ABSENT.** builds/demo345/game3.js:438 — seam null, so no travelSound is wired to a timeout landing.
+- **touch: ABSENT.** builds/demo345/game3.js:438 — seam null. m4Touch is not called for this follow-up.
+- **smell: ABSENT.** builds/demo345/game3.js:438 — no scent class is named on the timeout follow-up.
+- **taste: ABSENT.** builds/demo345/game3.js:438 — no shape is built for the timeout.
+- **time: ABSENT.** builds/demo345/cdp_test3.mjs:334 — an attempt timeout retries the harness crossing. game3.js:438 found no in-game timeout landing. A harness wait is not time.
 
-Work: Sight: show the timeout in the player's view. Sound: play a cue when it fires. Touch: call impactSound at a real timeout-landing contact. Smell: accent that moment from a scent class. Taste: give it a shapeRecipe. Time: count the timeout on a world clock the player can see, not the harness patience.
+Work still open: Sight: there is no timeout landing to see. Sound: the follow-up plays nothing. Touch: it strikes nothing. Smell: it has no scent class. Taste: it has no shape. Time: the timeout is a harness wait.
 
 ### C-052 — THE THICKET (monster)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo94. On exo: yes. Shipped: no. Cells not PRESENT: 1.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8913 — 'THE THICKET: a dark-thing body broken into close vertical' stem boxes. Searched buildMonsterMesh. Trigger: a thicket rises in view.
-- **sound: PRESENT.** builds/demo345/game3.js:1962 — thicketRustle is three foliage noise bands, dispatched at game3.js:2050. monsterHurt at game3.js:1672 is the stem snap. Searched the voice table. Trigger: approach until the halo shows, or strike it.
-- **touch: PRESENT.** builds/demo345/game3.js:298 — 'thicket: "M6"' and game3.js:12847 plays materialForKind on A1. Searched the strike and contactNoise paths. Trigger: land a strike on a thicket.
-- **smell: PRESENT.** builds/demo345/world.js:360 — 'thicket: 0xa8c686' and class S-GROWTH at world.js:417. Halo at game3.js:10187. Searched SCENT_COLORS. Trigger: walk toward a thicket.
-- **taste: PRESENT.** builds/demo345/game3.js:1010 — 'thicket: "close vertical strokes"' via shapeRecipe. Searched M6_SILHOUETTE_KEYS. Trigger: see the stem cluster.
-- **time: PRESENT.** builds/demo345/world.js:1124 — thicket is nocturnal, dayBehavior sluggish, and nocturnalStateFor at world.js:1156 sets fightClockRate to NOCTURNAL_DAY_SLUG by day. Searched NOCTURNAL_KINDS. Trigger: meet a thicket by day, then at night; its spool and fight clock change.
+- **sight: PRESENT.** builds/demo345/game3.js:8913 — close vertical stem strokes, five stems at :8922. Eyes at :8305 are 0xa8c686, matching world.js:360.
+- **sound: PRESENT.** builds/demo345/game3.js:10219 — sfx.signatureVoice(m.kind, bearingDeg); :2050 routes thicket to thicketRustle.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded). :297 maps thicket to M6.
+- **smell: PRESENT.** builds/demo345/game3.js:10187 — emissive lerps to scentHex from scentColorFor (:10173). world.js:360 thicket is 0xa8c686.
+- **taste: PRESENT.** builds/demo345/game3.js:8924 — stem boxes at close spacing. M6 key :1010 is "close vertical strokes".
+- **time: PARTIAL.** builds/demo345/game3.js:10234 — the awake law is the shared sin(now / 260) breath. The day slug in world.js:1124 is the shared nocturnal factor, not a thicket clock.
 
-Work: No missing or partial cell.
+Work still open: Time: the thicket has no motion law of its own; the day slug is the shared nocturnal factor and the view breath is shared.
 
 ### C-053 — classifyStroke closing-segment seam fix
 
-Present 4 of 6. Shipped: no. Missing: touch, smell.
+Tree demo95. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:18868 — the trail canvas strokes 'rgba(174,230,255,' plus opacity, and game3.js:18941 includes the closing segment 'path = [...pts, pts[0]]'. Searched stepStrokeTrail and classifyStroke. Trigger: hold the right button and draw a closed shape.
-- **sound: PRESENT.** builds/demo345/game3.js:18900 — 'sfx.uiSound("press")' when a shape resolves, and a circle also calls sfx.portal() at game3.js:18905. Searched resolveGestureShape; a null shape stays silent. Trigger: finish a triangle, circle, or diamond.
-- **touch: ABSENT.** builds/demo345/game3.js:439 — M4 row 37 'classifyStroke seam fix' seam null, 'a drawn stroke has no material'. Searched the mouseup path; it plays uiSound, not impactSound. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:18868 — the trail color is a fixed rgba, not scentUiAccent. Searched stepStrokeTrail and classifyStroke for SCENT_COLORS; none. Trigger: no player trigger.
-- **taste: PRESENT.** builds/demo345/game3.js:18901 — resolveGestureShape branches on 'triangle', 'circle', and 'diamond', which classifyStroke counts from corners including the close. Searched the classifier; the silhouette is the verdict. Trigger: draw one of those three closed shapes.
-- **time: PRESENT.** builds/demo345/game3.js:18823 — 'STROKE_FADE_MS = 1800' and strokeTrailOpacity fades each point, drawn at game3.js:18866. The duration argument is received at game3.js:18821 and 'No verdict reads the duration'; the fade is the clock that changes the trail. Trigger: release the stroke and watch the line fade.
+- **sight: PRESENT.** builds/demo345/game3.js:18860 — strokeTrailEl.style.display = "block" and the canvas strokes the points, including the closing segment counted at :18946 path = [...pts, pts[0]].
+- **sound: PRESENT.** builds/demo345/game3.js:18900 — sfx.uiSound("press") when classifyStroke returns a shape; a triangle also playChord and a circle sfx.portal().
+- **touch: ABSENT.** builds/demo345/game3.js:18900 — the classified stroke calls uiSound, not impactSound. Drawing is not an impact.
+- **smell: ABSENT.** builds/demo345/game3.js:18864 — the trail is a 4px round stroke in canvas, with no scent class.
+- **taste: PARTIAL.** builds/demo345/game3.js:18941 — the closing segment is counted so a triangle turns three times. The result is a name, not a shapeRecipe silhouette in the world.
+- **time: PARTIAL.** builds/demo345/game3.js:18859 — the ghost clears when strokeTrailOpacity ages out, but :18927 stores gesture._ms and says no verdict below reads it.
 
-Work: Touch: call impactSound when the stroke closes, which row 37 says has no material yet. Smell: tint the trail from a scent class instead of the fixed rgba.
+Work still open: Touch: a classified stroke never calls impactSound. Smell: the trail has no scent class. Taste: the classifier names a shape and does not build one. Time: the stroke's duration is stored and then ignored by the verdict.
 
 ### C-054 — THE WITHE (monster)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo96. On exo: yes. Shipped: no. Cells not PRESENT: 0.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8930 — 'THE WITHE: a dark-thing body drawn out into long hanging' strands. Searched buildMonsterMesh. Trigger: a withe rises in view.
-- **sound: PRESENT.** builds/demo345/game3.js:1974 — witheFall is a descending 740 Hz sine, dispatched at game3.js:2051. monsterHurt at game3.js:1676 is the strand snap. Searched the voice table. Trigger: approach until the halo shows, or strike it.
-- **touch: PRESENT.** builds/demo345/game3.js:12847 — impactSound(materialForKind) and game3.js:303 returns M1 for withe. Searched IMPACT_KIND_MATERIAL; withe is the living default. Trigger: land a strike on a withe.
-- **smell: PRESENT.** builds/demo345/world.js:360 — 'withe: 0xcaf28d' and class S-GROWTH at world.js:417. The halo uses scentColorFor, not the older eye hex 0xb8c8a0 still in the mesh at game3.js:8305. Searched both. Trigger: walk toward a withe.
-- **taste: PRESENT.** builds/demo345/game3.js:1011 — 'withe: "hanging strands"' via shapeRecipe. Searched M6_SILHOUETTE_KEYS. Trigger: see the hanging strands.
-- **time: PRESENT.** builds/demo345/keyframes.js:40 — KF_CYCLES.withe locomotion periodMs 840, and game3.js:9542 syncWithe poses scale, lean, and strand swing from that cycle. By day nocturnalStateFor sleeps it (world.js:1123). Searched the keyframe player. Trigger: watch a withe move, or meet it by day when it sleeps.
-
-Work: No missing or partial cell.
+- **sight: PRESENT.** builds/demo345/game3.js:8930 — hanging strand meshes. Eyes at :8305 are still 0xb8c8a0 while world.js:360 withe scent is 0xcaf28d. The body itself is drawn.
+- **sound: PRESENT.** builds/demo345/game3.js:10219 — sfx.signatureVoice(m.kind, bearingDeg); :2051 routes withe to witheFall.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded). withe is not in :296, so :303 uses M1.
+- **smell: PRESENT.** builds/demo345/game3.js:10187 — emissive lerps to scentHex from scentColorFor (:10173), so the halo is 0xcaf28d even though the eyes at :8305 stay 0xb8c8a0.
+- **taste: PRESENT.** builds/demo345/game3.js:8943 — strand boxes of hanging length. M6 key :1011 is "hanging strands".
+- **time: PRESENT.** builds/demo345/game3.js:9542 — syncWithe poses locomotion or sleep and swings each strand by KF_STRAND_LAG. That is the withe's own cycle, not only sin(now/260).
 
 ### C-055 — THE BLOOM (monster)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo97. On exo: yes. Shipped: no. Cells not PRESENT: 1.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8950 — 'THE BLOOM: a dark-thing body opened into broad petal planes'. Searched buildMonsterMesh. Trigger: a bloom rises in view.
-- **sound: PRESENT.** builds/demo345/game3.js:1984 — bloomOpen plays 330/415/494, dispatched at game3.js:2052. monsterHurt at game3.js:1680 is the petal tear. Searched the voice table. Trigger: approach until the halo shows, or strike it.
-- **touch: PRESENT.** builds/demo345/game3.js:298 — 'bloom: "M1"' is explicit in IMPACT_KIND_MATERIAL, played at game3.js:12847. Searched the table and the strike. Trigger: land a strike on a bloom.
-- **smell: PRESENT.** builds/demo345/world.js:360 — 'bloom: 0xf0b8d8' and class S-SWEET at world.js:420. Halo at game3.js:10187. Searched SCENT_COLORS. Trigger: walk toward a bloom.
-- **taste: PRESENT.** builds/demo345/game3.js:1012 — 'bloom: "open petal planes"' via shapeRecipe. Searched M6_SILHOUETTE_KEYS. Trigger: see the petal ring.
-- **time: PRESENT.** builds/demo345/world.js:4984 — 'if (m.kind === "bloom") return m.phase !== 2' so it is shown two phases of three, and FIGHT_STAGE_TICKS bloom [9, 22] at world.js:1429. Searched monsterVisible; no syncBloom, the phase rule is its visibility clock. Trigger: watch a bloom across phases.
+- **sight: PRESENT.** builds/demo345/game3.js:8950 — petal planes around the throat. Eyes at :8305 are 0xf0b8d8, matching world.js:360.
+- **sound: PRESENT.** builds/demo345/game3.js:10219 — sfx.signatureVoice(m.kind, bearingDeg); :2052 routes bloom to bloomOpen.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded). :298 maps bloom to M1.
+- **smell: PRESENT.** builds/demo345/game3.js:10187 — emissive lerps to scentHex from scentColorFor (:10173). world.js:360 bloom is 0xf0b8d8.
+- **taste: PRESENT.** builds/demo345/game3.js:8961 — petal boxes rotated around the body. M6 key :1012 is "open petal planes".
+- **time: PARTIAL.** builds/demo345/game3.js:10234 — awake motion is the shared sin(now / 260) breath. The petals are posed once at build and never driven.
 
-Work: No missing or partial cell.
+Work still open: Time: the bloom has no motion law past the shared breath.
 
 ### C-056 — THE REACH (monster)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo98. On exo: yes. Shipped: no. Cells not PRESENT: 1.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8970 — 'THE REACH: a dark-thing body drawn long and low, stretched'. Searched buildMonsterMesh. Trigger: a reach rises in view.
-- **sound: PRESENT.** builds/demo345/game3.js:2006 — reachLevel plays the same 262 Hz tone twice, dispatched at game3.js:2054. monsterHurt at game3.js:1684 is the tearing rush. Searched the voice table. Trigger: approach until the halo shows, or strike it.
-- **touch: PRESENT.** builds/demo345/game3.js:12847 — impactSound(materialForKind) and game3.js:303 returns M1 for reach. Searched IMPACT_KIND_MATERIAL; reach is the living default. Trigger: land a strike on a reach.
-- **smell: PRESENT.** builds/demo345/world.js:362 — 'reach: 0xe0d0a0' and class S-STONE at world.js:415. Halo at game3.js:10187. Searched SCENT_COLORS. Trigger: walk toward a reach.
-- **taste: PRESENT.** builds/demo345/game3.js:1013 — 'reach: "long, low, level, leading end"' via shapeRecipe. Searched M6_SILHOUETTE_KEYS. Trigger: see the long low body.
-- **time: PRESENT.** builds/demo345/world.js:1430 — reach stages [7, 17] 'Level at 7, Crossed at 17', and game3.js:10234 grows the mesh with fightStage. The action list at world.js:1470 is the reused surface cycle. Searched for syncReach; the kindle pair is what changes the body. Trigger: fight a reach until the mesh grows a stage.
+- **sight: PRESENT.** builds/demo345/game3.js:8970 — long and low, body.scale.set(1.6, 0.45, 0.75), leading slabs. Eyes at :8305 are 0xe0d0a0, matching world.js:362.
+- **sound: PRESENT.** builds/demo345/game3.js:10219 — sfx.signatureVoice(m.kind, bearingDeg); :2054 routes reach to reachLevel.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded). reach is not in :296, so :303 uses M1.
+- **smell: PRESENT.** builds/demo345/game3.js:10187 — emissive lerps to scentHex from scentColorFor (:10173). world.js:362 reach is 0xe0d0a0.
+- **taste: PRESENT.** builds/demo345/game3.js:8977 — a long low body and leading slabs. M6 key :1013 is "long, low, level, leading end".
+- **time: PARTIAL.** builds/demo345/game3.js:10234 — awake motion is the shared sin(now / 260) breath. No reach-specific pace or pose clock is driven in the sync.
 
-Work: No missing or partial cell.
+Work still open: Time: the reach has no motion law past the shared breath and the shared hunt.
 
 ### C-057 — THE PALE (monster)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo99. On exo: yes. Shipped: no. Cells not PRESENT: 1.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8988 — 'THE PALE: a dark-thing body flattened and spread thin like'. Searched buildMonsterMesh. Trigger: a pale rises in view.
-- **sound: PRESENT.** builds/demo345/game3.js:1995 — paleGlare holds 1180 Hz and 1770 Hz, dispatched at game3.js:2053. monsterHurt at game3.js:1688 is the dust tear. Searched the voice table. Trigger: approach until the halo shows, or strike it.
-- **touch: PRESENT.** builds/demo345/game3.js:12847 — impactSound(materialForKind) and game3.js:303 returns M1 for pale. Searched IMPACT_KIND_MATERIAL; pale is the living default. Trigger: land a strike on a pale.
-- **smell: PRESENT.** builds/demo345/world.js:360 — 'pale: 0xd8d8c8' and class S-ROT at world.js:416. Halo at game3.js:10187. Searched SCENT_COLORS. Trigger: walk toward a pale.
-- **taste: PRESENT.** builds/demo345/game3.js:1014 — 'pale: "flat, spread, dust planes"' via shapeRecipe. Searched M6_SILHOUETTE_KEYS. Trigger: see the flat dust planes.
-- **time: PRESENT.** builds/demo345/world.js:4985 — 'if (m.kind === "pale") return m.phase !== 2' and FIGHT_STAGE_TICKS pale [6, 18] at world.js:1431. Searched monsterVisible; shown two phases of three is its visibility clock. Trigger: watch a pale across phases.
+- **sight: PRESENT.** builds/demo345/game3.js:8988 — a flattened spread body and dust-plane slabs. Eyes at :8305 are 0xd8d8c8, matching world.js:360.
+- **sound: PRESENT.** builds/demo345/game3.js:10219 — sfx.signatureVoice(m.kind, bearingDeg); :2053 routes pale to paleGlare.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded). pale is not in :296, so :303 uses M1.
+- **smell: PRESENT.** builds/demo345/game3.js:10187 — emissive lerps to scentHex from scentColorFor (:10173). world.js:360 pale is 0xd8d8c8.
+- **taste: PRESENT.** builds/demo345/game3.js:8996 — body.scale.set(1.35, 0.55, 1.1) and flat dust slabs. M6 key :1014 is "flat, spread, dust planes".
+- **time: PARTIAL.** builds/demo345/game3.js:10234 — awake motion is the shared sin(now / 260) breath. The dust slabs are not animated.
 
-Work: No missing or partial cell.
+Work still open: Time: the pale has no motion law past the shared breath.
 
 ### C-058 — THE PILLAR (monster)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo100 -> demo107. On exo: yes. Shipped: no. Cells not PRESENT: 0.
 
-- **sight: PRESENT.** builds/demo345/game3.js:9007 — 'THE PILLAR: a dark-thing body drawn tall and narrow like a' standing column, plus the long-ear face. Searched buildMonsterMesh. Trigger: a pillar rises in view.
-- **sound: PRESENT.** builds/demo345/game3.js:2042 — signatureVoice on pillar calls longearsTick, and syncLongEars at game3.js:9902 plays it again inside 6 cells on LONGEARS_TICK_CYCLE_MS. monsterHurt at game3.js:1692 is the flag crack. Searched both call sites. Trigger: approach within six cells, or strike it.
-- **touch: PRESENT.** builds/demo345/game3.js:297 — 'pillar: "M3"' and game3.js:12847 plays it on A1. Searched IMPACT_KIND_MATERIAL and the strike. Trigger: land a strike on a pillar.
-- **smell: PRESENT.** builds/demo345/world.js:361 — 'pillar: 0xc7b06f' and class S-STONE at world.js:415. The halo uses that hex; the mesh eye at game3.js:8305 still says 0xf0c860. Searched both. Trigger: walk toward a pillar.
-- **taste: PRESENT.** builds/demo345/game3.js:1015 — 'pillar: "tall, narrow, capital slab"' via shapeRecipe, plus the ear columns in the mesh. Searched M6_SILHOUETTE_KEYS. Trigger: see the column and the ears.
-- **time: PRESENT.** builds/demo345/world.js:6508 — LONGEARS_BLINK_CYCLE_MS 4700 drives longearsEyeClose, and syncLongEars at game3.js:9859 lags the ears 300 ms and 900 ms. By day it sleeps (world.js:1125). cuteMotion returns immediately for pillar at game3.js:9510. Searched the long-ear sync. Trigger: watch the eyes blink and the ears lag, or meet it by day.
-
-Work: No missing or partial cell.
+- **sight: PRESENT.** builds/demo345/game3.js:9007 — a tall narrow column, capital slab, and plinth. Eyes at :8305 are still 0xf0c860 while world.js:361 pillar scent is 0xc7b06f.
+- **sound: PRESENT.** builds/demo345/game3.js:10219 — sfx.signatureVoice(m.kind, bearingDeg); :2042 routes pillar to longearsTick.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded). :297 maps pillar to M3.
+- **smell: PRESENT.** builds/demo345/game3.js:10187 — emissive lerps to scentHex from scentColorFor (:10173), so the halo is 0xc7b06f even though the eyes at :8305 stay 0xf0c860.
+- **taste: PRESENT.** builds/demo345/game3.js:9016 — body.scale.set(0.8, 1.45, 0.8) plus a capital slab. M6 key :1015 is "tall, narrow, capital slab".
+- **time: PRESENT.** builds/demo345/game3.js:10311 — syncLongEars runs for kind pillar. world.js:6484 the ears lag 0.3 s and 0.9 s, and :6534 the body is still, then one ceiling stride.
 
 ### C-059 — F-GAME-85 + F-GAME-86 (water/sand voice cues)
 
-Present 2 of 6. Shipped: no. Missing: touch, smell, taste, time.
+Tree demo104 -> demo107. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:11619 — 'toast(BEAT_LINES["BEAT-wash"], 4000)' and sandMeltCue at game3.js:3745 toasts BEAT-sandmelt. The lines are 'wash your hands!' and 'whoa! you made sand melt!' at game3.js:3531. Searched both cues. Trigger: step into Delta Wood's river, or shape sandstone.
-- **sound: PRESENT.** builds/demo345/game3.js:11618 — 'playBeat("BEAT-wash")' and game3.js:3744 'playBeat("BEAT-sandmelt")', and playBeat calls narration.play. Searched both fire sites. Trigger: enter the river, or shape or break sandstone.
-- **touch: PARTIAL.** builds/demo345/game3.js:11617 — the water entry calls m4Touch(66) which is impact A5 on M9, but sandMeltCue at game3.js:3741 only plays the beat and the toast. Searched sandMeltCue for impactSound; none. Trigger: step into the river (sand shaping does not contact-sound the cue).
-- **smell: ABSENT.** builds/demo345/game3.js:11619 — the cue is a toast of text. Searched the wash and sand cue sites for scentUiAccent; the S-WATER class on the river is a different water feature, not this cue's accent. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:3531 — the cues are spoken lines. Searched shapeRecipe for wash or sandmelt; none. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/game3.js:11622 — washCueEnter starts a wade clock that re-fires m4Touch while you stay in the river, but the toast's 4000 ms is only a toast duration, and the sand cue is a session cap (world.js:2548 SAND_MELT_CUE_CAP 2) with no decay of the cue itself. Searched both. Trigger: stay in the river after the first line.
+- **sight: PRESENT.** builds/demo345/game3.js:11619 — toast(BEAT_LINES["BEAT-wash"]) on river entry, and :3745 toast(BEAT_LINES["BEAT-sandmelt"]) when sand is shaped. Both cues show a line.
+- **sound: PRESENT.** builds/demo345/game3.js:11618 — playBeat("BEAT-wash") on the entry edge, and :3744 playBeat("BEAT-sandmelt") under the same cap. Both named cues speak.
+- **touch: PARTIAL.** builds/demo345/game3.js:11617 — m4Touch(66) on river entry plays an impact. sandMeltCue :3741 only plays the beat and a toast; it never calls impactSound.
+- **smell: ABSENT.** builds/demo345/game3.js:11616 — the water cue is a beat and a toast. The sand cue is the same. Neither sets a scent class on a halo, emissive, or accent.
+- **taste: ABSENT.** builds/demo345/game3.js:3741 — sandMeltCue does not build a mesh. The river latch does not either.
+- **time: PARTIAL.** builds/demo345/game3.js:11625 — washCueWade keeps pulsing while you stand in the channel. sandMeltCue fires and stops; its 4000 ms toast is not a mechanism.
 
-Work: Touch: call impactSound from sandMeltCue the way the river entry calls m4Touch(66). Smell: underline the cue toast with scentUiAccent of S-WATER or the sand block class. Taste: give the cue a shapeRecipe mark. Time: decay or repeat the sand cue on its own clock, not only a session count and a toast timeout.
+Work still open: Touch: the sand cue never impacts; only the river entry does. Smell: neither cue wears a scent class. Taste: neither cue builds a shape. Time: the sand cue has no duration of its own.
 
 ### C-060 — F-GAME-83 (attack animation 0.5x)
 
-Present 5 of 6. Shipped: no. Missing: smell.
+Tree demo104 -> demo107. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:6899 — inner.scale.setScalar(0.55 * ATTACK_ANIM_SCALE). The arc uses the same factor at game3.js:20265 — swoosh.scale.setScalar(sc * ATTACK_ANIM_SCALE * (0.8 + state.swingT * 0.5)). ATTACK_ANIM_SCALE is 0.5 at game3.js:6563. Trigger: Strike (click or the strike key) calls tryStrike, which calls showSwing; the frame loop sweeps the sword or the arc..
-- **sound: PRESENT.** builds/demo345/game3.js:13055 — sfx.noise({ peak: 0.08, decay: 0.08, freq: 2000 }); // the swing itself. showSwing at game3.js:12294 records the swing as this row's sound site and does not play a second voice. Trigger: The same strike that starts the half-size swing..
-- **touch: PRESENT.** builds/demo345/game3.js:12821 — m4Touch(55, c); m4Touch(45, c). Row 45 at game3.js:373 is the half-size swing, action A1, force 0.5, played through impactSound on a landed blow (game3.js:13098). Trigger: The swing's blow lands on a monster..
-- **smell: ABSENT.** builds/demo345/game3.js:6884 — color: 0x9fe8ff on the swoosh. Sword parts at game3.js:10895–10906 are 0xdfe9ff, 0xffffff, 0xffd23f, 0x3a2a18. Searched SCENT_COLORS and SCENT_CLASSES; none of those hexes is a class colour, and nothing writes a halo on the swing. Trigger: no player trigger.
-- **taste: PRESENT.** builds/demo345/game3.js:10895 — "const blade = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.8, 0.17), glow(0xdfe9ff));". blade BoxGeometry, cone tip, guard, grip in buildSwordInto. shapeRecipe("sword") at game3.js:944 is primitive blade-guard-grip. The bare swing is a RingGeometry wedge at game3.js:6882. Trigger: The sword shows for the swing when the hand holds it; otherwise the wedge shows..
-- **time: PRESENT.** builds/demo345/game3.js:20251 — state.swingT = Math.min(1, state.swingT + dt / 0.26). Over that sweep the sword rotations and the arc opacity and scale change (game3.js:20255–20265). Trigger: The swing clock runs for 0.26 s after the strike..
+- **sight: PRESENT.** builds/demo345/game3.js:6899 — inner.scale.setScalar(0.55 * ATTACK_ANIM_SCALE), and :6563 ATTACK_ANIM_SCALE = 0.5, so the held sword draws at half the old size.
+- **sound: ABSENT.** builds/demo345/game3.js:6563 — ATTACK_ANIM_SCALE only multiplies a mesh. The scale itself plays no tone.
+- **touch: ABSENT.** builds/demo345/game3.js:6899 — the scale is a mesh write. It does not call impactSound.
+- **smell: ABSENT.** builds/demo345/game3.js:6563 — the half-size factor sets no scent hex.
+- **taste: PARTIAL.** builds/demo345/game3.js:6899 — the sword mesh is scaled to half, a size change of an existing swing, not a shapeRecipe silhouette.
+- **time: ABSENT.** builds/demo345/game3.js:6563 — the constant is a size, not a duration. The swing's clock is not what this item changes.
 
-Work: Smell: set the swoosh and buildSwordInto glow emissive from a SCENT_CLASSES hex in initThree, not the fixed 0x9fe8ff.
+Work still open: Sound: the half-size sword is silent. Touch: the scale is not an impact. Smell: the scale has no scent class. Taste: it only shrinks the existing swing. Time: it does not change how long the swing lasts.
 
 ### C-061 — F-GAME-87 (Joy procedural hum)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo106 -> demo111. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:11139 — tellRecipe("joyhum", (humEpisodeActive && !humSilenced) ? "sounding" : "silent"), then the ring tilts and Joy shifts by q5Sway (game3.js:11142–11144). Trigger: Joy hums after the fox acts; the sway follows that episode..
-- **sound: PRESENT.** builds/demo345/game3.js:1626 — humTone is a sine-led, lowpassed voice. humTick plays it at game3.js:3641 — sfx.humTone(humNoteHz(humNoteStep++), { peak: 0.06, decay: ... }). Trigger: Moving or acting calls humNoteFoxAction; humTick then sounds the next note..
-- **touch: ABSENT.** builds/demo345/game3.js:501 — F-GAME-87 Joy hum cue seam is null: the hum and its dance cue are Joy's own sounding; nothing the fox touches. Searched m4Touch and impactSound for a hum contact; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:11131 — "u.core.material.color.setHex(speaking ? 0xffffff : 0xfff3c4)". core colour 0xfff3c4 and ring 0x00d9ff. Searched SCENT_KIND_CLASS and scentClassFor for joy; Joy is not a class, and the sway does not write a class hex. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:962 — shapeRecipe case "joy" is octahedron-torus, Joy's body, not a hum silhouette. Searched shapeRecipe for a hum class; the hum only tilts the existing ring (game3.js:11143). Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:8497 — humPhraseStep stays active while nowMs - last <= settleMs and returns spacingMs and noteLengthMs. humTick waits on humNextNoteAt (game3.js:3636). Trigger: Notes follow the fox's action spacing until the settle window closes..
+- **sight: PRESENT.** builds/demo345/game3.js:3633 — playBeat("BEAT-dance") and a dance toast when the hum episode has gone on long enough to cue it.
+- **sound: PRESENT.** builds/demo345/game3.js:3641 — sfx.humTone(humNoteHz(...), { decay }) and :1626 humTone is a sine plus a triangle through a lowpass.
+- **touch: ABSENT.** builds/demo345/game3.js:501 — the hum row says nothing the fox touches; humTone is not impactSound.
+- **smell: ABSENT.** builds/demo345/game3.js:1626 — humTone sets frequency and a lowpass. No scent class is applied.
+- **taste: ABSENT.** builds/demo345/game3.js:3641 — the hum writes notes, not a mesh. No shapeRecipe is involved.
+- **time: PRESENT.** builds/demo345/game3.js:3643 — humNextNoteAt = now + sched.spacingMs, and humTone's gain decays over the note. The notes are a real sequence, not a toast timer.
 
-Work: Touch: there is no contact surface to hang impactSound on; the hum is not a thing the fox strikes. Smell: no class hex belongs on Joy's ring. Taste: the hum has no shape of its own.
+Work still open: Touch: the hum is not a contact. Smell: the hum has no scent class. Taste: the hum builds no shape.
 
 ### C-062 — Quest Givers S1 — system + Seren (F-GAME-84)
 
-Present 3 of 6. Shipped: no. Missing: sight, smell, time.
+Tree demo112 -> demo114. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PARTIAL.** builds/demo345/questgivers.js:35 — Seren is a giver at Nova. builds/demo345/game3.js:5450 — buildGiverMesh stands a giver. builds/demo345/game3.js:15604 — updateObjective lets qgObjectiveChoice(...) === "giver" replace the guide line with no guide-step guard. Played: the first world frame read Objective: listen to Joy (shots/04-world-first.png) and Joy's panel still said Wake up, Fox. Within the first minute the objective became Emi — keep the crossing, 0 of 5 met, and it stayed there (shots/07-after-chord.png, shots/13-end.png) while her panel still said Wake up. The giver mesh is in the build. The wake line does not hold. Trigger: begin a fresh profile and read the objective for the first minute.
-- **sound: PRESENT.** builds/demo345/game3.js:5666 — sfx.giverVoice(giver.id, "offer"). Seren's recipe is two rising blips (game3.js:701, giver seren, texture clear). Trigger: The approach edge that offers the quest..
-- **touch: PRESENT.** builds/demo345/game3.js:5667 — m4Touch(47, {}) beside the offer voice, and again on complete (game3.js:5679). Row 47 (game3.js:395) is Seren, action A7, crystal, through impactSound. Trigger: The same approach that offers or completes the quest..
-- **smell: ABSENT.** builds/demo345/game3.js:5337 — "const col = new THREE.Color(pal.accent).lerp(new THREE.Color(pal.accent2), mix);". the giver mesh colour is paletteFor accent lerped toward accent2. Searched scentClassFor for seren and giver; no class. Realm palette is not smell. Trigger: no player trigger.
-- **taste: PRESENT.** builds/demo345/game3.js:5349 — shapeRecipe("collect", entry.id) scales the body and adds one appendage (hat-brim, ear-columns, or shoulder-studs). buildGiverMesh passes id giver-seren into that construction. Trigger: Seren is on screen when you are in her realm..
-- **time: ABSENT.** builds/demo345/game3.js:5470 — "mesh.rotation.y = Math.atan2(state.pos.x - (giver.bx + 0.5), state.pos.z - (giver.bz + 0.5)) - Math.PI / 2;". the giver mesh only yaws to face the fox each sync. Searched giverTick and questgivers.js for a cycle, decay, or animation clock of the quest; progress is a counter, not a clock. Trigger: no player trigger.
+- **sight: PARTIAL.** builds/demo345/game3.js:5450 — buildGiverMesh places a figure, and :15604 updateObjective writes giverObjectiveText whenever qgObjectiveChoice is "giver". questgivers.js:827 returns "giver" for any active quest and never keeps Joy's wake line. Play: First world frame objective was "Objective: listen to Joy" and Joy's card said "Wake up, Fox!". After the walk, shots/03-after-move-jump.png and #objective read "Objective: Emi — keep the crossing, meet newcomers and old friends: 0 of 5 met" while the Joy card still said "Wake up, Fox!" and the button still said "And then?". state.guideId read back null from this probe, so the id string is not claimed; the two texts on one frame are.
+- **sound: PRESENT.** builds/demo345/game3.js:5666 — sfx.giverVoice(giver.id, "offer") at the approach edge, and :5627 giverVoice complete. :701 giverVoiceRecipe names the giver and the phase.
+- **touch: PRESENT.** builds/demo345/game3.js:5667 — m4Touch(47) beside the offer voice, and m4Touch calls impactSound at :552.
+- **smell: ABSENT.** builds/demo345/game3.js:5455 — buildGiverMesh calls buildCollectMesh, which :5337 colors the figure from palette accent, not a scent class.
+- **taste: PRESENT.** builds/demo345/game3.js:5349 — shapeRecipe("collect", entry.id) sets proportions and an appendage, and :5346 says givers ride this same construction via buildGiverMesh.
+- **time: ABSENT.** builds/demo345/game3.js:5655 — qgEdgeStep fires once on approach. The giver has no decay, tick, or locomotion of their own.
 
-Work: Sight: in updateObjective (game3.js:15604) do not let a giver line replace the guide while the guide step is still wake. Played, that replacement happens with Joy's wake panel still up. Smell: the giver mesh emissive in buildCollectMesh would have to take a class hex, not paletteFor. Time: the quest needs its own countdown or cycle in giverTick; facing the fox is not one.
+Work still open: Sight: updateObjective lets a giver line replace Joy while the guide is still on wake. Smell: the giver figure uses the realm palette, not a scent class. Time: the offer is an edge with no clock.
 
 ### C-063 — THE MESA (monster)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo116 -> demo124. On exo: yes. Shipped: no. Cells not PRESENT: 0.
 
-- **sight: PRESENT.** builds/demo345/game3.js:9108 — "// THE MESA: a dark-thing body drawn low, wide and flat-topped". a low wide body and gold-sandstone cap slabs. The intro card names THE PRINCE on this kind (game3.js:9335). The stag head is built on the same mesh (game3.js:9135). Trigger: A mesa rises on Logos Prime and becomes visible as you approach..
-- **sound: PRESENT.** builds/demo345/game3.js:2043 — signatureVoice for mesa calls princeBranchSnap. The hurt voice is its own crack at game3.js:1696 — a thin sandstone cap cracking. Trigger: Scent reveal fires the snap once; a landed strike fires the crack..
-- **touch: PRESENT.** builds/demo345/game3.js:13098 — sfx.impactSound(materialForKind(best.kind), "A1", swingLanded). mesa maps to M3 (game3.js:297). Trigger: A strike lands on the mesa..
-- **smell: PRESENT.** builds/demo345/world.js:361 — mesa: 0xd9a441, class S-STONE (world.js:415). The eye emissive is that hex (game3.js:8305) and the halo lerps materials toward scentColorFor (game3.js:10173–10187). Trigger: Approach near enough for the halo; the eyes wear the colour at rest..
-- **taste: PRESENT.** builds/demo345/game3.js:1016 — silhouette key "low, wide, flat-topped cap". The mesh sets body.scale to 1.5, 0.6, 1.3 and stacks the cap slabs (game3.js:9116–9123). Trigger: The mesa is on screen..
-- **time: PRESENT.** builds/demo345/world.js:1433 — "mesa: [8, 18], // THE MESA: Stepped at 8, Tabled at 18 — no new tick value: the terrace first tick of bracehol…". mesa kindles at ticks 8 and 18, and the mesh scale grows with fightStage (game3.js:10234). syncPrince turns the head every frame (game3.js:10312). Trigger: The fight clock kindles him; the head keeps turning while he is shown..
-
-Work: None.
+- **sight: PRESENT.** builds/demo345/game3.js:9108 — a low wide body and a sandstone cap. Eyes at :8305 are 0xd9a441, matching world.js:361.
+- **sound: PRESENT.** builds/demo345/game3.js:10219 — sfx.signatureVoice(m.kind, bearingDeg); :2043 routes mesa to princeBranchSnap.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded). :297 maps mesa to M3.
+- **smell: PRESENT.** builds/demo345/game3.js:10187 — emissive lerps to scentHex from scentColorFor (:10173). world.js:361 mesa is 0xd9a441.
+- **taste: PRESENT.** builds/demo345/game3.js:9116 — body.scale.set(1.5, 0.6, 1.3) and a flat cap. M6 key :1016 is "low, wide, flat-topped cap".
+- **time: PRESENT.** builds/demo345/game3.js:10312 — syncPrince(m, mesh, now, dt), and :9128 the head turns at 12 degrees/s. That is the mesa's own motion, not only the shared breath.
 
 ### C-064 — F-GAME-88 D1 (dopamine loop readout)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo115 -> demo124. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:15994 — if (scoreFloatD1) coinFloater(scoreFloatD1). scoreFloaterText returns "+N" when the score rises (game3.js:15857), and the score line updates at game3.js:15998. Trigger: Any scoring inscription that raises totalScore..
-- **sound: PARTIAL.** builds/demo345/game3.js:15995 — sfx.uiSound("press") on the floater. That is the shared UI press tick, not a score voice. Searched for a score-only tone; this is the only call. Trigger: The same score rise that shows +N..
-- **touch: PARTIAL.** builds/demo345/game3.js:15996 — m4Touch(49, {}) on the floater rise. Row 49 (game3.js:390) names that rise, but the player never contacts the floater; the impact fires with the number. Trigger: The score rises; there is no hand on the floater..
-- **smell: ABSENT.** builds/demo345/game3.js:15994 — coinFloater(scoreFloatD1) passes no scent class, so the underline at game3.js:15839 is skipped. Searched the score path for scentUiAccent; it is not called. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:15857 — "return now > prev ? `+${now - prev}` : null;". the readout is the text "+N". Searched shapeRecipe for a score or floater class; none. A text label is not taste. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:15842 — setTimeout(() => el.remove(), 2100) removes the floater. That is a generic toast duration, not a cycle of the score. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:15994 — coinFloater(scoreFloatD1) when the score rises, and :15834 the floater's text is the gain.
+- **sound: PRESENT.** builds/demo345/game3.js:15995 — sfx.uiSound("press") only when a score floater is shown.
+- **touch: PRESENT.** builds/demo345/game3.js:15996 — m4Touch(49) on the same floater, and m4Touch :552 calls impactSound.
+- **smell: ABSENT.** builds/demo345/game3.js:15994 — coinFloater(scoreFloatD1) passes no scent class, so :15839 leaves the underline unset.
+- **taste: ABSENT.** builds/demo345/game3.js:15834 — the floater is a text div. No shapeRecipe builds it.
+- **time: ABSENT.** builds/demo345/game3.js:15842 — setTimeout removes the floater after 2100 ms. That is a toast timer, not the item's own decay.
 
-Work: Sound: give the floater its own tone in syncHud instead of uiSound("press"). Touch: impactSound has to come from a contact with the readout, not from the number appearing. Smell: pass a class into coinFloater so the underline uses scentUiAccent. Taste: the +N text needs a shape, which this readout does not have. Time: a 2100 ms removal is not a mechanism; the floater would need its own rise or decay clock.
+Work still open: Smell: the score floater is called with no scent class. Taste: the floater is text, not a shape. Time: the 2100 ms removal is a toast timer.
 
 ### C-065 — F-GAME-77 XS-1 (ExoSand warm sand + melt)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo117 -> demo124. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:6510 — tile(TILE.SAND, "#e6c87c", ...) so sandstone reads as sand. Warmth multiplies vertex colour toward THERMAL_HEAT_TINT (world.js:2642) inside tintChunkGroup (game3.js:4025). Trigger: Stand on sand; the field warms the cells under you and the tint shows it..
-- **sound: PRESENT.** builds/demo345/game3.js:3905 — sfx.warmBreath({}) on the field's firstWarm edge, with the warm-sand beat and toast (game3.js:3906–3907). Trigger: The first time sand under you leaves cold..
-- **touch: ABSENT.** builds/demo345/game3.js:415 — ExoSand presence has seam null: sand reads only in the tint pass. Searched stepThermal and tintChunkGroup for impactSound; the warm step does not play one. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/world.js:2642 — THERMAL_HEAT_TINT is an amber vertex multiplier on the terrain. Searched the warm path for emissive, halo, or a UI accent from SCENT_CLASSES; the tint is terrain colour, which is not smell. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:6542 — "[BLOCK.SANDSTONE]: [TILE.SAND, TILE.SAND, TILE.SAND],". sandstone is still a block cube on the SAND tile. Searched shapeRecipe for sand or warm; no class. A cube is not taste. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:3896 — "if (now - xsThermalAt < 120) return;". stepThermal then calls thermalTick, which warms nearby sand and cools what you left (game3.js:3901). Trigger: Stay on sand or walk off it; the field steps every 120 ms..
+- **sight: PARTIAL.** builds/demo345/game3.js:3909 — applyThermalTint rewrites warm chunk colors, and :3906 toasts BEAT-warmsand. world.js:2570 THERMAL_MELT_AT is 1.5 and the ambient cap is 1, so no cell melts. Play: First world frame #comms: "The sand is warming under your paws, Fox — this ground notices you." shots/02-world-after-begin.png.
+- **sound: PARTIAL.** builds/demo345/game3.js:3904 — sfx.warmBreath({}) on the first warm edge, then playBeat("BEAT-warmsand"). Melt never starts, so meltVoice does not play for this slice.
+- **touch: ABSENT.** builds/demo345/world.js:2562 — XS-1 says no verb exists and no geometry changes. warmBreath is not impactSound.
+- **smell: ABSENT.** builds/demo345/world.js:2623 — warmth multiplies standing vertex colours of the ground. That is terrain, not a scent hex on a halo, emissive, or UI accent.
+- **taste: ABSENT.** builds/demo345/world.js:2562 — "no geometry changes here". Warmth does not build a silhouette.
+- **time: PARTIAL.** builds/demo345/world.js:2567 — THERMAL_WARM_PER_TICK 0.25 and THERMAL_COOL_PER_TICK 0.05. The melt half never runs, because the cap sits under THERMAL_MELT_AT.
 
-Work: Touch: a paw-on-warm-sand edge would have to call impactSound; the tint pass has no such edge. Smell: the heat tint would have to ride emissive or a UI accent, not terrain vertex colour. Taste: warm sand would need its own silhouette; the block stays a cube.
+Work still open: Sight: warmth tints the sand, but the melt state this item names is never reached. Sound: only the warm breath plays; there is no melt voice. Touch: warming is not an impact. Smell: the tint is terrain colour. Taste: the sand is not reshaped. Time: only warm and cool tick; melt has no clock here.
 
 ### C-066 — F-GAME-90 slice 1 (THE WHISTLER)
 
-Present 5 of 6. Shipped: no. Missing: sound.
+Tree demo119 -> demo126. On exo: yes. Shipped: no. Cells not PRESENT: 0.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8676 — the flicker is rebuilt as his own figure: round head, button shorts, knuckled hands, grin, tail chain. The intro card names THE WHISTLER (game3.js:9325). Trigger: A flicker becomes visible; the mesh is this body..
-- **sound: PARTIAL.** builds/demo345/game3.js:1734 — whistlerWhistle plays the tune. A glimpse calls it at game3.js:10094 only when the call is not silent. world.js:1122 sets nightOnlyCall, and world.js:1157 returns silent by day (c in {0,1}), so a day glimpse plays nothing. Trigger: A glimpse, and only when his call is not the day silence..
-- **touch: PRESENT.** builds/demo345/game3.js:13098 — impactSound(materialForKind(best.kind), "A1", ...). flicker is not in the kind table, so materialForKind returns M1 (game3.js:300–303). Trigger: A strike lands on him..
-- **smell: PRESENT.** builds/demo345/world.js:362 — flicker: 0xe8ffff, class S-COLD (world.js:418). The halo lerps his materials toward that hex (game3.js:10173–10187). His whistle is exempt from the class pad (game3.js:9616). Trigger: Approach; the halo uses his scent colour. The pad does not play for him..
-- **taste: PRESENT.** builds/demo345/game3.js:1007 — silhouette "round ears, jointed hands, tail chain", and the mesh is built from those parts (game3.js:8765, 8746, 8836). Trigger: He is on screen..
-- **time: PRESENT.** builds/demo345/game3.js:9672 — whistlerBlinkState closes the eyes on a split cycle, and the tail lags WHISTLER_TAIL_LAG_MS (game3.js:9668). The 4 s stop is an intentional removal: world.js:6125 — Stillness is struck, and WHISTLER_STILL_MAX_TICKS is 1 (world.js:6129). That removal is not a channel. Trigger: While he is in view the blink and the tail keep their clocks; he no longer holds a long stop..
-
-Work: Sound: whistlerWhistle has to play on a day glimpse as well, or nocturnalStateFor must not return silent for him at c in {0,1}.
+- **sight: PRESENT.** builds/demo345/game3.js:8676 — the flicker body is the whistler: round ears, knuckled hands, a tail chain; :9652 syncWhistler blinks, grins, and lags the tail. There is no second body.
+- **sound: PRESENT.** builds/demo345/game3.js:10219 — sfx.signatureVoice routes flicker to whistlerWhistle at :2055, and a glimpse at :10094 calls sfx.whistlerWhistle. world.js:1122 nightOnlyCall makes the day call silent; the whistle still plays when the call is not silent.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded) on the flicker body. :303 resolves M1.
+- **smell: PRESENT.** builds/demo345/game3.js:10175 — the whistler halo thickness comes from whistlerHaloAt, and :10187 still lerps emissive to scentColorFor, world.js:362 flicker 0xe8ffff.
+- **taste: PRESENT.** builds/demo345/game3.js:8678 — round head, jointed hands, tail chain, the M6 flicker key at :1007. The whistler slice wears that silhouette; it is not a second mesh.
+- **time: PRESENT.** builds/demo345/game3.js:9570 — whistlerKeepingTick ages him by dt, and :9660 the gesture clock advances only while he moves. world.js:4148 the burst and prowl share one tick clock.
 
 ### C-067 — XS-2 (F-GAME-78 THE MELT + F-GAME-89 THE SAND SKILL)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo118 -> demo126. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/game3.js:4023 — a melt-state face takes thermalMeltMultiplier instead of the warm tint. A successful press pops "the sand melts — and flows" (game3.js:12607) and remeshes the changed columns (game3.js:12581). Trigger: Hold Sand Power and press the melt key on sand that can flow..
-- **sound: PRESENT.** builds/demo345/game3.js:12604 — sfx.meltVoice({ cells, deltaSum, cap }). The first charge also plays BEAT-sandskill (game3.js:12538). Trigger: The melt press, after flux is spent and cells change. The teaching beat plays on the first charge..
-- **touch: ABSENT.** builds/demo345/game3.js:12603 — the melt press now sounds only through meltVoice; the comment records that the impactSound call at this site was removed. Searched trySandMelt for impactSound; it is gone. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:4016 — "// EE 2214 (XS-3): a melt-state face takes the melt multiplier". the melt look is a vertex multiplier on the terrain, weighted by the heat tint. Searched trySandMelt and the melt branch for emissive, halo, or scentUiAccent; none. Trigger: no player trigger.
-- **taste: PARTIAL.** builds/demo345/game3.js:12578 — "state.pos.x, state.pos.z, meltCols, MELT_FLOW_FIRST);". applyMelt changes column height and the chunk remeshes. The result is still voxel cubes. Searched shapeRecipe for melt; no class. Trigger: The melt press, when cells change..
-- **time: PRESENT.** builds/demo345/game3.js:3769 — stepMeltFlow runs inside the 120 ms thermal step and applyMelt takes meltFlowTick's due count, so the rest of the depth arrives over later ticks (game3.js:12576). Trigger: After the press, stay while the flow ticks; death, transit, or a realm change cancels it..
+- **sight: PRESENT.** builds/demo345/world.js:2648 — a melt cell wears a sheen, MELT_SHEEN_FACTOR at :2666, and :16262 the skill text says the sand slumps, flows, and pools. Both the melt and the skill are that look.
+- **sound: PRESENT.** builds/demo345/game3.js:607 — meltRecipe("melt") builds the sand voice, and :1616 meltVoice plays it. The sand skill is the verb that starts that stage.
+- **touch: PRESENT.** builds/demo345/game3.js:617 — the melt and warm stages speak through M6 and M5 material bodies inside meltRecipe, played by meltVoice. That is the sand's impact grammar.
+- **smell: ABSENT.** builds/demo345/world.js:2648 — the melt sheen multiplies terrain vertex colour by the heat tint. It is not a scent class on a halo, emissive, or UI accent.
+- **taste: PARTIAL.** builds/demo345/game3.js:16262 — the sand "slumps, flows downhill and pools", a ground deformation. No shapeRecipe names a melt silhouette.
+- **time: PRESENT.** builds/demo345/game3.js:3769 — stepMeltFlow calls meltFlowTick on the 120 ms thermal tick, and the comment says the flow is cancelled by death, transit, or a realm change. The skill and the melt share that clock.
 
-Work: Touch: trySandMelt would need its impactSound call back beside meltVoice; the voice alone is sound, not touch. Smell: the melt sheen would have to be emissive or a UI accent, not a terrain multiplier. Taste: the flowed ground would need a silhouette of its own; lowered cubes are not one.
+Work still open: Smell: the melt sheen is terrain colour, not a scent class. Taste: the pool deforms the ground and is not a built silhouette.
 
 ### C-068 — THE MOSS (monster)
 
-Present 5 of 6. Shipped: no. Missing: time.
+Tree demo127 -> demo131. On exo: yes. Shipped: no. Cells not PRESENT: 1.
 
-- **sight: PRESENT.** builds/demo345/game3.js:9191 — "// THE MOSS: a dark-thing body drawn low and wide like a mat". a low wide body and a cap of green moss slabs. The intro card names THE MOSS (game3.js:9336). Trigger: A moss rises on the Elven Path and becomes visible..
-- **sound: PRESENT.** builds/demo345/game3.js:1914 — "mossCreak() {". mossCreak is a low growth-creak. signatureVoice calls it for moss (game3.js:2046). The hurt voice is the mat-tear at game3.js:1700. Trigger: Scent reveal fires the creak once; a landed strike fires the tear..
-- **touch: PRESENT.** builds/demo345/game3.js:13098 — impactSound(materialForKind(...), "A1", ...). moss maps to M6 (game3.js:298). Trigger: A strike lands on the moss..
-- **smell: PRESENT.** builds/demo345/world.js:361 — moss: 0x7fae5a, class S-GROWTH (world.js:417). The eye emissive is that hex (game3.js:8305) and the halo lerps toward it (game3.js:10187). Trigger: Approach; the eyes and the halo wear the class colour..
-- **taste: PRESENT.** builds/demo345/game3.js:1017 — silhouette "low mat of slabs". The mesh scales the body to 1.15, 0.5, 1.15 and places four slabs (game3.js:9199–9207). Trigger: The moss is on screen..
-- **time: PARTIAL.** builds/demo345/world.js:1434 — "moss: [9, 20], // THE MOSS: Spreading at 9, Smothering at 20 — no new tick value: the bloom's lush-slow first…". moss kindles at ticks 9 and 20, and the shared fightStage scale applies (game3.js:10234). Searched syncMonsterMeshes for syncMoss; there is no moss clock. The sin(now/260) breath on that same line is the shared bob. Trigger: The fight clock kindles him; nothing else of the moss changes on its own timer..
+- **sight: PRESENT.** builds/demo345/game3.js:9191 — a low mat and moss-slab cap. Eyes at :8305 are 0x7fae5a, matching world.js:361.
+- **sound: PRESENT.** builds/demo345/game3.js:10219 — sfx.signatureVoice(m.kind, bearingDeg); :2046 routes moss to mossCreak (:1918).
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind(m.kind), "A1", swingLanded). :298 maps moss to M6.
+- **smell: PRESENT.** builds/demo345/game3.js:10187 — emissive lerps to scentHex from scentColorFor (:10173). world.js:361 moss is 0x7fae5a.
+- **taste: PRESENT.** builds/demo345/game3.js:9199 — body.scale.set(1.15, 0.5, 1.15) and a broken cap of slabs. M6 key :1017 is "low mat of slabs".
+- **time: PARTIAL.** builds/demo345/game3.js:10234 — awake motion is the shared sin(now / 260) breath. The moss slabs are not driven, and moss has no pace branch.
 
-Work: Time: a moss-only cycle in its own sync, the way syncWhistler owns the blink. Shared stage scale and the shared bob do not count.
+Work still open: Time: the moss has no motion law past the shared breath and the shared hunt.
 
 ### C-069 — ExoSand PRESENCE FIX (F-GAME-77/78)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo127 -> demo131. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:6267 — SAND: 20, warm sand wears its own face, not ash's. world.js:2629 — the accent lean alone was a null hue in Nova, so THERMAL_HEAT_TINT (world.js:2642) blends a hue shift in every realm. The melt press refuses before spending when the ground will not flow (game3.js:12558). Trigger: Look at sandstone, and at sand that has warmed, including from the side..
-- **sound: ABSENT.** builds/demo345/game3.js:6267 — "SAND: 20, // EE 1609: warm sand wears its own face — not ash's". the fix is a tile and a tint. Searched those sites and the pre-spend refusal (game3.js:12563) for a new voice; the refusal uses warmBreath, which is the melt voice, and the tile is silent. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:415 — "104: { fam: 'M4-F2', feature: 'Graphics #4 ExoSand presence', seam: null, why: 'no sand-contact edge event at…". the presence row's seam is null. Searched the EE 1609 tile and tint for impactSound; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/world.js:2642 — "export const THERMAL_HEAT_TINT = [1, 0.6, 0.26]; // the universal heat tint (amber register)". the heat tint is a terrain vertex multiplier. Searched it for emissive, halo, or a class UI accent; terrain colour is not smell. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:6510 — "tile(TILE.SAND, '#e6c87c', ['#d9b25f', '#f2dc9a', '#c9a44a'], 46, 3);". the sand face is a speckled tile on the same cube. Searched shapeRecipe for a presence or sand silhouette; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/world.js:2642 — "export const THERMAL_HEAT_TINT = [1, 0.6, 0.26]; // the universal heat tint (amber register)". the tint is a static function of warmth. Searched the presence fix for its own cycle; the 120 ms step belongs to stepThermal, not to this hue correction. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/world.js:2634 — the warm tint now blends toward THERMAL_HEAT_TINT [1, 0.6, 0.26] so warmth differs in hue, not only brightness, and applyThermalTint paints it.
+- **sound: ABSENT.** builds/demo345/world.js:2629 — the fix is a colour formula. It does not play a tone.
+- **touch: ABSENT.** builds/demo345/world.js:2623 — thermalWarmMultiplier only changes vertex colour. No impactSound is added.
+- **smell: ABSENT.** builds/demo345/world.js:2626 — the formula multiplies the ground's standing vertex colours. That is terrain, not a scent class on a halo or accent.
+- **taste: ABSENT.** builds/demo345/world.js:2626 — the fix never remeshes. No silhouette is built.
+- **time: ABSENT.** builds/demo345/world.js:2642 — THERMAL_HEAT_LEAN is a constant blend. The warm and cool ticks belong to XS-1, not to this colour correction.
 
-Work: Sound: the hue correction in thermalWarmMultiplier would need its own voice when the tint first reads as heat. Touch: a contact at the warm face would need impactSound. Smell: the heat hue would have to ride emissive or a UI accent. Taste: the sand face would need a silhouette, not a recolored cube. Time: the fix would need its own clock; warmth's 120 ms step is the thermal field's.
+Work still open: Sound: the hue fix is silent. Touch: it does not impact. Smell: the new hue is still terrain colour. Taste: it does not build a shape. Time: the formula has no clock of its own.
 
 ### C-070 — F-GAME-45 FIX (your account on the board)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo129 -> demo131. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:16360 — the account section always renders. renderIdentity writes "Your account" and, when issued, the name, id, number, arrival epoch, and home (game3.js:16367–16372). A free player still sees the free-tier lines (game3.js:16376). Trigger: Open the board; the identity section is the account..
-- **sound: PARTIAL.** builds/demo345/game3.js:16398 — sfx.uiSound("accept") only after chooseHome succeeds. The account text itself is silent. Searched renderIdentity for a voice on showing the account; the only sound is that accept. Trigger: Write a home coordinate and have it accepted. Opening the account makes no sound..
-- **touch: ABSENT.** builds/demo345/game3.js:16389 — "document.getElementById('id-choose').addEventListener('click', () => {". the write-home click calls chooseHome and uiSound, not impactSound. Searched renderIdentity and the board identity block for m4Touch or impactSound; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:16367 — "let acctHtml = `<h3>Your account</h3>`;". the account is HTML text. Searched the block for scentUiAccent or a class hex; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:16367 — "let acctHtml = `<h3>Your account</h3>`;". text lines, not a shape. Searched shapeRecipe for account or identity; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:16372 — "`<div class='sub'>Home: ${formatCoordinate(acct.home)}${acct.homeChosen ? ' (chosen)' : ' (your holographic de…". the arrival epoch is a stored label. Searched renderIdentity for a clock that changes the account; it rewrites when state changes and does not run a cycle. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:16360 — "the account section ALWAYS renders", and :16367 writes "Your account" with the issued number or the free-tier line.
+- **sound: ABSENT.** builds/demo345/game3.js:16357 — renderIdentity writes HTML only. No tone is played.
+- **touch: ABSENT.** builds/demo345/game3.js:16367 — the fix is the account text. It does not call impactSound.
+- **smell: ABSENT.** builds/demo345/game3.js:16367 — the account lines are unclassed text. No scent accent is set.
+- **taste: ABSENT.** builds/demo345/game3.js:16367 — the account is div text. No shape is built.
+- **time: ABSENT.** builds/demo345/game3.js:16360 — the section renders the standing record. It does not decay or tick.
 
-Work: Sound: renderIdentity would need its own cue when the account section is drawn, not only uiSound on a later home write. Touch: the board section would need impactSound on a real contact. Smell: a class accent on the account heading. Taste: the account is text. Time: the epoch label is not a clock.
+Work still open: Sound: the account block is silent. Touch: it has no impact. Smell: it has no scent class. Taste: it has no shape. Time: it is a static record.
 
 ### C-071 — F-GAME-92 (Joy hum bounded, named, hushable)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo128 -> demo134 -> demo135. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:3639 — toast("Joy is humming along with you, Fox — she does that when you move. Press Esc to hush her.", 6500), once, on the first note. Trigger: The first hum note of the session..
-- **sound: PRESENT.** builds/demo345/game3.js:3630 — humTick returns before humTone when humBudgetAllowed is false. humHush sets humSilenced (game3.js:3614), and the budget caps are 16 notes an episode and 48 a session (world.js:8520–8523). Trigger: Act so she hums; Esc, the guide-line click, or Enter hushes a live episode. Past the caps she stays quiet..
-- **touch: ABSENT.** builds/demo345/game3.js:19152 — "humHush();". Escape calls humHush() with no impactSound. The guide-line click does the same (game3.js:19824). Searched humHush for impactSound; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:3639 — "toast('Joy is humming along with you, Fox \u2014 she does that when you move. Press Esc to hush her.', 6500);". the name is a toast string. Searched the hush and budget path for a class hex or scentUiAccent; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:3639 — "toast('Joy is humming along with you, Fox \u2014 she does that when you move. Press Esc to hush her.', 6500);". the name is text. Searched shapeRecipe for hush or hum budget; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:8522 — humBudgetAllowed is false once episodeNotes reach 16 or sessionNotes reach 48, so the phrase ends instead of looping. The episode also ends when humPhraseStep goes inactive (game3.js:3627). Trigger: Keep acting: she stops after 16 notes of that episode, and after 48 in the session..
+- **sight: PRESENT.** builds/demo345/game3.js:3639 — the first note toasts "Joy is humming along with you, Fox" and tells the player Esc will hush her.
+- **sound: PRESENT.** builds/demo345/game3.js:3630 — humBudgetAllowed stops the phrase when silenced or over budget, and :3614 humHush sets humSilenced so :3641 humTone stops.
+- **touch: ABSENT.** builds/demo345/game3.js:3614 — humHush is an Esc latch. It does not call impactSound.
+- **smell: ABSENT.** builds/demo345/game3.js:3639 — the name is a toast string. No scent class is applied.
+- **taste: ABSENT.** builds/demo345/game3.js:3614 — hush and the budget are flags. No shape is built.
+- **time: PRESENT.** builds/demo345/game3.js:3630 — humBudgetAllowed reads episodeNotes and sessionNotes, and :3643 the next note waits sched.spacingMs. The hum now ends.
 
-Work: Touch: humHush would need an impactSound, and a key or a click with none is not touch. Smell: the naming toast would need a class accent. Taste: the name is a sentence, not a shape.
+Work still open: Touch: hush is a key latch, not an impact. Smell: the name toast has no scent class. Taste: the bounds build no shape.
 
 ### C-072 — F-GAME-95 (strike-applied animation)
 
-Present 3 of 6. Shipped: no. Missing: sound, smell, taste.
+Tree demo128 -> demo135. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10262 — strikeFlinchPose drives a mesh offset, a scale pulse, and a tilt (game3.js:10280). world.js:1514 returns offset, tilt, and scalePulse from the remaining ticks. Trigger: A strike lands (not a glance); the monster mesh flinches..
-- **sound: ABSENT.** builds/demo345/world.js:1501 — "// VISUAL ONLY: strikeFlinchTicks is a timer the view reads to pose the". the reaction is visual only. m5Seam(55, "own") at game3.js:832 records the row and plays nothing (game3.js:810). Searched the flinch pose for its own tone; the hurt noise belongs to the recoil voice. Trigger: no player trigger.
-- **touch: PRESENT.** builds/demo345/game3.js:12821 — m4Touch(55, c) on the landed strike. Row 55 (game3.js:369) is this reaction, action A1, the struck kind's material, through impactSound. Trigger: The blow lands..
-- **smell: ABSENT.** builds/demo345/game3.js:10262 — the pose writes position, scale, and rotation.z only. Searched strikeFlinchPose for a colour; the red heat on the same hit is the shared struck-air lerp (game3.js:10157), not this pose. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/world.js:1514 — "return { active: t > 0, frac, offset: STRIKE_FLINCH_OFFSET * frac * f, tilt: STRIKE_FLINCH_TILT_RAD * frac * f…". offset, tilt, and a scale pulse on the monster's existing mesh. Searched shapeRecipe for a flinch class; a pose is not a silhouette. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:1505 — STRIKE_FLINCH_TICKS is 12, and strikeFlinchPose decays frac as the ticks count down (world.js:1511–1514). Trigger: After the landed strike, the pose shrinks for twelve fight ticks..
+- **sight: PRESENT.** builds/demo345/game3.js:10262 — strikeFlinchPose offsets, tilts, and pulses the struck mesh, and world.js:1506 says the reaction is visual.
+- **sound: ABSENT.** builds/demo345/world.js:1501 — "VISUAL ONLY". The flinch writes the mesh. The A1 beside it is the strike's impact, scored as touch, not a flinch voice.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — the same landed strike that sets the flinch calls sfx.impactSound(materialForKind(m.kind), "A1", swingLanded) and A3.
+- **smell: ABSENT.** builds/demo345/world.js:1510 — strikeFlinchPose returns offset, tilt, and scale. No scent hex is set.
+- **taste: PARTIAL.** builds/demo345/world.js:1508 — STRIKE_FLINCH_PULSE is 0.16 of scale. The body squashes and does not gain a shapeRecipe silhouette.
+- **time: PRESENT.** builds/demo345/world.js:1505 — STRIKE_FLINCH_TICKS = 12, and :1512 frac = t / STRIKE_FLINCH_TICKS so the pose decays as the timer counts down.
 
-Work: Sound: the flinch would need its own tone in the pose path; m5Seam(55, "own") plays nothing. Smell: the pose would need a class emissive of its own. Taste: the tilt is not a shape identity.
+Work still open: Sound: the flinch itself is silent. Smell: the pose sets no scent class. Taste: the pulse only scales the existing body.
 
 ### C-074 — F-GAME-93 (F1 aggro diagnostic)
 
-Present 3 of 6. Shipped: no. Missing: sound, smell, taste.
+Tree demo129 -> demo136. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:12278 — renderAggroDiag writes distances into #aggrodiag-body while aggroDiagOn. The key is F2, not F1: fkeys.js:32 binds F2 to debug, and applyDebugInfo calls toggleAggroDiag (game3.js:19241). The panel lives at page3.html:1632. Trigger: Press F2. The overlay lists aggro monsters and their distances, or "no monsters aggro"..
-- **sound: PARTIAL.** builds/demo345/game3.js:10052 — an aggro edge calls m5Seam(56, "ui", "press"), the shared UI press. Opening the panel only toasts (game3.js:19250). Searched toggleAggroDiag for its own voice; none. Trigger: A monster's aggro flag flips. Opening the panel does not play that tick..
-- **touch: PRESENT.** builds/demo345/game3.js:13314 — m4Touch(56, c) inside m4HurtContact, called from q2HurtSound when an authored hit lands (game3.js:13319). Row 56 is the contact that proves aggro. Trigger: A monster's hit lands on you..
-- **smell: ABSENT.** builds/demo345/page3.html:910 — "#aggrodiag h2 { margin: 0 0 2px; font-family: Georgia, serif; font-weight: normal; font-size: calc(17px * var(…". the panel heading is color #fff. Searched renderAggroDiag and #aggrodiag for a class hex; the body is plain text. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:12274 — "return rows.length + ' aggro -- distances in blocks\n' + rows.map((r) =>". the readout is lines of text. Searched shapeRecipe for aggro or diagnostic; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:20293 — renderAggroDiag runs every frame, and aggroDiagText reprints live distances (game3.js:12275). The numbers change as you or the monsters move. Trigger: Leave the panel on and move, or let an aggro monster move..
+- **sight: PRESENT.** builds/demo345/game3.js:12281 — the overlay display is block while aggroDiagOn, and :12284 writes aggroDiagText of live distances.
+- **sound: PARTIAL.** builds/demo345/game3.js:10052 — an aggro flip calls m5Seam(56, "ui", "press"), a tick on the latch, not on the F1 panel. The overlay itself is silent.
+- **touch: ABSENT.** builds/demo345/game3.js:12287 — the toggle only flips aggroDiagOn. It does not call impactSound.
+- **smell: ABSENT.** builds/demo345/game3.js:12284 — the overlay is text. No scent class is applied.
+- **taste: ABSENT.** builds/demo345/game3.js:12272 — aggroDiagText is a string of distances. No shape is built.
+- **time: ABSENT.** builds/demo345/game3.js:12233 — distance is a live read of where monsters already are. The panel has no decay or tick of its own.
 
-Work: Sound: the panel open in toggleAggroDiag would need its own cue; the aggro-edge uiSound("press") is the shared tick. Smell: the panel would need a class accent. Taste: the readout is text.
+Work still open: Sound: the F1 panel is silent; the press tick is the aggro latch, not the diagnostic. Touch: F1 does not impact. Smell: the overlay has no scent class. Taste: it builds no shape. Time: it only echoes other bodies' positions.
 
 ### C-075 — F-GAME-94 (HP bars)
 
-Present 2 of 6. Shipped: no. Missing: sound, smell, taste, time.
+Tree demo128 -> demo137. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8234 — "ctx.fillStyle = MONSTER_HP_BAR.fillColor;". drawHpBarSprite fills one segment per hit point, #00d9ff on #14406e, and syncHpBarSprite anchors the sprite over the monster (game3.js:8261). The boss bar is the HUD mirror at page3.html:1332. Played: #hpnum read HP 20 / 20 and ten heart marks were on the HUD in every world shot (shots/04-world-first.png). Trigger: A monster is in a fight (engaged or aggro); the wisp's bar stands once it has taken damage..
-- **sound: PARTIAL.** builds/demo345/game3.js:832 — m5Seam(57, "own") records the bar's row and plays nothing. The A3 impact beside it is the same call the recoil uses (game3.js:13099). Searched drawHpBarSprite for a bar voice; none. Trigger: A landed strike, which also plays the recoil's impact..
-- **touch: PRESENT.** builds/demo345/game3.js:12822 — m4Touch(57, c) on the landed strike. Row 57 (game3.js:370) is the hit the bar wears, action A3, force 0.4, through impactSound. Trigger: The blow that the bar then shows..
-- **smell: ABSENT.** builds/demo345/world.js:1610 — "fillColor: '#00d9ff', emptyColor: '#14406e',". fillColor #00d9ff and emptyColor #14406e. Searched SCENT_COLORS and SCENT_CLASSES; those HUD colours are the fox hearts, not a class hex. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:8252 — "const sprite = new THREE.Sprite(new THREE.SpriteMaterial({". the bar is a flat canvas sprite. Searched shapeRecipe for an hp-bar class; a rectangle of segments is not a silhouette. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:8259 — "const key = `${bar.hp}/${bar.maxHp}/${bar.damage}`;". the sprite redraws when hp, maxHp, or damage changes, in one step. Searched monsterHpBar for a drain or cycle; it returns the current segments or null. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:8227 — drawHpBarSprite fills one segment per hit point, and :10331 removes the sprite when the fight ends.
+- **sound: ABSENT.** builds/demo345/game3.js:8227 — the bar is a canvas sprite. Drawing it plays no tone.
+- **touch: ABSENT.** builds/demo345/game3.js:8227 — the bar reads hp. It does not call impactSound.
+- **smell: ABSENT.** builds/demo345/game3.js:8216 — fill is #00d9ff and empty is #14406e, HUD colours, not a scent class.
+- **taste: ABSENT.** builds/demo345/game3.js:8231 — the bar is a filled rectangle. It is a meter, not a shapeRecipe silhouette.
+- **time: ABSENT.** builds/demo345/game3.js:10329 — the sprite is removed the frame the fight stops. It does not decay on its own clock.
 
-Work: Sound: the bar needs a voice in syncHpBarSprite; recording row 57 as "own" plays nothing. Smell: the segment colours would have to be a class hex on an accent, not the hearts palette. Taste: the sprite would need a silhouette. Time: the bar would need its own drain; a one-step redraw is not a clock.
+Work still open: Sound: the bar is silent. Touch: the bar is not an impact. Smell: its colours are not a scent class. Taste: a segment meter is not a silhouette. Time: it disappears at once when the fight ends.
 
 ### C-076 — F-GAME-96 (monster recoil + per-hit aggression)
 
-Present 4 of 6. Shipped: no. Missing: smell, taste.
+Tree demo130. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10241 — while recoilTicks remain, the mesh is pushed away from the fox and scale.y is multiplied by 0.9 (game3.js:10253). Trigger: A strike lands; the mesh flinches for the recoil ticks..
-- **sound: PRESENT.** builds/demo345/game3.js:1652 — "// A2-MONSTER (Play 1): 'monsters should recoil and emit a hurt". monsterHurt is the recoil's voice, per kind. A landed strike calls sfx.monsterHurt(best.kind) (game3.js:13094). Trigger: The blow lands and is not a glance..
-- **touch: PRESENT.** builds/demo345/game3.js:12822 — m4Touch(58, ...) on the landed strike. Row 58 (game3.js:371) is the recoil, action A3, through impactSound. The A3 call is also at game3.js:13099. Trigger: The blow lands..
-- **smell: ABSENT.** builds/demo345/game3.js:10241 — "if ((m.recoilTicks || 0) > 0) {". the recoil writes position and scale only. Searched the recoil block for a class colour; the red lerp above it is the shared hit heat, not this kick. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:10253 — mesh.scale.y *= 0.9 is a squash of the existing body. Searched shapeRecipe for recoil; no class. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:1481 — RECOIL_TICKS is 2, and the mesh offset scales by recoilTicks / RECOIL_TICKS (game3.js:10242). Hits taken also shorten the action wait (world.js:1567). Trigger: After the hit, the flinch lasts two ticks; further hits shorten the next action..
+- **sight: PRESENT.** builds/demo345/game3.js:10241 — while recoilTicks remains, the mesh is pushed away and scale.y is squashed. The body also takes the velocity kick.
+- **sound: PARTIAL.** builds/demo345/game3.js:12843 — sfx.monsterHurt(m.kind) plays the shared hurt cry on the same hit. It is not a recoil voice; A3 at :12848 is the touch channel.
+- **touch: PRESENT.** builds/demo345/game3.js:12848 — sfx.impactSound(materialForKind(m.kind), "A3", ...) with hits: the recoil streak. A3 is the recoil action.
+- **smell: ABSENT.** builds/demo345/world.js:1081 — STRIKE_RECOIL_IMPULSE is a velocity kick. No scent hex is set by the recoil or the aggression gain.
+- **taste: PARTIAL.** builds/demo345/game3.js:10253 — mesh.scale.y *= 0.9 while recoiling. That squash is not a shapeRecipe.
+- **time: PRESENT.** builds/demo345/world.js:1565 — each landed hit shortens monsterActionInterval by a tick, and the recoil impulse is carried by later integrations. Both are clocks of this item.
 
-Work: Smell: the kick would need its own class emissive. Taste: the squash is not a silhouette.
+Work still open: Sound: the landed hit only reuses the shared hurt cry. Smell: recoil and aggression set no scent class. Taste: the squash is not a built silhouette.
 
 ### C-077 — F-GAME-97 (threat presentation)
 
-Present 4 of 6. Shipped: no. Missing: smell, taste.
+Tree demo132. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10299 — "if (stance97.active) {". while monsterThreatStance is active the mesh leans, crouches, and shifts. world.js:1318 returns lean 0.18, crouch 0.12, shift 0.14, halved for the guardian. The whistler's terms are zero (world.js:1317). Trigger: A monster engages or aggros, outside the reengage window. The wisp never does..
-- **sound: PRESENT.** builds/demo345/game3.js:10295 — "if (stance97.active && !threatPresented.get(m.id)) {". the first frame of the stance calls sfx.signatureVoice(m.kind, ...) once, and rearms when the stance ends. Trigger: The moment that monster first stands to fight..
-- **touch: PRESENT.** builds/demo345/game3.js:13315 — the first authored hit from each monster id calls m4Touch(59, c). Row 59 (game3.js:374) is this presentation. Trigger: That monster lands its first hit on you..
-- **smell: ABSENT.** builds/demo345/world.js:1310 — monsterThreatStance returns angles and a shift, no colour. Searched the stance block (game3.js:10293) for a class hex; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/world.js:1318 — "const f = m.kind === 'guardian' ? THREAT_STANCE_BOSS_FACTOR : 1;". the stance is a lean and a crouch of the existing mesh. Searched shapeRecipe for a threat class; a pose is not a silhouette. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:1382 — COMMIT_TICKS is 8. The hunt holds the aim cell and counts commitTicks down (world.js:4219–4220). A stalker also plants for STALK_PAUSE_TICKS 3 (world.js:1384, world.js:4212). Trigger: While it hunts you, the committed line expires and is recaptured; a stalker pauses once in the mid band..
+- **sight: PRESENT.** builds/demo345/game3.js:10299 — an active stance leans, crouches, and steps the mesh, from monsterThreatStance. world.js:1317 keeps the whistler's terms at zero on purpose.
+- **sound: PRESENT.** builds/demo345/game3.js:10297 — the first frame of a stance calls sfx.signatureVoice(m.kind, bearing), once per presentation.
+- **touch: ABSENT.** builds/demo345/world.js:1301 — the stance is lean, crouch, and shift. It does not call impactSound.
+- **smell: ABSENT.** builds/demo345/world.js:1306 — THREAT_LEAN_RAD and the crouch are pose numbers. No scent class is applied to the stance.
+- **taste: PARTIAL.** builds/demo345/game3.js:10301 — mesh.scale.y is multiplied by the crouch. The pose deforms the body and does not build a new silhouette.
+- **time: PRESENT.** builds/demo345/world.js:1382 — COMMIT_TICKS = 8 holds the aim cell, and STALK_PAUSE_TICKS = 3 plants a stalker. Those are the approach's own ticks.
 
-Work: Smell: the stance would need a class emissive of its own. Taste: the lean is not a shape identity.
+Work still open: Touch: the stance does not impact. Smell: the pose has no scent class. Taste: the crouch only scales the existing body.
 
 ### C-078 — Portal Integration Slice 1 — Arrival tells the truth (F-GAME-52 integration)
 
-Present 2 of 6. Shipped: no. Missing: sound, smell, taste, time.
+Tree demo133. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:14711 — playBeat(arrivalBeatId) and toast(arrivalLineFor(...)). arrivalBeatId is BEAT-cross- plus the destination (world.js:138). On a via-link arrival the fox turns to face the return ring (game3.js:14687) and the line adds "The ring home stands before you." (world.js:152). Trigger: Cross a portal or walk a rift that is not the silent rescue..
-- **sound: PARTIAL.** builds/demo345/game3.js:14658 — travelSound("portal") plays code-length ticks then a fixed body at 82 Hz (game3.js:2240–2242 and game3.js:765). beginTransit calls sfx.portal(), a fixed 220 Hz arpeggio (game3.js:14024, game3.js:2126). endTransit calls travelSound("rift"), a generic release (game3.js:14204). The destination beat does play (game3.js:14711). No destination root tone, and no depart glide. Trigger: Key a portal code, or step into a rift. The arrival beat speaks; the travel contour does not name the destination..
-- **touch: PRESENT.** builds/demo345/game3.js:14659 — on a coded portal, m4Touch(23, { surface: landingSurfaceMaterial() }) at the far-end landing, through impactSound. Row 23 (game3.js:384) is the portal landing. Trigger: The portal code's crossing lands..
-- **smell: ABSENT.** builds/demo345/game3.js:14696 — applyRealmSky() on arrival. Searched doCross and arrivalLineFor for scentClass, halo, or a class accent; the announcement is a toast and a sky. Sky is not smell. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/world.js:151 — arrivalLineFor returns a string. Searched shapeRecipe for arrival; the turn and the toast have no silhouette. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:14712 — "toast(arrivalLineFor(BEAT_LINES[arrivalBeat], !!opts.viaLink), 8000);". the arrival toast is held 8000 ms. That is a generic toast duration. Searched the arrival block for a cycle of the announcement; the line is one shot. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:14709 — playBeat(arrivalBeatId) and a toast of arrivalLineFor, and :14687 yaw faces the ring home. world.js:137 arrivalBeatId is BEAT-cross- plus the destination.
+- **sound: PARTIAL.** builds/demo345/game3.js:14658 — sfx.travelSound("portal") runs after state.realm changes, and endTransit :14204 plays travelSound("rift"). travelRecipe :769 is still bodyHz 82, pitchHz null; rift :776 is gain 0.15, lowBody 0.5, pitchHz null. No transitPitchFor.
+- **touch: PARTIAL.** builds/demo345/game3.js:14203 — a crossed endTransit calls m4Touch(74) and m4Touch(119), which impact the landing. The arrival line itself is not a contact.
+- **smell: ABSENT.** builds/demo345/game3.js:14696 — applyRealmSky paints the destination sky. That is fog and sky, not a scent class on a halo or accent.
+- **taste: ABSENT.** builds/demo345/world.js:151 — arrivalLineFor only appends a sentence. No shape is built for the arrival.
+- **time: PARTIAL.** builds/demo345/game3.js:14020 — the bore walk stores t0, the shared rift locomotion. The arrival toast at :14712 is 8000 ms, a toast timer, not this item's clock.
 
-Work: Sound: travelSound("portal") and the arrival of endTransit would need the destination's root tone, and beginTransit would need a depart glide rather than sfx.portal()'s fixed arpeggio. Smell: the arrival toast or the landing would need a class accent, not the sky. Taste: the arrival has no shape. Time: an 8000 ms toast is not a mechanism.
+Work still open: Sound: arrival still plays the generic portal and rift recipes, pitchHz null, with no per-realm pitch. Touch: only the shared landing impact fires; the arrival sentence is not a contact. Smell: the new sky is fog, not a scent class. Taste: the arrival builds no silhouette. Time: the 8000 ms line is a toast timer, and the walk is the shared rift.
 
 ### C-079 — Modularization Step 1 — MUSIC-CORE extraction (music.js)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo138. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10438 — q5ApplyMusicTint reads tellRecipe("music", st) and paints #musictint (page3.html:1273) with a weight and a pulse. music.tick applies it on a state change (game3.js:2702). Trigger: Music state moves among base, explore, transit, fight, and boss; the frame changes with it..
-- **sound: PRESENT.** builds/demo345/music.js:28 — MUSIC_TRACK_BY_REALM names the realm oggs, plus fight, transit, boss, and explore files (music.js:35–38). The engine crossfades the buffer (game3.js:2563) from music.tick (game3.js:20294). Trigger: Enter a realm, a fight, a transit, or walk long enough for the explore track..
-- **touch: ABSENT.** builds/demo345/game3.js:498 — music wiring's seam is null: the controller never touches impactSound. Searched music.js for impactSound; the module is pure and has none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:1119 — the music tell says hue is not the smell-colour register. The frame colours at game3.js:10443 are cool, violet, ember, crimson, not SCENT_CLASSES. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:1129 — "BASE:    { surface: 'frame', treatment: 'none', weight: 0, pulse: 'none',  decayMs: null, hue: 'none' },". the music tell is a frame treatment (edge, weight, pulse). Searched shapeRecipe for music; no class. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/music.js:25 — MUSIC_XFADE_S is 2.5 s, and a fight swap waits for the outgoing bar (game3.js:2572). Explore waits MUSIC_EXPLORE_AFTER_S 10 (music.js:39). Trigger: A realm change crossfades; a fight waits for the bar line..
+- **sight: ABSENT.** builds/demo345/music.js:3 — "This module is pure — no DOM, no Audio, no storage, no clock, no network". The split has no player pixels.
+- **sound: ABSENT.** builds/demo345/music.js:8 — "The game glue (game3.js) owns the audio engine". Playing tracks are not this extraction's surface.
+- **touch: ABSENT.** builds/demo345/music.js:3 — pure module, no impactSound/impactRecipe call in the extraction.
+- **smell: ABSENT.** builds/demo345/music.js:3 — no scent class, halo, emissive, or UI accent in music.js.
+- **taste: ABSENT.** builds/demo345/music.js:3 — no silhouette or shapeRecipe in the extracted core.
+- **time: ABSENT.** builds/demo345/music.js:25 — MUSIC_XFADE_S = 2.5 is music-bed data, not a player surface of the split.
 
-Work: Touch: the music controller would need a contact that calls impactSound; it has none. Smell: the frame hue would have to be a class hex on an accent, and the tell says it is not. Taste: the frame is not a shape.
+Work still open: BA-2 modules menu (game3.js:1330 row 60, "The pieces the world is made from") is a later surface, not this extraction. No player channel on the split itself.
 
 ### C-081 — F-GAME-98 (license-key dialog accepts a key)
 
-Present 3 of 6. Shipped: no. Missing: smell, taste, time.
+Tree demo136 -> demo146 -> demo148. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/page3.html:1258 — "<div class='overlay hudpanel' id='authprompt' style='display:none;left:50%;top:50%;transform:translate(-50%,-5…". #authprompt, "sign in to Nova Fox", with a code field. maybeShowAuthPrompt shows it on the splash when no session stands (game3.js:20606). presentLicenseKey posts the key (game3.js:4706). Trigger: On the splash, type a Gumroad or gift key and use the code button. Dismiss plays free..
-- **sound: PRESENT.** builds/demo345/game3.js:4732 — sfx.uiSound("accept") when the gateway says paid, and uiSound("refuse") when it does not (game3.js:4749), on the answer. Trigger: Submit a key and wait for the gateway answer..
-- **touch: PRESENT.** builds/demo345/game3.js:4733 — m4Touch(61, {}) on the paid answer. Row 61 (game3.js:396) is the license key, action A7, material M4, through impactSound. Trigger: The gateway accepts the key..
-- **smell: ABSENT.** builds/demo345/page3.html:1259 — "<div style='font-weight:700;margin-bottom:6px'>sign in to Nova Fox</div>". the card is ordinary text and inputs. Searched the auth card and presentLicenseKey for scentUiAccent or a class hex; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/page3.html:1263 — "<input type='text' id='auth-code' placeholder='a login code — Gumroad key or gift key (NFG-…)' autocomplete='o…". a text field. Searched shapeRecipe for license or key; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:4726 — AbortSignal.timeout(6000) is the fetch wait. Searched the dialog for a cycle of the key; the card is static until the answer. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/page3.html:1258 — overlay #authprompt "sign in to Nova Fox" with #auth-code "a login code — Gumroad key or gift key".
+- **sound: PRESENT.** builds/demo345/game3.js:4732 — on a paid answer "sfx.uiSound(\"accept\")"; :4749 a no "sfx.uiSound(\"refuse\")". UI voice, not impact.
+- **touch: PRESENT.** builds/demo345/game3.js:4733 — "m4Touch(61, {})" on the paid answer. Row 61 is A7 fixed M4 (game3.js:396), played via impactSound.
+- **smell: ABSENT.** builds/demo345/page3.html:1258 — the card is plain HUD text. No scent-class hex on the dialog.
+- **taste: ABSENT.** builds/demo345/page3.html:1263 — a text input, not a shapeRecipe silhouette.
+- **time: ABSENT.** builds/demo345/game3.js:4726 — AbortSignal.timeout(6000) is a fetch abort, not a player duration of the key.
 
-Work: Smell: the card would need a class accent, for example the metal class on the key line. Taste: the key is a text field. Time: a 6 s fetch timeout is not a mechanism of the dialog.
+Work still open: No scent color or shape on the card. The 6s abort is not a player-facing duration.
 
 ### C-082 — F-GAME-105 (dance emote, greeter/greetee)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo144 -> demo153. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:17940 — "mesh.position.y += Math.abs(Math.sin(dph * Math.PI * 2)) * 0.35;". a remote fox tagged dance hops and yaws on the dance phase. tryDance toasts "dance. music." (game3.js:17814–17815). Walking clears danceUntil (game3.js:11446). Trigger: Press the dance key (Numpad0, game3.js:4386). Other foxes see the hop. Walking ends it..
-- **sound: PRESENT.** builds/demo345/game3.js:17814 — playBeat("BEAT-dance") at the start. When the dance ends, m5DanceEdge calls giverVoice for joi, complete (game3.js:840). Trigger: Start the dance; the complete voice plays when the 2.4 s ends or you walk off..
-- **touch: ABSENT.** builds/demo345/game3.js:424 — the dance row's seam is null: a start and an end, no per-step contact. Searched tryDance for impactSound; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:17940 — "mesh.position.y += Math.abs(Math.sin(dph * Math.PI * 2)) * 0.35;". the hop adds height and yaw. Searched the dance block for a class hex; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:17940 — "mesh.position.y += Math.abs(Math.sin(dph * Math.PI * 2)) * 0.35;". the hop reuses the fox mesh. Searched shapeRecipe for dance; no class. A motion of the existing fox is not a dance silhouette. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:17809 — "const DANCE_MS = 2400;". DANCE_MS is 2400, and the hop phase is (now % DANCE_MS) / DANCE_MS (game3.js:17939). m5DanceEdge watches the lapse (game3.js:839). Trigger: The dance runs 2.4 s, or until you walk..
+- **sight: PRESENT.** builds/demo345/game3.js:17936 — remote fox "if (s.a === \"dance\")" hops "Math.abs(Math.sin(dph * Math.PI * 2)) * 0.35" and sways.
+- **sound: PRESENT.** builds/demo345/game3.js:17814 — tryDance "playBeat(\"BEAT-dance\")". Close: :840 "m5Seam(63, \"giver\", [\"joi\", \"complete\"])" when danceUntil lapses.
+- **touch: ABSENT.** builds/demo345/game3.js:424 — row 63 seam null: "no per-step event". No impactSound on the dance.
+- **smell: ABSENT.** builds/demo345/game3.js:17936 — hop/sway writes position and yaw only. No scent hex.
+- **taste: ABSENT.** builds/demo345/game3.js:17939 — a pose offset, not a shapeRecipe silhouette.
+- **time: PRESENT.** builds/demo345/game3.js:17809 — "const DANCE_MS = 2400"; tryDance sets danceUntil = now + DANCE_MS. Walking off zeros it (:11446).
 
-Work: Touch: a dance step would need impactSound; tryDance has no contact. Smell: the hop would need a class accent. Taste: the dance would need its own silhouette; it borrows the fox mesh.
+Work still open: No impact, scent, or shape. Local first person does not show the hop; other foxes do.
 
 ### C-083 — ExoSand micro-opt + procedural grains
 
-Present 3 of 6. Shipped: no. Missing: sound, smell, taste.
+Tree demo149 -> demo154. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:3972 — sandGrainMix is folded into sand top faces once, and stepGrains moves the glint by rewriting those faces (game3.js:3859–3865). Unchanged warmth skips the rewrite (game3.js:4012). Trigger: Stand where loose sand is loaded; the glints drift. Cold sand still wears the baked mix..
-- **sound: PARTIAL.** builds/demo345/game3.js:3842 — a gust onset calls playGrainVoice(sfx, "so"), which is impactSound A10 (game3.js:3820). That is contact timbre, not a grain voice of its own. Trigger: A wind gust starts while you stand on sand..
-- **touch: PRESENT.** builds/demo345/game3.js:3844 — when the grain cell under your paws shifts, playGrainVoice(sfx, "to") calls impactSound on SANDSTONE, action A9 (game3.js:3819–3820). Trigger: Stand on loose sand while the grains cross a cell under you..
-- **smell: PARTIAL.** builds/demo345/game3.js:3800 — "const cls = scentClassForBlock('SANDSTONE'); // M3: sand is S-EARTH — touch and smell agree on what a block is". grainScentWeights takes SCENT_CLASSES S-EARTH from SANDSTONE and mixes it into the face colour (game3.js:3806). Those writes are terrain vertex colours (game3.js:3864), not emissive, halo, or a UI accent. Trigger: The grains drift; the lift is painted on the sand face..
-- **taste: ABSENT.** builds/demo345/game3.js:3972 — "const gm = sandGrainMix(state.realm, gx, Math.floor(cy / 4), gz);". grains change face colour, not geometry. Searched shapeRecipe for grain; no class. Speckles on a cube are not a silhouette. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:3829 — "if (now - xsGrainAt < 120) return; // the thermalTick cadence law: the same 120 ms family". stepGrains waits 120 ms, then grainDriftOffsets at tick now/50 move loose sand downwind (game3.js:3832). Trigger: Leave loose sand in view; the glints step with the wind..
+- **sight: PRESENT.** builds/demo345/game3.js:3948 — "the procedural grain mix (world.js sandGrainMix) is folded into the standing shade of every sand top face, once".
+- **sound: ABSENT.** builds/demo345/game3.js:3817 — playGrainVoice only calls kit.impactSound. That is the impact grammar, not a sound channel.
+- **touch: PRESENT.** builds/demo345/game3.js:3820 — grain shift plays impactSound SANDSTONE A9; a gust plays A10. stepGrains :3844 calls playGrainVoice while the fox stands on sand.
+- **smell: ABSENT.** builds/demo345/game3.js:3793 — S-EARTH weights color the sand-face lift. That is terrain color, not a halo/emissive/UI accent.
+- **taste: ABSENT.** builds/demo345/game3.js:3962 — grain mix changes vertex color, not a built silhouette.
+- **time: PRESENT.** builds/demo345/game3.js:3829 — stepGrains returns unless "now - xsGrainAt < 120" has elapsed. Drift is that 120ms tick.
 
-Work: Sound: the gust needs its own tone in playGrainVoice; A10 through impactSound is the contact timbre. Smell: the S-EARTH mix would have to ride emissive, a halo, or a UI accent, not the terrain face. Taste: the grains would need a silhouette; they recolor the cube.
+Work still open: The micro-opt (game3.js:3941, skip unchanged faces) has no player surface. Grades are the grain half. Face tint is terrain, so not smell.
 
 ### C-084 — Atmosphere stack (lighting / water / wind, F-GAME-110/111/112)
 
-Present 5 of 6. Shipped: no. Missing: taste.
+Tree demo150/151/152 -> demo154. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/game3.js:6872 — "scene.add(hemi);". hemi and sun light the scene, and viewLight feeds them. River surfaces bob in stepWater (game3.js:20416). Wind carries motes in stepAtmosphere (game3.js:20516). Trigger: Look around: the sun, a river in a realm that has one, and the motes in the air..
-- **sound: PRESENT.** builds/demo345/game3.js:20553 — sfx.windGain follows wind strength, the audio reader of the same wind as the motes. Entering the river also plays BEAT-wash (game3.js:11618). Trigger: Wind is always driving the bed. Step into Delta's river for the wash line..
-- **touch: PRESENT.** builds/demo345/game3.js:11617 — m4Touch(66, {}) on the river-entry edge. Row 66 (game3.js:386) is water contact, material M9, through impactSound. Trigger: Step into the river..
-- **smell: PRESENT.** builds/demo345/game3.js:20451 — water material.emissive is set from the S-WATER hex, and the halo strength is scentHaloK (game3.js:20431). A first arrival can play the class pad (game3.js:20439). Fog drift (game3.js:20546) is not this channel. Trigger: Come near the river; the water emissive carries S-WATER..
-- **taste: ABSENT.** builds/demo345/game3.js:20416 — "wm.position.y = 0.045 * wx.waterCalm * (1 + 0.6 * w.strength) * Math.sin(t * 1.3 + flowPhase);". the river is a bobbing surface and the motes are points (game3.js:20510). Searched shapeRecipe for water, wind, or light; no class for this stack. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:20410 — "const op = 0.60 + 0.05 * Math.sin(t * 1.7);". water opacity and height use sin(t). Motes advance with the wind every frame (game3.js:20527), and fog near/far breathes when the realm's air drifts (game3.js:20547). Trigger: Watch the river and the motes; they keep moving..
+- **sight: PRESENT.** builds/demo345/game3.js:20516 — stepAtmosphere moves motePts on windFor and, if fogDrift > 0, breathes scene.fog.near/far (:20546).
+- **sound: PRESENT.** builds/demo345/game3.js:20553 — "sfx.windGain.gain.setTargetAtTime(0.02 + 0.06 * w.strength". Wind loudness follows windFor, not impact.
+- **touch: PRESENT.** builds/demo345/game3.js:11617 — river entry "m4Touch(66, {})" A5 fixed M9 (row 66, :386). impactSound on meeting the water.
+- **smell: ABSENT.** builds/demo345/game3.js:20546 — fog near/far breathe. Fog and sky are not smell.
+- **taste: ABSENT.** builds/demo345/game3.js:20525 — motes are points, not a shapeRecipe silhouette.
+- **time: PRESENT.** builds/demo345/game3.js:20519 — windFor(state.realm, Math.floor(now / 50)); fog breath "Math.sin(now / 9000)" (:20547).
 
-Work: Taste: the stack would need its own silhouette; the river surface and the mote points are not one.
+Work still open: No scent class on halo/UI and no silhouette. Fog color is not smell.
 
 ### C-085 — Historic variants menu (F-GAME-113)
 
-Present 3 of 6. Shipped: no. Missing: smell, taste, time.
+Tree demo150 -> demo154. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/page3.html:1244 — "<div id="variants">". #variants, "Earlier Nova Foxes", a select, and "play this one". Options are filled from PINS (page3.html:80–84). Trigger: On the splash, open the Earlier Nova Foxes list..
-- **sound: PRESENT.** builds/demo345/game3.js:18291 — the play button calls sfx.uiSound("press", { era }) when a release is picked, earlier darker and longer (game3.js:18285). Trigger: Pick a release and press play this one..
-- **touch: PRESENT.** builds/demo345/game3.js:18292 — m4bTouch(67, {}) on that same press, through impactSound. The assignment is rows 67/70/72, action A4 (game3.js:491). Trigger: The play-this-one press..
-- **smell: ABSENT.** builds/demo345/page3.html:1245 — "<div class='variants-head'>Earlier Nova Foxes</div>". the menu is a heading, a select, and a button. Searched the variants block and the click listener for a class hex; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/page3.html:1246 — "<select id='variant-pick' aria-label='Play an earlier Nova Fox'></select>". a select element. Searched shapeRecipe for variant; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:18291 — "sfx.uiSound('press', isFinite(era) && era > 0 ? { era } : {});". era only lengthens the press sound. Searched the menu for a cycle of the list; the pins are a static dropdown. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/page3.html:1244 — splash #variants "Earlier Nova Foxes", #variant-pick, #variant-go "play this one". Host fills options from PINS (:80).
+- **sound: PRESENT.** builds/demo345/game3.js:18291 — #variant-go click "sfx.uiSound(\"press\", {era})". Era darkens and lengthens the press (uiRecipe :752).
+- **touch: PRESENT.** builds/demo345/game3.js:18292 — same click "m4bTouch(67, {})" rows 67/70/72, impact A4 ground (:491).
+- **smell: ABSENT.** builds/demo345/page3.html:1244 — menu text only. No scent-class accent on the drop-down.
+- **taste: ABSENT.** builds/demo345/page3.html:1246 — a select element, not a silhouette.
+- **time: PRESENT.** builds/demo345/game3.js:752 — uiRecipe era "r.duration = r.duration * (1.5 - 0.5 * f)" so an earlier pin's press lasts longer.
 
-Work: Smell: the menu heading would need a class accent. Taste: the dropdown is not a shape. Time: a longer press sound is not a clock of the menu.
+Work still open: No scent or shape on the menu.
 
 ### C-086 — Telemetry client emitter (F-GAME-115..118)
 
-Present 0 of 6. Shipped: no. Missing: sight, sound, touch, smell, taste, time.
+Tree demo153 -> demo156. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: ABSENT.** builds/demo345/telemetry.js:9 — "// glue at the bottom runs only in a browser: it polls the game's own". the browser glue polls state and feeds a sink, and it never writes game state. The only document read pulls a marker out of the page (telemetry.js:145). Searched telemetry.js for a HUD node or canvas; none. Trigger: no player trigger.
-- **sound: ABSENT.** builds/demo345/telemetry.js:11 — never writes game state. Searched the file for sfx, tone, or impactSound; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:502 — "68:  { fam: 'M4B-F6', feature: 'Telemetry client emitter', seam: null, why: 'srSend exists, but the stream emi…". the telemetry row's seam is null. Searched telemetry.js for impactSound; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/telemetry.js:22 — "export const TELEMETRY_KINDS = {". the event schema is field names. Searched the file for SCENT or a colour; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/telemetry.js:22 — "export const TELEMETRY_KINDS = {". kinds and fields, no mesh. Searched shapeRecipe and this file for a telemetry shape; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/telemetry.js:17 — TELEMETRY_POS_MS is 5000, a poll cadence. The player never sees it. A hidden poll is not a temporal mechanism of a player-facing thing. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/telemetry.js:11 — "It never writes game state". surfaceRecipe (game3.js:1395) has no telemetry kind.
+- **sound: ABSENT.** builds/demo345/game3.js:502 — row 68 seam null: "no touch event" and no player sound. emit() only.
+- **touch: ABSENT.** builds/demo345/game3.js:502 — "a contact sound per packet would be a nuisance". No impactSound.
+- **smell: ABSENT.** builds/demo345/telemetry.js:22 — event schema only. No scent hex.
+- **taste: ABSENT.** builds/demo345/telemetry.js:9 — pure core, no shape.
+- **time: ABSENT.** builds/demo345/telemetry.js:16 — TELEMETRY_POS_MS = 5000 is an internal sample, not a player duration.
 
-Work: Every channel: the emitter would need a player-facing surface. As written it only polls and posts, so there is no mesh, voice, contact, class colour, shape, or visible clock to attach.
+Work still open: No Q6/BA surface displays the stream. surfaceRecipe kinds are visualbar, deathrecord, report, chemtrace, hardcoreviewer, plus BA rows. This item stays internal.
 
 ### C-087 — F-GAME-119 mobile presentation slice
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo155 -> demo156. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/page3.html:1167 — "/* F-GAME-119 (EE 1725): SHORT HEIGHTS — landscape's real problem". at short height the touch grid flattens to a 5-wide dock, the stick takes the bottom-left, and the status panel caps at a quarter of the height. The comment states each surface owns a zone. Trigger: Open the game on a short or coarse landscape viewport..
-- **sound: ABSENT.** builds/demo345/page3.html:1167 — the slice is CSS. Searched the F-GAME-119 block for audio; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:503 — F-GAME-119's seam is null: it is page CSS, and game3.js has no grid-cell contact. Searched the media query for impactSound; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/page3.html:1181 — "#topright { top: 136px; right: 6px; max-width: 250px; max-height: 24vh; overflow-y: auto; }". the rules set position and size. Searched the block for a class hex or accent; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/page3.html:1182 — "#touchbtns { right: 8px; top: auto; bottom: 8px; transform: none; grid-template-columns: repeat(5, 44px); gap:…". the grid is CSS placement of existing controls. Searched shapeRecipe for a phone or landscape class; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/page3.html:1178 — "@media (max-width: 680px) and (max-height: 560px), (pointer: coarse) and (max-height: 560px) {". the query is a static layout. Searched it for an animation of this slice; none. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/page3.html:1081 — "@media (max-width: 680px), (pointer: coarse)" restacks #topleft/#touchbtns and parks the phone layout.
+- **sound: ABSENT.** builds/demo345/page3.html:1081 — CSS only. No uiSound on the layout.
+- **touch: ABSENT.** builds/demo345/game3.js:503 — row 75 seam null: "page3.html CSS layout" with no impact site.
+- **smell: ABSENT.** builds/demo345/page3.html:1081 — layout rules, no scent accent.
+- **taste: ABSENT.** builds/demo345/page3.html:1081 — no silhouette.
+- **time: ABSENT.** builds/demo345/page3.html:1081 — a static media query, no duration.
 
-Work: Sound, touch, smell, taste, and time: the slice is a media query. It would need its own cue, an impactSound on a control that is this layout's, a class accent, a silhouette, and a clock. Rearranging the dock is only sight.
+Work still open: Layout only. No sound, impact, scent, shape, or clock.
 
 ### C-088 — Historic-variants registry regeneration (pin 1659)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo157 -> demo158. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/page3.html:20 — var PINS lists EE 1659 "Every Realm Its Sun" and EE 1405. The dropdown prints "EE " + pin.ee + " — " + pin.name (page3.html:83). variants-registry.json:12 is that same 1659 pin. regen-variants.py:14 writes this projection into page3.html. Trigger: On the splash, open Earlier Nova Foxes; the rows are the regenerated pins..
-- **sound: ABSENT.** builds/demo345/regen-variants.py:2 — the script regenerates JSON and the PINS list. Searched it and variants-registry.json for a tone or impactSound; none. The play button's sound belongs to the menu listener, not to this regeneration. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/variants-registry.json:1 — "{". a fixture record. Searched the registry and regen-variants.py for impactSound or a contact handler; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/variants-registry.json:13 — "'name': 'Every Realm Its Sun',". name and delta strings. Searched the pin for a class hex; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/variants-registry.json:11 — "{". pin records have no mesh. Searched shapeRecipe for a registry class; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/variants-registry.json:3 — ""pinnedAtEE": 1649,". pinnedAtEE is a stored label. Searched the registry for a clock; the list does not change in play. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/page3.html:20 — PINS includes {"ee":"1659","name":"Every Realm Its Sun"} and the drop-down prints "EE " + ee (:83).
+- **sound: PRESENT.** builds/demo345/game3.js:18291 — the go press sounds uiSound press with era = the picked ee, including 1659.
+- **touch: PRESENT.** builds/demo345/game3.js:18292 — m4bTouch(67) whose rows are [67, 70, 72] (:491), so the pin's press is an impact.
+- **smell: ABSENT.** builds/demo345/page3.html:20 — the pin is a name string. No scent hex.
+- **taste: ABSENT.** builds/demo345/page3.html:20 — no shape for the pin.
+- **time: PRESENT.** builds/demo345/game3.js:757 — era shade multiplies the press duration; 1659 is an earlier era than today.
 
-Work: Sound, touch, smell, taste, and time: the regeneration is data in the dropdown. Those channels would need a voice, a contact, a class accent, a silhouette, and a clock of the registry itself. The play button is the menu's.
+Work still open: The pin is visible only inside the variants menu. No scent or shape of its own.
 
 ### C-089 — The Captain (guardian redesign, F-GAME-90 slice 2)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo159 -> demo160. On exo: yes. Shipped: no. Cells not PRESENT: 0.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8320 — the guardian is rebuilt as bulk, belly, and a peg leg, and the intro card names THE CAPTAIN (game3.js:9323). Trigger: Meet the guardian in the Hall; this is the body you see..
-- **sound: PRESENT.** builds/demo345/game3.js:1753 — captainHeldNote, a held fifth below the whistler, played when the fight takes him (game3.js:9722). The roar is his own (game3.js:12010) and the peg strike sounds a sixteenth late (game3.js:9777). Trigger: Engage him for the held note. A phase change breathes (game3.js:9754). A peg stride clicks. His roar action roars..
-- **touch: PRESENT.** builds/demo345/game3.js:13098 — impactSound(materialForKind("guardian"), "A1", ...). guardian is not in the kind table, so the material is M1 (game3.js:300–303). Trigger: A strike lands on him..
-- **smell: PRESENT.** builds/demo345/world.js:362 — guardian: 0xd07000, class S-METAL (world.js:414). The halo lerps his materials toward scentColorFor (game3.js:10173–10187). Trigger: Approach; the halo wears his scent colour..
-- **taste: PRESENT.** builds/demo345/game3.js:1003 — silhouette "bulk, belly, peg leg, fills a door". The mesh builds the torso, the belly sphere, the whole leg, and the peg with an iron shoe (game3.js:8336–8376). Trigger: He is on screen..
-- **time: PRESENT.** builds/demo345/game3.js:9748 — each phase change holds a still of about 3 s: the grip closes and the breath fog rises (game3.js:9758–9763). The peg's strike is delayed off the step (game3.js:1765). The gait clock freezes during the still (game3.js:9771). Trigger: Fight him through a phase change, and watch a peg step..
+- **sight: PRESENT.** builds/demo345/game3.js:8319 — guardian "g.clear()" then bulk, belly, peg leg, cap. Intro card :9323 "THE CAPTAIN".
+- **sound: PRESENT.** builds/demo345/game3.js:2040 — signatureVoice guardian calls captainHeldNote (:1761), a held sine. Roar is captainRoar (:1774).
+- **touch: PRESENT.** builds/demo345/game3.js:13098 — landed strike "sfx.impactSound(materialForKind(best.kind), \"A1\"". guardian is not in IMPACT_KIND_MATERIAL (:296) so M1.
+- **smell: PRESENT.** builds/demo345/world.js:362 — SCENT_COLORS guardian 0xd07000. Halo :10187 lerps emissive to scentColorFor. g.clear() discards the 0xff9500 eye ternary (:8304); captain eyes are white/pupil (:8431).
+- **taste: PRESENT.** builds/demo345/game3.js:8334 — torso, belly sphere, peg with rings. M6 key :1003 "bulk, belly, peg leg, fills a door".
+- **time: PRESENT.** builds/demo345/world.js:6343 — CAPTAIN_NOTE_HOLD_MS = 2600, the held note's decay (game3.js:1761).
 
-Work: None.
+Work still open: Shared eye ternary still says 0xff9500, but the captain branch clears it. Halo uses 0xd07000. Touch is M1 flesh, the fallthrough.
 
 ### C-090 — Variants trim (F-GAME-113, registry to two anchors)
 
-Present 3 of 6. Shipped: no. Missing: smell, taste, time.
+Tree demo161 -> demo162. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/page3.html:83 — o.textContent = "EE " + PINS[i].ee + " — " + PINS[i].name. PINS at page3.html:20 holds only ee 1659 and ee 1405; variants-registry.json pins are those two anchors. Trigger: Open the splash and open the Earlier Nova Foxes drop-down..
-- **sound: PRESENT.** builds/demo345/game3.js:18291 — sfx.uiSound("press", isFinite(era) && era > 0 ? { era } : {}). The press is era-shaded (uiRecipe, game3.js:752) for the picked release. Trigger: Press #variant-go after picking a pin..
-- **touch: PRESENT.** builds/demo345/game3.js:18292 — m4bTouch(67, {}). m4bTouch (game3.js:530) plays impactSound; row 67 seam is the #variant-go press (game3.js:491). Trigger: Press play this one on the variants drop-down..
-- **smell: ABSENT.** builds/demo345/page3.html:1244 — <div id="variants">. Searched #variants, the drop-down script, and SCENT_COLORS: the list is text, with no scent-class accent, halo, or emissive. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/page3.html:1246 — <select id="variant-pick">. Searched shapeRecipe and the variants host: the trim is a two-row list and a button, not a silhouette. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/regen-variants.py:43 — LISTED_EES = ["1405", "1659"]. Searched the host script and the registry: the trim is a static list, not a cycle, decay, or animation of the pins. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/page3.html:20 — PINS has exactly two entries, ee 1659 and ee 1405. The select lists only those (:80).
+- **sound: PRESENT.** builds/demo345/game3.js:18291 — uiSound press, era from the picked anchor.
+- **touch: PRESENT.** builds/demo345/game3.js:18292 — m4bTouch(67) includes row 72 (:491 "rows: [67, 70, 72]").
+- **smell: ABSENT.** builds/demo345/page3.html:20 — two names, no scent accent.
+- **taste: ABSENT.** builds/demo345/page3.html:20 — no silhouette of the trim.
+- **time: PRESENT.** builds/demo345/game3.js:757 — the picked anchor's era lengthens the press.
 
-Work: Tint #variants from scentUiAccent of a class in the drop-down host. Give the two pins a shapeRecipe silhouette on the splash instead of option text. Drive the pin list from a cycle in the variant host (a scheduled reveal of the two anchors), not a static PINS array.
+Work still open: No scent or shape. The trim is the two-pin list itself.
 
 ### C-091 — The Honeybear (glimmer redesign, F-GAME-90 slice 3)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo163 -> demo164. On exo: yes. Shipped: no. Cells not PRESENT: 0.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8507 — const fur = mat(0x8a6a34, 0x2a1a05, 0.35); round belly, small ears, and the 6-degree head tilt worn in syncHoneybear (game3.js:9814). Trigger: Meet a surface-kind monster (the Honeybear) in the world..
-- **sound: PRESENT.** builds/demo345/game3.js:1804 — this.tone(hz, { type: "sine", peak: HONEYBEAR_HUM_GAIN, decay: 0.5, delay }). Fired on glimpse (game3.js:10101) and from signatureVoice when kind is surface (game3.js:2041). Trigger: Glimpse the Honeybear, or come into scent range so his voice reveals..
-- **touch: PRESENT.** builds/demo345/game3.js:13098 — sfx.impactSound(materialForKind(best.kind), "A1", swingLanded). materialForKind (game3.js:300) resolves surface to M1, the living-kind contact. Trigger: Land a strike on the Honeybear..
-- **smell: PRESENT.** builds/demo345/world.js:363 — surface: 0xff5fa0, class S-SWEET (world.js:420). The halo lerps that hex onto his emissive (game3.js:10187). Trigger: Approach the Honeybear inside the scent ramp..
-- **taste: PRESENT.** builds/demo345/game3.js:1004 — surface: "round belly, small ears". The mesh is built from his own belly, legs, muzzle, and ears (game3.js:8497), not the shared brick. Trigger: Look at the Honeybear..
-- **time: PRESENT.** builds/demo345/world.js:6398 — HONEYBEAR_HITCH_EVERY = 4. The belly breathes on HONEYBEAR_BREATH_MS (world.js:6444) and the gait hitches in syncHoneybear (game3.js:9838). Trigger: Watch him walk and breathe..
+- **sight: PRESENT.** builds/demo345/game3.js:8497 — surface "g.clear()" then round belly, seam, and a stitch eye (:8627). Card :9322 "THE HONEYBEAR".
+- **sound: PRESENT.** builds/demo345/game3.js:2041 — signatureVoice calls honeybearHum (:1799). Glimpse also calls it (:10101) on a 9000ms gate.
+- **touch: PRESENT.** builds/demo345/game3.js:13098 — impactSound(materialForKind). surface is absent from :296 so M1.
+- **smell: PRESENT.** builds/demo345/world.js:363 — surface 0xff5fa0, class S-SWEET (:420). Halo :10187 uses scentColorFor. Branch eyes are dark 0x120c04 (:8589), not the 0xff7a00 fallthrough (g.clear).
+- **taste: PRESENT.** builds/demo345/game3.js:8544 — belly sphere and small ears. M6 key :1004 "round belly, small ears".
+- **time: PRESENT.** builds/demo345/world.js:6444 — HONEYBEAR_BREATH_MS = 3600; syncHoneybear :9828 swells the belly. Hum notes are 340ms (:6455).
 
-Work: None — all six channels are engaged directly.
+Work still open: Head materials are outside the halo mat list (:8587). Body halo still takes 0xff5fa0. Touch is M1.
 
 ### C-092 — F-GAME-120 (standing rift crosses from its own cell's ground)
 
-Present 2 of 6. Shipped: no. Missing: sound, smell, taste, time.
+Tree demo165 -> demo166. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:13777 — return sub.groundHeightAt(realmId, Math.floor(x), Math.floor(z)). The ring is placed at end.feetY (game3.js:13847), so it stands on the edited ground. Trigger: Open a rift and look at the ring on the cell you are standing on..
-- **sound: PARTIAL.** builds/demo345/game3.js:14204 — sfx.travelSound("rift"). The own-cell comment (game3.js:14175) says this shared rift release is the sound and no second sound is made. Trigger: Walk the approach line through the standing rift until the crossing completes..
-- **touch: PRESENT.** builds/demo345/game3.js:14203 — m4Touch(74, { surface: landingSurfaceMaterial() }). Row 74 is the far-cell landing (game3.js:381); m4Touch plays impactSound. Trigger: Complete a crossed transit and land on the far cell..
-- **smell: PARTIAL.** builds/demo345/game3.js:13821 — scentSurfaceTint(paletteFor(other.realmId).accent, scentSurfaceClass("rift")). The tint is the shared rift class S-GLIMMER (world.js:436), not a scent of the own-cell rule. Trigger: Look at the standing ring..
-- **taste: PARTIAL.** builds/demo345/game3.js:13820 — new THREE.TorusGeometry(geo.radius, geo.tube, 10, geo.segments). The torus is the shared rift ring; approachProgress (world.js:5714) adds no silhouette. Trigger: Look at the ring you walk through..
-- **time: ABSENT.** builds/demo345/world.js:5714 — export function approachProgress. Searched transitStep and approachProgress: the own-cell rule is a spatial frame. pulseRift (game3.js:14218) is the shared ring breath, not this rule. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:13770 — standFeetY returns "sub.groundHeightAt" so the ring's feetY is the edited cell, not generation's heightAt.
+- **sound: PARTIAL.** builds/demo345/game3.js:14204 — landing "sfx.travelSound(\"rift\")". travelRecipe rift (:771) has pitchHz null. No transitPitchFor in game3.js. Shared verb.
+- **touch: PRESENT.** builds/demo345/game3.js:14203 — "m4Touch(74)" A5 surface material on the far-cell landing (:381).
+- **smell: ABSENT.** builds/demo345/game3.js:13770 — the fix sets feetY. It does not paint a scent class.
+- **taste: ABSENT.** builds/demo345/game3.js:13770 — ground height, not a new silhouette.
+- **time: ABSENT.** builds/demo345/game3.js:13770 — a placement correction. Ring pulse (:14218) is the shared shimmer, not this item.
 
-Work: Give the own-cell completion in endTransit its own travelRecipe contour instead of the shared rift release. Tint the ring from a class that belongs to the edited-ground crossing, not the shared rift S-GLIMMER. Give the own-cell ring a shapeRecipe of its own in showRiftEnd. Animate the approach in transitStep on a clock that belongs to this crossing.
+Work still open: Own sight is the ring sitting on the edited cell. Audio is the shared rift travel recipe.
 
 ### C-093 — F-GAME-119 landscape + the grid (playable at any reasonable resolution)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo167 -> demo168. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/page3.html:1081 — @media (max-width: 680px), (pointer: coarse). The short-height landscape block (page3.html:1178) restacks stick, grid, and panels so they do not share pixels. Trigger: Resize the window narrow, short, or to a coarse pointer and look at the HUD..
-- **sound: ABSENT.** builds/demo345/game3.js:503 — seam: null, why: "F-GAME-119 is page3.html CSS layout". Searched the media queries and game3.js: the layout has no sound. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/page3.html:1125 — #bottombar { bottom: 54px. Searched the media queries and game3.js: no impactSound on a grid cell or layout change. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/page3.html:1094 — #hearts { font-size: calc(15px * var(--nf-text)). Searched the F-GAME-119 rules: they change size and position, not a scent-class accent. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/page3.html:1108 — #menu ... { width: 94vw; height: 88dvh. Searched shapeRecipe: the grid is CSS boxes, not a silhouette of this item. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/page3.html:1217 — @media (max-height: 700px). Searched the F-GAME-119 blocks: the layout is static rules, with no cycle or animation of the grid. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/page3.html:1075 — the grid condition is "a narrow window OR a coarse pointer". :1178 short-height query flattens the touch grid to 5-wide.
+- **sound: ABSENT.** builds/demo345/page3.html:1178 — CSS only.
+- **touch: ABSENT.** builds/demo345/game3.js:503 — row 75 seam null, no impact on the grid.
+- **smell: ABSENT.** builds/demo345/page3.html:1178 — no scent accent.
+- **taste: ABSENT.** builds/demo345/page3.html:1178 — no silhouette.
+- **time: ABSENT.** builds/demo345/page3.html:1178 — static layout.
 
-Work: Play a designed uiSound from a viewport-grid seam when the F-GAME-119 media query restacks the HUD. Call impactSound from that same layout seam. Tint a grid edge with scentUiAccent. Give the restacked cluster a shapeRecipe silhouette. Animate the restack over time in the F-GAME-119 rules.
+Work still open: Sight of the grid only.
 
 ### C-094 — The Long-Ears (Pillar redesign, F-GAME-90 slice 4)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo169 -> demo170. On exo: yes. Shipped: no. Cells not PRESENT: 1.
 
-- **sight: PRESENT.** builds/demo345/game3.js:9016 — body.scale.set(0.8, 1.45, 0.8). The long-ear face is added at game3.js:9032 and the ear pivots turn in syncLongEars (game3.js:9889). Trigger: Meet a pillar-kind monster and look at the face and ears..
-- **sound: PRESENT.** builds/demo345/game3.js:9904 — sfx.longearsTick(). longearsTick (game3.js:1819) plays two tones at LONGEARS_TICK_HZ, only inside 6 cells. Trigger: Stand within 6 cells of the Long-Ears and wait out the tick cycle..
-- **touch: PRESENT.** builds/demo345/game3.js:13098 — sfx.impactSound(materialForKind(best.kind), "A1", swingLanded). pillar resolves to M3 (game3.js:297). Trigger: Land a strike on the Long-Ears..
-- **smell: PRESENT.** builds/demo345/world.js:361 — pillar: 0xc7b06f, class S-STONE (world.js:415). The approach halo paints that hex on his emissive (game3.js:10187). Trigger: Approach the Long-Ears inside the scent ramp..
-- **taste: PRESENT.** builds/demo345/game3.js:1015 — pillar: "tall, narrow, capital slab". The capital slab and plinth are the mesh (game3.js:9019), with the ear columns above the white face. Trigger: Look at the Long-Ears from near and from far..
-- **time: PRESENT.** builds/demo345/world.js:6484 — LONGEARS_EAR_FOX_LAG_MS = 300 and LONGEARS_EAR_BEHIND_LAG_MS = 900. The lids blink on LONGEARS_BLINK_CYCLE_MS (world.js:6508) and strides rest LONGEARS_REST_TICKS (world.js:6534). Trigger: Watch the ears lag and the eyes blink..
+- **sight: PRESENT.** builds/demo345/game3.js:9006 — pillar column and capital, then :9032 the face and two ear columns. Card :9334 "THE LONG-EARS".
+- **sound: PRESENT.** builds/demo345/game3.js:2042 — signatureVoice calls longearsTick (:1817), two tones at LONGEARS_TICK_HZ, audible inside 6 cells (world.js:6544).
+- **touch: PRESENT.** builds/demo345/game3.js:13098 — impactSound(materialForKind). pillar is M3 (:297).
+- **smell: PARTIAL.** builds/demo345/world.js:361 — pillar scent 0xc7b06f, halo :10187. Shared eye ternary still 0xf0c860 (:8305) and the branch does not clear it. Face eyes are black (:9065).
+- **taste: PRESENT.** builds/demo345/game3.js:9016 — tall body scale 0.8,1.45,0.8 plus ear columns. M6 key :1015 "tall, narrow, capital slab".
+- **time: PRESENT.** builds/demo345/world.js:6548 — LONGEARS_TICK_CYCLE_MS = 3600, two ticks never three (:6545). syncLongEars drives the ears.
 
-Work: None — all six channels are engaged directly.
+Work still open: Smell is partial: halo is 0xc7b06f but the uncleared shared eyes stay 0xf0c860.
 
 ### C-095 — F-GAME-114 (the guardian never enters the wall)
 
-Present 0 of 6. Shipped: no. Missing: sight, sound, touch, smell, taste, time.
+Tree demo171 -> demo172. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PARTIAL.** builds/demo345/world.js:4538 — if (m.kind === "guardian" && (npx !== oldPx || npy !== oldPy)). The sweep holds the body outside Hall solids (world.js:4686), so the mesh never draws inside the wall, but nothing paints the stop. Trigger: Fight the guardian in the Hall and watch him meet a pillar or the perimeter..
-- **sound: ABSENT.** builds/demo345/game3.js:418 — seam: null, why: "no wall-stop event exists in code — the guardian gate has no contact handler". Searched _guardianBodyClearAt for sfx: none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/world.js:4656 — _guardianBodyClearAt. Searched the sweep and the M4 row: the gate refuses the cell and zeroes velocity, and it never calls impactSound. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/world.js:4667 — const H = GUARDIAN_BODY_HALF_BLOCKS. Searched the body-clear test: it reads isSolid, and it sets no scent-class colour. The guardian's own halo is not this gate. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/world.js:1056 — export const GUARDIAN_BODY_HALF_BLOCKS = 0.8. Searched shapeRecipe for this gate: the half-extent is a number, not a silhouette of the wall-stop. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/world.js:4541 — const steps = Math.max(1, Math.ceil(d / 0.2)). Searched the sweep: the samples are along one step, not a cycle, decay, or animation of the gate. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/world.js:4547 — a refused sweep "npy = oldPy" or holds position, so the visible guardian stays off Hall solids.
+- **sound: ABSENT.** builds/demo345/game3.js:418 — row 77 seam null: "no wall-stop event". No sound on the hold.
+- **touch: ABSENT.** builds/demo345/game3.js:418 — "the guardian gate has no contact handler". No impactSound.
+- **smell: ABSENT.** builds/demo345/world.js:4656 — a clearance test, no scent paint.
+- **taste: ABSENT.** builds/demo345/world.js:1056 — GUARDIAN_BODY_HALF_BLOCKS = 0.8 is a collision box, not a new silhouette.
+- **time: PRESENT.** builds/demo345/world.js:4541 — the step is sampled every 0.2 cell along the displacement, and a blocked move zeroes velocity.
 
-Work: Draw a stop mark on the guardian mesh when sweptClear refuses the step in _monsterMove. Play a designed wall-stop voice from that refusal. Call impactSound from the same refusal (the body meeting Hall brick). Tint that stop with the guardian's S-METAL accent. Give the refused body box a visible silhouette in the Hall. Hold the refusal across a timed settle instead of an instant velocity zero.
+Work still open: The player sees him stop at the wall. No contact sound and no scent.
 
 ### C-096 — The Prince (Mesa redesign, F-GAME-90 slice 5)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo173 -> demo174. On exo: yes. Shipped: no. Cells not PRESENT: 0.
 
-- **sight: PRESENT.** builds/demo345/game3.js:9137 — const princeHeadMesh = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.42, 0.38). The mesa cap stands under the stag head (game3.js:9116), and syncPrince turns the head (game3.js:9928). Trigger: Meet a mesa-kind monster and look at the stag on the cap..
-- **sound: PRESENT.** builds/demo345/game3.js:9954 — sfx.princeBranchSnap(bearingDeg). signatureVoice routes mesa to that snap (game3.js:2043), panned off his true bearing (game3.js:1830). Trigger: Engage the Prince, or come into scent range for the reveal snap..
-- **touch: PRESENT.** builds/demo345/game3.js:13098 — sfx.impactSound(materialForKind(best.kind), "A1", swingLanded). mesa resolves to M3 (game3.js:297). Trigger: Land a strike on the Prince..
-- **smell: PRESENT.** builds/demo345/world.js:361 — mesa: 0xd9a441, class S-STONE (world.js:415). The halo lerps that hex onto his emissive (game3.js:10187). Trigger: Approach the Prince inside the scent ramp..
-- **taste: PRESENT.** builds/demo345/game3.js:1016 — mesa: "low, wide, flat-topped cap". body.scale.set(1.5, 0.6, 1.3) (game3.js:9116) with the stag head and uneven antlers. Trigger: Look at the Prince..
-- **time: PRESENT.** builds/demo345/game3.js:9927 — u.princeHeadYaw = princeHeadYaw(cur, targetYaw, dt). The comment names a constant 12 degrees/s, and cold-realm breath scales in the same sync (game3.js:9947). Trigger: Watch his head turn toward you, or stand with him in a cold realm..
+- **sight: PRESENT.** builds/demo345/game3.js:9107 — low wide mesa, then :9125 stag head, antlers, ears, doubled shine, off-sun shadow. Card :9335 "THE PRINCE".
+- **sound: PRESENT.** builds/demo345/game3.js:2043 — signatureVoice calls princeBranchSnap (:1822), panned ~40 degrees off. syncPrince fires it once on engage (:9950).
+- **touch: PRESENT.** builds/demo345/game3.js:13098 — impactSound(materialForKind). mesa is M3 (:297).
+- **smell: PRESENT.** builds/demo345/world.js:361 — mesa 0xd9a441, class S-STONE (:415). Eye ternary :8305 is the same 0xd9a441. Halo :10187 uses scentColorFor.
+- **taste: PRESENT.** builds/demo345/game3.js:9116 — body scale 1.5, 0.6, 1.3 and antler points. M6 key :1016 "low, wide, flat-topped cap".
+- **time: PRESENT.** builds/demo345/world.js:6579 — PRINCE_HEAD_TURN_DEG_PER_S = 12. syncPrince :9928 steps the head every frame.
 
-Work: None — all six channels are engaged directly.
+Work still open: Ear-flick is C-097, not this body. Eyes match the scent hex.
 
 ### C-097 — Prince ear-flick trigger wiring
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo175 -> demo176. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:9937 — if (u.princeEars) { const f = flick ? 0.55 : 0; u.princeEars.left.rotation.x = f. The flick window is 220 ms after the due time. Trigger: Cause the Prince to make a strike or spit sound, then watch his ears half a second later..
-- **sound: PRESENT.** builds/demo345/game3.js:9941 — sfx.signatureVoice("mesa", Math.atan2(state.pos.z - p.z, state.pos.x - p.x) * 180 / Math.PI). It fires once per flick, and signatureVoice plays princeBranchSnap. Trigger: Wait for the ear-flick to begin..
-- **touch: PARTIAL.** builds/demo345/game3.js:9935 — m4Touch(79, { kind: "prince" }). The call is on the sound-ledger edge, not a body contact, and kind "prince" is not the mesa material (materialForKind falls through to M1). Trigger: The Prince records a causing sound (_lastSoundAt)..
-- **smell: ABSENT.** builds/demo345/game3.js:9937 — u.princeEars.left.rotation.x = f. Searched princeEarFlickAt and the ear pose: the flick writes rotation only, no scent-class colour. Trigger: no player trigger.
-- **taste: PARTIAL.** builds/demo345/game3.js:9131 — ears that flick half a second late. The ears are the Prince mesh's appendages; the wiring adds no shapeRecipe of its own. Trigger: Look at his ears when they flick..
-- **time: PRESENT.** builds/demo345/world.js:6663 — export const PRINCE_EAR_FLICK_DELAY_MS = 500. princeEarFlickDue waits that long, then the pose holds under 220 ms (game3.js:9936). Trigger: Make him sound, then wait half a second..
+- **sight: PRESENT.** builds/demo345/game3.js:9937 — while flick, "u.princeEars.left.rotation.x = f" with f = 0.55. Ears are on the mesa head, not a new body.
+- **sound: PRESENT.** builds/demo345/game3.js:9941 — when the flick begins, "sfx.signatureVoice(\"mesa\", bearing)" which is princeBranchSnap.
+- **touch: PARTIAL.** builds/demo345/game3.js:9935 — m4Touch(79, {kind: \"prince\"}). Row 79 uses materialForKind. \"prince\" is not in IMPACT_KIND_MATERIAL (:296) so the impact is M1, not mesa M3.
+- **smell: ABSENT.** builds/demo345/game3.js:9937 — rotation only. No new scent color.
+- **taste: ABSENT.** builds/demo345/game3.js:9937 — the ears already belong to the prince mesh. No new silhouette.
+- **time: PRESENT.** builds/demo345/world.js:6663 — PRINCE_EAR_FLICK_DELAY_MS = 500. The pose lasts "now - princeEarFlickAt < 220" (game3.js:9936).
 
-Work: Call m4Touch(79) with kind "mesa" from a contact with the ear meshes, not from the sound-ledger edge. Tint the flicking ears with the mesa S-STONE accent for the flick window. Give the flick a shapeRecipe deformation of the ears in syncPrince.
+Work still open: Touch fires, but the kind string is \"prince\" so the material falls through to M1 flesh instead of the mesa's M3 stone.
 
 ### C-098 — The Bouncer (new kind bouncer, F-GAME-90 section 4)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo177 -> demo178. On exo: yes. Shipped: no. Cells not PRESENT: 0.
 
-- **sight: PRESENT.** builds/demo345/game3.js:9226 — new THREE.BoxGeometry(0.07, 0.86, 0.86) stripes, plus spring tori (game3.js:9239). syncBouncer lifts the mesh on the arc (game3.js:9975). Trigger: Meet a bouncer in Nova Prime and watch him bounce..
-- **sound: PRESENT.** builds/demo345/game3.js:1856 — this.tone(BOUNCER_SPRING_HZ, { type: "triangle", peak: BOUNCER_SPRING_GAIN, decay: 0.22, slide: -180 }). syncBouncer calls bouncerSpring before each landing (game3.js:9989). Trigger: Stay near a bouncing Bouncer through a landing..
-- **touch: PRESENT.** builds/demo345/game3.js:13098 — sfx.impactSound(materialForKind(best.kind), "A1", swingLanded). bouncer resolves to M4 (game3.js:297). Trigger: Land a strike on the Bouncer..
-- **smell: PRESENT.** builds/demo345/world.js:361 — bouncer: 0xffa726, class S-METAL (world.js:414). The halo swells with the bounce count and peaks on the hang (game3.js:10176). Trigger: Approach the Bouncer and watch the halo through a hang..
-- **taste: PRESENT.** builds/demo345/game3.js:1018 — bouncer: "long, striped, spring hindquarters". body.scale.set(1.35, 0.78, 0.8) with individually meshed stripes and coil hindquarters (game3.js:9221). Trigger: Look at the Bouncer..
-- **time: PRESENT.** builds/demo345/world.js:6703 — BOUNCER_APEX_HANG_MS = 350 and BOUNCER_BOUNCE_FRAMES = 47. bouncerArcAt rises, hangs, and falls (world.js:6719). Trigger: Watch one full bounce, including the hang..
+- **sight: PRESENT.** builds/demo345/game3.js:9210 — long body, individual stripes, spring coils, articulated tail. Card :9337 "THE BOUNCER".
+- **sound: PRESENT.** builds/demo345/game3.js:1856 — bouncerSpring "this.tone(BOUNCER_SPRING_HZ)". signatureVoice has no bouncer branch (:2040). syncBouncer :9989 fires the spring.
+- **touch: PRESENT.** builds/demo345/game3.js:13098 — impactSound(materialForKind). bouncer is M4 (:297).
+- **smell: PRESENT.** builds/demo345/world.js:361 — bouncer 0xffa726, class S-METAL (:414). Eye ternary :8305 is 0xffa726. Stripes use secondary 0xd9822b (:375, mesh :9223). Halo :10176 swells with the arc.
+- **taste: PRESENT.** builds/demo345/game3.js:9231 — spring toruses and a five-segment tail. M6 key :1018 "long, striped, spring hindquarters".
+- **time: PRESENT.** builds/demo345/world.js:6703 — BOUNCER_APEX_HANG_MS = 350, 47 frames (:6704), spring lead 180ms (:6709). syncBouncer adds the arc to mesh.position.y.
 
-Work: None — all six channels are engaged directly.
+Work still open: Chirp frequency retune is C-101. This grade is the body.
 
 ### C-099 — The Small One (new kind smallone, F-GAME-90 section 4)
 
-Present 6 of 6. Shipped: no. Missing: none.
+Tree demo179 -> demo180. On exo: yes. Shipped: no. Cells not PRESENT: 1.
 
-- **sight: PRESENT.** builds/demo345/game3.js:9286 — g.scale.setScalar(SMALLONE_BODY_SCALE). The ears are +25% (game3.js:9295), and syncSmallOne leans and dips him (game3.js:10032). Trigger: Meet a smallone and swing at him..
-- **sound: PRESENT.** builds/demo345/game3.js:1896 — this.tone(SMALLONE_VOICE_HZ, { type: "sine", peak: SMALLONE_VOICE_GAIN, decay: SMALLONE_VOICE_MS / 1000, slide: 120 }). syncSmallOne plays it once per startle (game3.js:10037), and signatureVoice routes smallone here (game3.js:2044). Trigger: Swing at the Small One, or come into scent range..
-- **touch: PRESENT.** builds/demo345/game3.js:13098 — sfx.impactSound(materialForKind(best.kind), "A1", swingLanded). smallone is not in IMPACT_KIND_MATERIAL, so the contact is M1 (game3.js:303). Trigger: Land a strike that he does not dodge..
-- **smell: PRESENT.** builds/demo345/world.js:363 — smallone: 0xb8a0ff, class S-GLIMMER (world.js:419). The halo lerps that hex onto his emissive (game3.js:10187). Trigger: Approach the Small One inside the scent ramp..
-- **taste: PRESENT.** builds/demo345/game3.js:1019 — smallone: "smallest body, ×0.6". The group scale is SMALLONE_BODY_SCALE and the ears are the large note (game3.js:9276). Trigger: Look at the Small One beside any other kind..
-- **time: PRESENT.** builds/demo345/world.js:6810 — smallOneFlinchPoseAt returns a sine across SMALLONE_FLINCH_LEAD_MS (120). syncSmallOne poses that curve (game3.js:10031). Trigger: Start a swing aimed at him and watch the 120 ms startle..
+- **sight: PRESENT.** builds/demo345/game3.js:9275 — g.scale SMALLONE_BODY_SCALE, large ears, no g.clear(). Card :9338 "THE SMALL ONE".
+- **sound: PRESENT.** builds/demo345/game3.js:2044 — signatureVoice calls smallOneVoice (:1896). syncSmallOne :10037 plays it once per flinch.
+- **touch: PRESENT.** builds/demo345/game3.js:13098 — impactSound(materialForKind). smallone is absent from :296 so M1.
+- **smell: PARTIAL.** builds/demo345/world.js:363 — smallone 0xb8a0ff, class S-GLIMMER (:419), and the halo uses it (:10187). The eye ternary falls through to 0xff7a00 (:8305). The smallone branch never overrides eyeMat.
+- **taste: PRESENT.** builds/demo345/game3.js:9286 — group scale 0.6 and ears at SMALLONE_EAR_SCALE. M6 key :1019 "smallest body, ×0.6".
+- **time: PRESENT.** builds/demo345/world.js:6784 — SMALLONE_FLINCH_LEAD_MS = 120. syncSmallOne poses the crouch across that window (:10032).
 
-Work: None — all six channels are engaged directly.
+Work still open: Smell is partial: halo is 0xb8a0ff, shared eyes stay 0xff7a00. Dodge is C-111.
 
 ### C-100 — Snapshot/persistence engine (proposals 1+3)
 
-Present 1 of 6. Shipped: no. Missing: sight, touch, smell, taste, time.
+Tree demo181 -> demo182. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PARTIAL.** builds/demo345/game3.js:17466 — el.textContent = "You're signed in: your marks save to the shared map as you make them." recordSnapshot (game3.js:4247) writes the index and paints nothing of the snapshot itself. Trigger: Open the menu save row, or take a snapshot (reaching the Deep Stone calls recordSnapshot("quest"))..
-- **sound: PRESENT.** builds/demo345/game3.js:733 — save: { filterType: "lowpass", filterFreq: 540, duration: 0.45, contour: "seat" }. recordSnapshot calls m5Seam(82, "ui", "save") (game3.js:4254). Trigger: Take a snapshot (the quest reach, or any recordSnapshot caller)..
-- **touch: PARTIAL.** builds/demo345/game3.js:4252 — m4Touch(82, {}). Row 82 is "the snapshot taken (DERIVED: glass shutter)" (game3.js:410). impactSound fires, but the player never touches a shutter. Trigger: A snapshot write runs..
-- **smell: ABSENT.** builds/demo345/game3.js:4247 — function recordSnapshot(trigger). Searched the snapshot index and the save panel: no SCENT_COLORS, halo, or scentUiAccent on the write. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/persistence.js:1 — snapshot trigger index + discovery state. Searched shapeRecipe: the engine is an append-only index, not a silhouette. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:4248 — const entry = { trigger, ee: currentEE(Date.now()). Searched recordSnapshot: the timestamp is stored. It is not a cycle, decay, or animation of the snapshot. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:4242 — snapshotIndex is localStorage. surfaceRecipe (:1395) has no snapshot kind to display it.
+- **sound: ABSENT.** builds/demo345/game3.js:4254 — m5Seam(82, \"ui\", \"save\") is not a Q6/BA display of the record. No snapshot surface.
+- **touch: ABSENT.** builds/demo345/game3.js:4252 — m4Touch(82) fires on the write, but nothing in surfaceRecipe shows the snapshot.
+- **smell: ABSENT.** builds/demo345/game3.js:4235 — index and scroll lines. No scent hex.
+- **taste: ABSENT.** builds/demo345/game3.js:4235 — no silhouette.
+- **time: ABSENT.** builds/demo345/game3.js:4241 — oldest-first queue to a scroll. Not a player duration.
 
-Work: Paint the new snapshot entry in renderSaveState when recordSnapshot returns. Call the glass impact from a player contact with a snapshot control, not from the write itself. Tint that control with scentUiAccent("S-COLD") for the glass shutter. Give the snapshot a shapeRecipe mark. Animate the index entry in over a hold in recordSnapshot.
+Work still open: Internal. ui save and the glass impact at recordSnapshot are not a player surface. Q6 shows deathrecord/report/visualbar, not this engine.
 
 ### C-101 — F-GAME-121 (Bouncer chirp frequency retune 2400->560 Hz)
 
-Present 1 of 6. Shipped: no. Missing: sight, touch, smell, taste, time.
+Tree demo183 -> demo184. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PARTIAL.** builds/demo345/game3.js:10003 — if (u.bouncerHead) u.bouncerHead.rotation.z = -0.28 * q5k. The head tip rides the chirp, but nothing the player sees is 560 Hz rather than 2400. Trigger: Watch the Bouncer as the spring comes due..
-- **sound: PRESENT.** builds/demo345/world.js:6710 — export const BOUNCER_SPRING_HZ = 560. bouncerSpring plays that constant (game3.js:1856). Trigger: Stay near a Bouncer until the spring sounds, 180 ms before a landing..
-- **touch: PARTIAL.** builds/demo345/game3.js:9990 — m4Touch(83, { kind: "bouncer" }). Row 83 names this retune (game3.js:379), but the impact fires from bouncerSpringDue, not from the player touching him. Trigger: The bounce clock reaches the spring-due point..
-- **smell: ABSENT.** builds/demo345/world.js:6710 — BOUNCER_SPRING_HZ = 560. Searched the chirp tell and bouncerSpring: the retune sets a frequency, not a scent-class colour. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:1153 — decayMs: 220 on tellRecipe("chirp"). Searched shapeRecipe for the chirp: the retune has no silhouette. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/world.js:6709 — BOUNCER_SPRING_LEAD_MS = 180. The lead and the 220 ms tell are the bounce clock; the retune itself is a fixed 560 Hz. Trigger: Listen across a landing..
+- **sight: ABSENT.** builds/demo345/world.js:6710 — the retune is BOUNCER_SPRING_HZ = 560, a tone. The coil flick is tellRecipe chirp (game3.js:1150), a later tell, not the frequency.
+- **sound: PRESENT.** builds/demo345/game3.js:1856 — bouncerSpring "this.tone(BOUNCER_SPRING_HZ, {type: \"triangle\"...". world.js:6710 sets that constant to 560.
+- **touch: ABSENT.** builds/demo345/game3.js:9990 — m4Touch(83) is a later impact on the same spring, not the frequency change.
+- **smell: ABSENT.** builds/demo345/world.js:6710 — a hertz constant. No color.
+- **taste: ABSENT.** builds/demo345/world.js:6710 — no silhouette change.
+- **time: ABSENT.** builds/demo345/world.js:6709 — the 180ms lead belongs to the bouncer body, not this retune.
 
-Work: Show the 560 Hz retune on the chirp pose in syncBouncer (a visible mark that is this frequency). Fire m4Touch(83) when the player contacts the Bouncer during the chirp, not only from bouncerSpringDue. Tint the chirp pose with the bouncer S-METAL accent. Give the chirp a shapeRecipe deformation. Make the 560 Hz tone itself sweep or decay as this item's clock inside bouncerSpring.
+Work still open: Graded as the chirp frequency only. The bouncer body is C-098.
 
 ### C-102 — F-GAME-122 (Bouncer attackability, strikeTarget follows visible body)
 
-Present 1 of 6. Shipped: no. Missing: sight, sound, smell, taste, time.
+Tree demo185 -> demo186. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PARTIAL.** builds/demo345/game3.js:12950 — const body = new THREE.Vector3(p.x, p.y + 0.82 + bouncerMeshYOffsetAt(performance.now()), p.z). The ray follows the seen body and head, but the hit flash is the shared strike tell, not a surface of this fix. Trigger: Aim at a Bouncer who is in the air and strike..
-- **sound: PARTIAL.** builds/demo345/game3.js:833 — if (m && m.kind === "bouncer") m5Seam(84, "own"). family "own" records only (game3.js:811); the noise is the shared swing and monsterHurt. Trigger: Land the corrected strike..
-- **touch: PRESENT.** builds/demo345/game3.js:13098 — sfx.impactSound(materialForKind(best.kind), "A1", swingLanded). The best target is the body the ray followed (game3.js:13063). Trigger: Strike the Bouncer's visible body or head..
-- **smell: ABSENT.** builds/demo345/game3.js:12939 — F-GAME-122: for the bouncer only, the targeting read follows the body the player sees. Searched strikeTarget: no scent colour is written. Trigger: no player trigger.
-- **taste: PARTIAL.** builds/demo345/game3.js:12953 — centers = [body, head]. The points are the Bouncer's existing silhouette; this fix adds no shapeRecipe. Trigger: Aim at the body or the head..
-- **time: PARTIAL.** builds/demo345/game3.js:12950 — bouncerMeshYOffsetAt(performance.now()). The ray samples the bounce clock; the clock is bouncerArcAt, not a mechanism of the targeting fix. Trigger: Strike while he is rising or hanging..
+- **sight: PRESENT.** builds/demo345/game3.js:12949 — for bouncer only, the ray tests body centre "p.y + 0.82 + bouncerMeshYOffsetAt" and the head point 0.23 above it.
+- **sound: ABSENT.** builds/demo345/game3.js:12939 — the change is the targeting read. It adds no voice.
+- **touch: PRESENT.** builds/demo345/game3.js:13063 — tryStrike uses strikeTarget, and a landed hit calls impactSound(materialForKind) (:13098), M4 for bouncer.
+- **smell: ABSENT.** builds/demo345/game3.js:12949 — positions only. No scent.
+- **taste: ABSENT.** builds/demo345/game3.js:12949 — no new silhouette.
+- **time: ABSENT.** builds/demo345/game3.js:12950 — it reads the arc at performance.now(). It adds no duration of its own.
 
-Work: Draw the accepted body and head centres in strikeTarget so the player sees the hit volume. Play a bouncer-attack voice from m5LandedStrikeRows instead of family "own". Tint those centres with S-METAL while they are the aim. Give the aim volume a shapeRecipe of the visible body. Give strikeTarget its own sample clock instead of reading bouncerMeshYOffsetAt.
+Work still open: Sight is the aim sticking to the visible body. No new voice, scent, or shape.
 
 ### C-103 — F-GAME-123 (mouse auto-capture, capture moving / release stopped)
 
-Present 2 of 6. Shipped: no. Missing: sight, sound, smell, taste.
+Tree demo187 -> demo189. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PARTIAL.** builds/demo345/game3.js:18597 — lockPointer(). The capture hides the cursor by pointer lock, and autoCaptureStep draws no mesh, HUD, text, or colour of its own. Trigger: Move on desktop with no menu open..
-- **sound: PARTIAL.** builds/demo345/game3.js:18616 — m5Seam(85, "ui", "press"). The same edge also sounds rows 107, 110, and 126; the voice is the shared press tick. Trigger: Start moving so the lock lands..
-- **touch: PRESENT.** builds/demo345/game3.js:18509 — if (cause === "auto") { m4Touch(85, {}); m4Touch(126, {}); }. Row 85 is wood A4 (game3.js:402), played when the auto lock answers. Trigger: Move until pointer lock engages..
-- **smell: ABSENT.** builds/demo345/game3.js:18445 — const AUTO_CAPTURE_RELEASE_MS = 750. Searched autoCaptureStep and the pointerlockchange handler: no scent-class colour. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:18556 — function autoCaptureStep(now). Searched shapeRecipe: capture is pointer lock, not a silhouette. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:18602 — if (pointerLocked && now - autoCap.stillSince >= AUTO_CAPTURE_RELEASE_MS). Stillness of 750 ms releases; the re-lock cooldown is 1300 ms (game3.js:18446). Trigger: Stop moving and wait, then move again..
+- **sight: PRESENT.** builds/demo345/game3.js:18590 — while moving and unlocked, autoCaptureStep calls lockPointer. Stopping 750ms calls exitPointerLock (:18602). The look is captured.
+- **sound: PRESENT.** builds/demo345/game3.js:18616 — on the lock edge "m5Seam(85, \"ui\", \"press\")". A UI press, not impact.
+- **touch: PRESENT.** builds/demo345/game3.js:18509 — cause \"auto\" calls m4Touch(85). Row 85 is A4 wood (:402).
+- **smell: ABSENT.** builds/demo345/game3.js:18440 — no scent on the capture.
+- **taste: ABSENT.** builds/demo345/game3.js:18440 — no silhouette.
+- **time: PRESENT.** builds/demo345/game3.js:18445 — RELEASE 750, COOLDOWN 1300, RETRY 500. autoCaptureStep waits on all three (:18592).
 
-Work: Draw a capture mark on the HUD inside autoCaptureStep while the lock is held. Play a capture voice from the auto cause only, not the shared press shared with rows 107, 110, and 126. Tint that mark with scentUiAccent. Give the capture mark a shapeRecipe.
+Work still open: No scent or shape. The 1300ms cooldown and 500ms retry are this tree's numbers.
 
 ### C-104 — F-GAME-124 (Nova Heart fully heals)
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, time.
+Tree demo190 -> demo191. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:20314 — state.hp = state.maxHp. syncHud then paints full hearts (game3.js:15948, class heart full) and the stone sprite dims once claimed (game3.js:9448). Trigger: Reach the Deep Stone in the Hall..
-- **sound: PARTIAL.** builds/demo345/game3.js:20319 — sfx.chime(); sfx.melody([1, 4, 9, 11, 9], { gap: 130 }). Those are the quest fanfare on the same branch; the hp write has no heal voice of its own. Trigger: Reach the Deep Stone..
-- **touch: ABSENT.** builds/demo345/game3.js:20312 — if (sub.checkQuest(...)). Searched the true branch: no impactSound on meeting the stone. recordSnapshot's glass touch is the snapshot, not this heal. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:6307 — gold strands (#f9dd74 over #cc964d over #a46e3f) and rose rim #a14a56. Searched heartCanvas and #hearts: those colours are not a scent class. HUD hearts are cyan (page3.html:248). Trigger: no player trigger.
-- **taste: PRESENT.** builds/demo345/game3.js:6313 — function heartPath draws two lobes, a centre notch, and a point. The sprite at the stone uses that canvas (game3.js:9437). Trigger: Look at the Heart floating over the Deep Stone..
-- **time: PARTIAL.** builds/demo345/game3.js:9446 — const pulse = 0.5 + 0.5 * Math.sin(now / 640). The sprite breathes, but the heal is one assignment (game3.js:20314), not a heal over time. Trigger: Watch the Heart, then step onto the stone..
+- **sight: PRESENT.** builds/demo345/game3.js:20314 — reaching the stone sets "state.hp = state.maxHp" then syncHud (:20325), which writes #hpnum.
+- **sound: PRESENT.** builds/demo345/game3.js:20319 — the same reach plays "sfx.chime()" and "sfx.melody([1, 4, 9, 11, 9])" plus BEAT-quest.
+- **touch: ABSENT.** builds/demo345/game3.js:20314 — the heal assigns hp. No impactSound on that line.
+- **smell: ABSENT.** builds/demo345/game3.js:20314 — no scent hex on the heal.
+- **taste: ABSENT.** builds/demo345/game3.js:981 — shapeRecipe heart-piece is "wiring deferred". The heal does not change a silhouette.
+- **time: ABSENT.** builds/demo345/game3.js:20322 — toast 9000 is a toast timer. The hp write is instant.
 
-Work: Play a heal voice in the checkQuest-true branch beside state.hp = state.maxHp, separate from the quest chime. Call impactSound when the fox meets the Deep Stone in that branch. Tint the heart sprite or the filled #hearts from a scent class. Fill state.hp across the stone heart's pulse in stepStoneHeart instead of one assignment.
+Work still open: HP fills and the quest chime plays. No impact, scent, shape, or heal duration.
 
 ### C-105 — F-GAME-125 (portals in 168 empty, frames render destination)
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, time.
+Tree demo192 -> demo197. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:14543 — new THREE.MeshBasicMaterial({ map: pane.rt.texture. buildViewportPaneView renders the destination scene into that target (game3.js:14372); a failed build leaves the frame empty (game3.js:14531). Trigger: Enter the Workshop (portal 168) and look at a viewport frame..
-- **sound: ABSENT.** builds/demo345/game3.js:14447 — function renderViewportPane. Searched renderViewportPane, syncViewports, and stepViewportPanes: no sfx on the picture. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:14525 — const pane = { vp, x: p.x, z: p.z. Searched the pane build: no impactSound when the destination texture is applied. useViewport's contact is the later hand-on-frame. Trigger: no player trigger.
-- **smell: PARTIAL.** builds/demo345/game3.js:14329 — return scentSurfaceTint(..., scentSurfaceClass("frame")). The bars wear S-GLIMMER, but the picture itself is destination fog and sun (game3.js:14374), which are not smell. Trigger: Look at a Workshop frame..
-- **taste: PRESENT.** builds/demo345/game3.js:14523 — mkBar(W, T, 0, H / 2) and the three other bars, W = 1.7, H = 2.3, around the inner plane. That frame is the silhouette. Trigger: Look at a Workshop viewport..
-- **time: ABSENT.** builds/demo345/game3.js:14552 — renderViewportPane(pane, performance.now()). The sync render is one shot. The per-frame refresh is stepViewportPanes, graded on C-109. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:14528 — each workshop pane gets a WebGLRenderTarget(160, 220) mapped on a plane (:14543). renderViewportPane :14461 renders the destination scene into it.
+- **sound: PARTIAL.** builds/demo345/game3.js:763 — travelRecipe(\"portal\") is one contour, pitchHz null, no transitPitchFor. A keyed cross reuses it (:14658). sfx.portal() (:2126) is the same shared chord.
+- **touch: ABSENT.** builds/demo345/game3.js:447 — row 87's frame had no contact. useViewport's m4bTouch(121) is Graphics #6, a later row.
+- **smell: PRESENT.** builds/demo345/game3.js:14329 — viewportFrameColor tints the frame with scentSurfaceClass(\"frame\"), S-GLIMMER (:436), at the accent cap.
+- **taste: ABSENT.** builds/demo345/game3.js:14518 — frame bars are chrome. No shapeRecipe for the pane.
+- **time: ABSENT.** builds/demo345/game3.js:14342 — the per-frame pane rotation is marked EE 2367, a later graphics row, not this item's own clock.
 
-Work: Play a designed destination voice from renderViewportPane when a frame first shows its scene. Call impactSound when that texture is applied to the pane. Tint the destination picture's accent with the frame's S-GLIMMER, not only the bars, and not the destination fog. Animate the first fill of the pane in syncViewports.
+Work still open: Pixels are in the frame. Audio is the shared portal/rift recipe with no per-destination pitch.
 
 ### C-106 — Lost-features port (F-GAME-84 giver seats S2-S10 + S-Joi, F-GAME-67..72)
 
-Present 5 of 6. Shipped: no. Missing: smell.
+Tree demo195 (PR #3) -> demo197. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:5465 — mesh = buildGiverMesh(giver); scene.add(mesh). Seated givers stand on their cells; Joi has no placement (questgivers.js:274). Joy's talk-pulse swells her (game3.js:11129) and the Penny face is the page font (page3.html:119). Trigger: Walk up to a seated giver, or listen to Joy speak..
-- **sound: PRESENT.** builds/demo345/game3.js:5666 — sfx.giverVoice(giver.id, "offer"). giverVoiceRecipe covers seren through joi (game3.js:695) with an offer rise and a complete settle. Trigger: Step into a giver's meet range, or complete their quest..
-- **touch: PRESENT.** builds/demo345/game3.js:5667 — m4Touch(47, {}). The same call fires on complete (game3.js:5679) and on Joi's offer (game3.js:5642); row 47 plays impactSound beside the voice. Trigger: Accept or complete a giver quest by walking up..
-- **smell: ABSENT.** builds/demo345/game3.js:5337 — const col = new THREE.Color(pal.accent).lerp(new THREE.Color(pal.accent2), mix). The figure's emissive is the realm palette, which is not smell. Searched giverTick for a scent class: none. Trigger: no player trigger.
-- **taste: PRESENT.** builds/demo345/game3.js:5340 — new THREE.BoxGeometry(0.55, 0.75, 0.4) body plus a head, then a hat-brim, ear-columns, or shoulder-studs from shapeRecipe("collect", entry.id) (game3.js:5349). Givers use this mesh (game3.js:5455). Trigger: Look at a seated giver..
-- **time: PRESENT.** builds/demo345/world.js:1799 — joyTalkPulse returns a phrase sine times a syllabic ripple of currentTime. stepJoy applies it while Joy is speaking (game3.js:11115). Trigger: Let Joy's narration play and watch her swell with the stream..
+- **sight: PARTIAL.** builds/demo345/game3.js:5459 — syncGiverMeshes builds a mesh per QUEST_GIVERS entry, but :5460 Joi "places nothing". Penny font is page3.html:114. Talk-pulse scales Joy (:11126). Sword damage 2 is world.js:1857, a number.
+- **sound: PRESENT.** builds/demo345/game3.js:5666 — "sfx.giverVoice(giver.id, \"offer\")" at approach. Q3_GIVER_ORDER (:695) lists seren through joi.
+- **touch: ABSENT.** builds/demo345/game3.js:395 — row 47 is Seren (an earlier slice), not this port. No impact on the ported seats.
+- **smell: ABSENT.** builds/demo345/game3.js:5337 — giver color is palette accent lerped to accent2, a realm palette, not a scent-class halo.
+- **taste: PARTIAL.** builds/demo345/game3.js:5349 — buildCollectMesh applies shapeRecipe(\"collect\") proportions and one appendage. Joi has no mesh, so she has no silhouette.
+- **time: ABSENT.** builds/demo345/game3.js:11115 — joyTalkPulse follows the narration clock. That is Joy's voice timing, not this port's own duration.
 
-Work: Tint buildGiverMesh's emissive from scentClass of the giver, not from paletteFor accent.
+Work still open: Batch is incomplete on screen: seated givers render and speak; Joi has no body. Realm-accent color is not smell.
 
 ### C-107 — Auto-attack preference (EE 1857 item, default ON, persisted; gates mouse-hold repeat)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo198 -> demo200. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:17603 — $("menu-autoattack-state").textContent = SETTINGS.autoAttack ? "on" : "off". The row starts on (page3.html:1736) and the note says holding the mouse keeps striking (game3.js:18356). Default is autoAttack: true (game3.js:4451). Trigger: Open the menu and read Auto-attack, then click it..
-- **sound: PRESENT.** builds/demo345/game3.js:18354 — m5Seam(92, "ui", "press"). The press tick plays on the answer, after the setting has flipped. Trigger: Click the Auto-attack menu row..
-- **touch: PARTIAL.** builds/demo345/game3.js:18787 — if (!canvasClickAction() && SETTINGS.autoAttack). The preference gates the hold, but the menu click itself never calls impactSound; the repeated strike uses the shared blow. Trigger: Turn auto-attack on, lock the pointer, and hold the mouse button..
-- **smell: ABSENT.** builds/demo345/page3.html:1736 — Auto-attack <span class="st" id="menu-autoattack-state">on. Searched the row and the click handler: no scent-class accent. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:18349 — $("menu-autoattack").addEventListener("click". Searched shapeRecipe: the preference is a menu label, not a silhouette. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:18427 — const MOUSE_HOLD_REPEAT_MS = 250. The hold interval keeps striking only while SETTINGS.autoAttack is on (game3.js:18788). Trigger: Hold the mouse button with auto-attack on..
+- **sight: PRESENT.** builds/demo345/page3.html:1736 — #menu-autoattack "Auto-attack" and #menu-autoattack-state. game3.js:17603 writes on/off. Default true (:4451).
+- **sound: PRESENT.** builds/demo345/game3.js:18354 — the click "m5Seam(92, \"ui\", \"press\")" after the setting flips.
+- **touch: ABSENT.** builds/demo345/game3.js:18787 — the hold arms only if canvasClickAction() is false, but that function always returns true (:18747) and never calls tryStrike. The toggle itself does not call impactSound.
+- **smell: ABSENT.** builds/demo345/page3.html:1736 — a menu row, no scent accent.
+- **taste: ABSENT.** builds/demo345/page3.html:1736 — no silhouette.
+- **time: PARTIAL.** builds/demo345/game3.js:18428 — MOUSE_HOLD_REPEAT_MS = 250 is written, but the interval at :18788 never starts because the arming condition is dead.
 
-Work: Call impactSound from the menu-autoattack click, not only from the strikes the hold repeats. Tint #menu-autoattack-state with scentUiAccent. Give the on/off state a shapeRecipe mark beside the label.
+Work still open: The control and its press tick work. The hold never reaches tryStrike, so there is no impact, and the 250ms cadence does not run.
 
 ### C-108 — True proximity auto-attack (EE 1955 item, no input needed)
 
-Present 3 of 6. Shipped: no. Missing: sound, smell, taste.
+Tree demo201 -> demo205. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/game3.js:13054 — showSwing(). stepProximityAuto calls tryStrike (game3.js:13043), and showSwing starts the swept arc (game3.js:12293). Trigger: Stand beside a seen monster with auto-attack on, no button held, and no menu open..
-- **sound: PARTIAL.** builds/demo345/game3.js:13055 — sfx.noise({ peak: 0.08, decay: 0.08, freq: 2000 }). That is the shared swing noise. The proximity tick has no voice of its own. Trigger: Let the proximity tick fire..
-- **touch: PRESENT.** builds/demo345/game3.js:12823 — if (auto) m4Touch(92, c). m4AutoSwing is set only inside stepProximityAuto (game3.js:13042), and the landed blow also plays impactSound A1. Trigger: Let the fox strike a monster beside or behind you..
-- **smell: ABSENT.** builds/demo345/game3.js:12979 — function proximityTarget(). Searched the radius read and stepProximityAuto: no scent colour. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:13006 — function stepProximityAuto(now). Searched shapeRecipe: the tick is a radius strike, not a silhouette. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:18428 — const PROX_AUTO_MS = 500. stepProximityAuto returns until that gap has passed (game3.js:13009). Trigger: Stay in range and let the strikes repeat on the half-second..
+- **sight: PRESENT.** builds/demo345/game3.js:13043 — stepProximityAuto calls tryStrike({target}), and tryStrike calls showSwing (:13054) which sets swingT so the arc draws.
+- **sound: PRESENT.** builds/demo345/game3.js:13055 — the swing "sfx.noise({peak: 0.08, decay: 0.08, freq: 2000})" before impact. A landed hit also calls monsterHurt (:13094).
+- **touch: PRESENT.** builds/demo345/game3.js:13098 — on a landed hit "sfx.impactSound(materialForKind(best.kind), \"A1\"" and A3. m4StrikeContact marks row 92 when m4AutoSwing (:13100).
+- **smell: ABSENT.** builds/demo345/game3.js:13006 — no scent on the tick.
+- **taste: ABSENT.** builds/demo345/game3.js:13006 — no silhouette.
+- **time: PRESENT.** builds/demo345/game3.js:18429 — PROX_AUTO_MS = 500. stepProximityAuto returns while "now - lastProxAt < PROX_AUTO_MS" (:13009).
 
-Work: Play a proximity voice from stepProximityAuto, separate from tryStrike's shared swing noise. Tint the proximity target with a scent-class accent when the tick arms. Give the unaimed strike a shapeRecipe mark at the target.
+Work still open: No scent or shape. Cadence in this tree is 500ms, not 1300.
 
 ### C-109 — Portal live-view (EE 1915 item, each portal frame shows its destination)
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, taste.
+Tree demo206 -> demo208. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:14487 — renderViewportPane(pane, now). Plain panes reposition live critters before the render (game3.js:14450), one non-held pane per frame, nearest first. Trigger: Stand in the Workshop and watch a viewport while something moves at its destination..
-- **sound: ABSENT.** builds/demo345/game3.js:14467 — function stepViewportPanes(now). Searched the refresh: no sfx. The picture updates in silence. Trigger: no player trigger.
-- **touch: PARTIAL.** builds/demo345/game3.js:14568 — m4bTouch(121, {}). That is the hand on the frame in useViewport, a shared Graphics #6 seam, not a contact of the live refresh. Trigger: Aim at a viewport and use it..
-- **smell: PARTIAL.** builds/demo345/game3.js:14329 — scentSurfaceTint(..., scentSurfaceClass("frame")). The bars wear S-GLIMMER; the live picture is destination fog and light (game3.js:14374), which are not smell. Trigger: Look at a live pane..
-- **taste: PARTIAL.** builds/demo345/game3.js:14517 — const W = 1.7, H = 2.3, T = 0.09. The frame silhouette is the same bars as the still picture; the live view adds a texture, not a shape. Trigger: Look at the frame..
-- **time: PRESENT.** builds/demo345/game3.js:14342 — ONE non-held pane re-renders per frame, round-robin, nearest frame first. viewportPaneCursor advances in stepViewportPanes (game3.js:14485). Trigger: Stay in the Workshop and let the panes take turns..
+- **sight: PRESENT.** builds/demo345/game3.js:13731 — renderPortalView renders the far scene into portalRT, and the rift disc maps that texture (:13834). Workshop panes re-render live critters (:14450).
+- **sound: PARTIAL.** builds/demo345/game3.js:13895 — opening plays sfx.portal() and travelSound(\"rift\", {preview:true}). Both are shared. travelRecipe portal (:763) has no pitchHz. No transitPitchFor.
+- **touch: ABSENT.** builds/demo345/game3.js:14568 — useViewport's m4bTouch(121) is Graphics #6, not this live-view.
+- **smell: PRESENT.** builds/demo345/game3.js:14329 — the pane frame wears scentSurfaceClass(\"frame\") S-GLIMMER. The rift ring uses scentSurfaceClass(\"rift\") (:13821).
+- **taste: ABSENT.** builds/demo345/game3.js:13731 — a render target, not a new silhouette.
+- **time: PRESENT.** builds/demo345/game3.js:13708 — rift redraw cadence is 0 / 120 / 500 ms by distance. stepViewportPanes (:14467) re-renders one pane per frame.
 
-Work: Play a live-view voice from renderViewportPane when a pane refreshes. Call impactSound from that refresh, not only from useViewport. Tint the live picture's accent with S-GLIMMER instead of destination fog. Give the refreshing pane a shapeRecipe deformation that is the live view.
+Work still open: Frames show destination pixels and refresh. Audio is still the shared portal chord, with no per-destination pitch.
 
 ### C-110 — Death-band mechanism fix (F-GAME-44 sibling, rear-hemisphere gate + landing re-check)
 
-Present 0 of 6. Shipped: no. Missing: sight, sound, touch, smell, taste, time.
+Tree demo209 -> demo210. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PARTIAL.** builds/demo345/game3.js:12052 — damagePopup("it lunges — wide", "#d8f4ff", ev.monsterId). A refused lunge shows that word; a refused spit or shadow-spit draws nothing. Trigger: Let a monster lunge from behind you, beyond 1.5 blocks..
-- **sound: ABSENT.** builds/demo345/game3.js:437 — seam: null, why: "no death-band crossing event located". Searched the D1/D2 block: the refuse path plays no sfx. The spit noise is only on fightLands (game3.js:12049). Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:12042 — if (_odx * _odx + _odz * _odz > 1.5 * 1.5). Searched the rear-hemisphere test: it clears fightLands and never calls impactSound. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:12025 — D1 — fox-side rear-hemisphere gate. Searched the gate: no scent-class colour. The wide-lunge popup colour is not a class hex. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:12033 — the distance is recomputed from the fox's landing-time cell. Searched shapeRecipe: the gate is a dot-product test, not a silhouette. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/world.js:1494 — export const DEATH_BAND_TICKS = 6. deathBandStep counts that hold down (world.js:4038), but the rear-hemisphere gate itself is an instant geometry test. Trigger: Take a lunge or spit that the band holds, and wait out the fight ticks..
+- **sight: PARTIAL.** builds/demo345/game3.js:12051 — a refused lunge only pops "it lunges — wide". There is no band graphic. The rear-hemisphere test is :12042.
+- **sound: ABSENT.** builds/demo345/game3.js:12049 — the spit noise is inside "if (fightLands)". A refused event does not sound. Row 95 seam is null (:437).
+- **touch: ABSENT.** builds/demo345/game3.js:437 — "no death-band crossing event". No impactSound on the gate.
+- **smell: ABSENT.** builds/demo345/game3.js:12032 — a boolean gate. No scent.
+- **taste: ABSENT.** builds/demo345/game3.js:12032 — no silhouette.
+- **time: PRESENT.** builds/demo345/world.js:1494 — DEATH_BAND_TICKS = 6. :4038 counts it down with deathBandStep on the fight clock beside recoil.
 
-Work: Draw the rear-hemisphere refusal for spit as well as lunge in stepFightEvents. Play a designed miss voice on that refusal. Call impactSound when the gate turns a blow aside. Tint the refusal with S-DANGER. Give the band a shapeRecipe arc behind the fox. Drive the D1/D2 refusal off deathBandStep's countdown instead of a one-test clear.
+Work still open: The player mostly notices a miss. The six-tick hold is real and not drawn.
 
 ### C-111 — Small One dodge mechanic, The Scatter (F-GAME-126)
 
-Present 2 of 6. Shipped: no. Missing: sight, smell, taste, time.
+Tree demo211 -> demo212. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PARTIAL.** builds/demo345/game3.js:12787 — const SMALLONE_DODGE_POPUP = "he scatters — the blow finds air". damagePopup shows that line (game3.js:13083). His body is not moved; the dodge only zeroes the strike count. Trigger: Strike the Small One and roll under 0.30..
-- **sound: PRESENT.** builds/demo345/game3.js:734 — dodge: { filterFreq: 1400, duration: 0.18, contour: "brush-past" }. m5Seam(96, "ui", "dodge") plays it (game3.js:13082). Trigger: Land a swing he dodges..
-- **touch: PRESENT.** builds/demo345/game3.js:13084 — m4Touch(96, { kind: best.kind }). Row 96 is the Small One's dodge contact (game3.js:377); smallone resolves to M1. Trigger: Strike him when the roll is a dodge..
-- **smell: ABSENT.** builds/demo345/game3.js:13083 — damagePopup(SMALLONE_DODGE_POPUP, "#d8f4ff"). Searched smallOneSwingOutcome: the popup colour is not a scent class, and the dodge sets no halo. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/world.js:6804 — export function smallOneDodgeOutcome(r). Searched the dodge: it changes a count, and it has no shapeRecipe or body silhouette of a scatter. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/world.js:6802 — SMALLONE_DODGE_THRESHOLD = 0.30. Searched the roll: it is one draw per swing. The startle window that blocks a second dodge is the flinch pose, not a scatter animation. Trigger: no player trigger.
+- **sight: PARTIAL.** builds/demo345/game3.js:13083 — a dodge shows SMALLONE_DODGE_POPUP "he scatters — the blow finds air" (:12787). No separate scatter mesh; the crouch is the small one's flinch.
+- **sound: PRESENT.** builds/demo345/game3.js:13082 — "m5Seam(96, \"ui\", \"dodge\")". Q3_UI dodge is a 0.18s brush (:734), not impact.
+- **touch: PRESENT.** builds/demo345/game3.js:13084 — "m4Touch(96, {kind: best.kind})" A5 through materialForKind. smallone falls through to M1.
+- **smell: ABSENT.** builds/demo345/game3.js:12807 — the outcome is a roll. No new scent.
+- **taste: ABSENT.** builds/demo345/world.js:6804 — smallOneDodgeOutcome returns dodge/extra/normal. No silhouette change.
+- **time: PRESENT.** builds/demo345/game3.js:12805 — a swing inside the previous flinch window (SMALLONE_FLINCH_LEAD_MS 120) skips the roll. The window is the scatter's clock.
 
-Work: Move the Small One mesh on a scatter pose in syncSmallOne when the outcome is dodge, not only the popup. Tint that pose with his S-GLIMMER halo. Give the scatter a shapeRecipe displacement. Play the dodge across a timed arc instead of an instant count of 0.
+Work still open: The dodge is a popup, a brush sound, and an M1 impact. No new body, scent, or shape.
 
 ### C-112 — F-GAME-127 (enemy locomotion, enemies walk or run, never teleport)
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, taste.
+Tree demo213 -> demo217. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10228 — mesh.position.set(target3.x, target3.y, target3.z). The position is interpMonsterPos between the last two ticks (world.js:1277); a jump above MONSTER_SNAP_CELLS snaps instead of sliding. Trigger: Watch a hunting monster cross the ground..
-- **sound: ABSENT.** builds/demo345/game3.js:441 — seam: null, why: "enemy steps are a per-frame pose, with no step-contact event". Searched interpMonsterPos and the mesh sync: no footstep sfx. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/world.js:1208 — MONSTER_SNAP_CELLS = 2.0. Searched the interpolator and the mesh placement: no impactSound on a step. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/world.js:1277 — export function interpMonsterPos. Searched the blend: it returns px/py only, no scent colour. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:20560 — monsterRenderAlpha. Searched the locomotion path: it moves the existing mesh, and it adds no silhouette. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:1207 — MONSTER_TICK_MS = 650. monsterRenderAlpha is (now - lastTickAt) / MONSTER_TICK_MS (game3.js:20561), and the interval is that same constant (game3.js:20583). Trigger: Watch a monster between ticks..
+- **sight: PRESENT.** builds/demo345/game3.js:10228 — syncMonsterMeshes sets the mesh from interpMonsterPos instead of chasing the raw cell. A snap over 2 cells is not interpolated (world.js:1281).
+- **sound: ABSENT.** builds/demo345/game3.js:441 — row 97 seam null: "no step-contact event". No footstep for the walk.
+- **touch: ABSENT.** builds/demo345/game3.js:441 — no impactSound on a step.
+- **smell: ABSENT.** builds/demo345/world.js:1277 — position interpolation only.
+- **taste: ABSENT.** builds/demo345/world.js:1277 — no silhouette change.
+- **time: PRESENT.** builds/demo345/world.js:1207 — MONSTER_TICK_MS = 650. monsterRenderAlpha (game3.js:20561) is (now - lastTickAt) / that period. The interval is the same constant (:20583).
 
-Work: Play a step voice from the interpolated pose when a monster's feet cycle. Call impactSound on that step contact. Tint the moving body with its kind scent for the stride. Give the walk a shapeRecipe gait on the mesh, not only a position blend.
+Work still open: The walk is visible and timed at 650ms. No step sound or impact.
 
 ### C-113 — F-GAME-128 (galaxies move slowly)
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, taste.
+Tree demo218 -> demo219. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:20360 — skyGalaxies.rotation.y = galaxyDriftAngle(now / 1000). The glow discs take the same angle (game3.js:20361). Trigger: Look at the sky and wait..
-- **sound: ABSENT.** builds/demo345/game3.js:442 — seam: null, why: "design-named at-risk: no touch seam exists". Searched galaxyDriftAngle and the sky rotation: no sfx. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/world.js:8401 — GALAXY_DRIFT_RAD_PER_SEC = Math.PI * 2 / 3600. Searched the drift: it is a rotation of the dome, with no impactSound. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/world.js:8150 — galaxyTint: mixHex(pal.accent, pal.hemiSky, 0.4). That tint is sky light inside atmosphereFor. Scent does not ride sky. Searched the drift: it changes azimuth only. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/world.js:8402 — export function galaxyDriftAngle. Searched the rate: it rotates the existing discs and adds no silhouette. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:8401 — one full turn per 3600 s (0.1 deg/s). galaxyDriftAngle multiplies elapsed seconds by that rate (world.js:8403). Trigger: Watch the sky long enough for the drift to read..
+- **sight: PRESENT.** builds/demo345/game3.js:20360 — skyGalaxies.rotation.y = galaxyDriftAngle(now / 1000), and the glow discs follow.
+- **sound: ABSENT.** builds/demo345/game3.js:442 — row 98 seam null: "no touch seam". No galaxy sound.
+- **touch: ABSENT.** builds/demo345/game3.js:442 — no impact.
+- **smell: ABSENT.** builds/demo345/game3.js:20360 — a sky rotation. Sky color is not smell.
+- **taste: ABSENT.** builds/demo345/game3.js:20360 — no silhouette.
+- **time: PRESENT.** builds/demo345/world.js:8401 — GALAXY_DRIFT_RAD_PER_SEC = Math.PI * 2 / 3600, one full turn in 3600s.
 
-Work: Play a sky voice from the drift in the frame that sets skyGalaxies.rotation. Call impactSound only if a sky-facing contact exists; otherwise add one on the galaxy disc. Put the drift colour on an emissive or UI accent, not galaxyTint in the sky. Give the slow turn a shapeRecipe of the disc that changes with the angle.
+Work still open: Slow sky motion only. Not a scent.
 
 ### C-114 — F-GAME-129 (too much text)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo220 -> demo222. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:15422 — the guide shows one page at a time, and a paragraph longer than 30 words is paged. While a toast stands, banter waits (game3.js:3650) instead of stacking. Trigger: Open the guide, or trigger Joy's line while a toast is up..
-- **sound: ABSENT.** builds/demo345/game3.js:426 — seam: null, why: "no scroll/tap event on a text surface". Searched guidePagesFor and banterSay: no sfx on the page cut. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:15427 — function guidePagesFor(lines). Searched the pager and the prose defer: no impactSound. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:3650 — one prose channel at a time. Searched the guide pages and the banter defer: no scent-class accent on the text. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:15431 — if (words.length <= 30) { pages.push(para). The cut is words on a page. A text label is not taste. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:3656 — banterDeferTimer waits until toast._visibleUntil. That is a toast duration, which is not this item's time. The pages themselves do not advance on a clock. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:16008 — #invline "names only what is carried". :16052 the standing quest sentence no longer stands on the play surface.
+- **sound: ABSENT.** builds/demo345/game3.js:426 — row 99 seam null: "no scroll/tap event on a text surface".
+- **touch: ABSENT.** builds/demo345/game3.js:426 — no impact on the cut.
+- **smell: ABSENT.** builds/demo345/game3.js:16008 — text removal, no scent.
+- **taste: ABSENT.** builds/demo345/game3.js:16008 — no silhouette.
+- **time: ABSENT.** builds/demo345/game3.js:16008 — a standing cut, not a duration.
 
-Work: Play a page voice from guidePagesFor when a step advances a page. Call impactSound on that page turn. Tint the guide page mark with scentUiAccent. Give the page a shapeRecipe card. Advance the waiting pages on guidePagesFor's own clock, not the toast timer.
+Work still open: Less text on the play HUD. No other channel.
 
 ### C-115 — F-GAME-130 (mobile panels hide behind menu buttons)
 
-Present 3 of 6. Shipped: no. Missing: smell, taste, time.
+Tree demo223 -> demo224. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/page3.html:1149 — #topleft, #topright, #guide, #instrument { display: none; }. On a phone the play surface opens clean, and the menu rows reopen those panels (game3.js:18377). Trigger: Open the game on a narrow or coarse-pointer viewport and look at the HUD, then open the menu..
-- **sound: PRESENT.** builds/demo345/game3.js:18268 — sfx.uiSound(open ? "open" : "close"). The click is the button that opens the hidden panels (game3.js:18269). Trigger: On a phone, press the more-menu button..
-- **touch: PRESENT.** builds/demo345/game3.js:18269 — m4Touch(100, {}). Row 100 is wood A4, "the more-menu fold click" (game3.js:398). Trigger: Press the more-menu button..
-- **smell: ABSENT.** builds/demo345/page3.html:1140 — on a phone the play surface opens clean. Searched the hide rules and the menu wiring: no scent-class accent. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:15467 — const MOBILE_PANEL_Q = "(max-width: 680px), (pointer: coarse)". Searched shapeRecipe: hiding panels is display, not a silhouette. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:15468 — let guideParked = true. Searched guideMobileParked and the CSS hide: the park is a static display until a click, not a cycle or animation. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/page3.html:1149 — on a phone "#topleft, #topright, #guide, #instrument { display: none }" and #bottomright keeps only #btn-menu.
+- **sound: PRESENT.** builds/demo345/game3.js:18268 — the more-menu fold "sfx.uiSound(open ? \"open\" : \"close\")".
+- **touch: PRESENT.** builds/demo345/game3.js:18269 — "m4Touch(100, {})" A4 wood on that fold (:398).
+- **smell: ABSENT.** builds/demo345/page3.html:1149 — display rules, no scent accent.
+- **taste: ABSENT.** builds/demo345/page3.html:1149 — no silhouette.
+- **time: ABSENT.** builds/demo345/page3.html:1149 — panels are hidden or shown. No duration.
 
-Work: Tint the menu rows that reopen the parked panels with scentUiAccent. Give the parked-panel button a shapeRecipe mark. Animate the hide and the reveal in the F-GAME-130 phone rules.
+Work still open: The hide is visual. The fold has a UI sound and a wood impact. No scent, shape, or clock.
 
 ### C-116 — EXE+1 R2 Graphics #1 - realm palettes & colour identity (F-GAME-7/F-GAME-65)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo225 -> demo228. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:7350 — sun.color.set(light.sunColor); sun.position.set(light.sunPosition...). applyRealmPalette dresses fog, hemisphere, and chunk tint from lightFor / derivedPaletteFor (world.js:316). SUN_TARGET separates the realms (world.js:540). Trigger: Enter a realm and look at the light, fog, and ground tint..
-- **sound: ABSENT.** builds/demo345/game3.js:413 — seam: null, why: "no 'first landing after a realm-entry palette change' event exists". Searched applyRealmPalette: no sfx. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:7340 — function applyRealmPalette(realmId). Searched the apply: it sets colours and light, and it never calls impactSound. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/world.js:325 — fog: darkHex(k1, 0.16), sun: mixHex(k3, 0xffffff, 0.68). Realm palette, fog, and sun are not smell. Searched applyRealmPalette for SCENT_COLORS: none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/world.js:316 — export function derivedPaletteFor. Searched the palette record: it is colours, not a shapeRecipe. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:7360 — appliedPaletteRealm = realmId. Searched the apply: it runs on entry. The sun targets are fixed angles, not a cycle of this palette. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:7340 — applyRealmPalette sets scene.background, fog, hemi, sun, and chunk tint from viewPalette/viewLight.
+- **sound: ABSENT.** builds/demo345/game3.js:413 — row 101 seam null. The palette apply plays no sound.
+- **touch: ABSENT.** builds/demo345/game3.js:413 — "no first landing after a realm-entry palette change" event.
+- **smell: ABSENT.** builds/demo345/game3.js:7344 — fog, sky, and terrain tint. Those are not smell.
+- **taste: ABSENT.** builds/demo345/game3.js:7340 — colors, not a silhouette.
+- **time: ABSENT.** builds/demo345/game3.js:7340 — applied once per realm entry. No palette duration.
 
-Work: Play a realm-entry voice from applyRealmPalette. Call impactSound on the first landing after that apply. Put the realm identity on an emissive, halo, or UI accent, not on fog, sky, or the sun. Give the palette a shapeRecipe mark in the HUD. Cycle the applied light in applyRealmPalette instead of a one-shot set.
+Work still open: Realm colors are sight. Fog, sky, and terrain tint are not smell.
 
 ### C-117 — EXE+1 R2 Graphics #2 - atmosphere stack (F-GAME-110/111/112)
 
-Present 5 of 6. Shipped: no. Missing: taste.
+Tree demo229 -> demo232. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/game3.js:7352 — sun.position.set(light.sunPosition[0], light.sunPosition[1], light.sunPosition[2]). Delta's river is a real surface (game3.js:8035) and the air is 240 motes (game3.js:20491). Trigger: Enter a realm and look at the sun, and enter Delta Wood for the river and the drifting air..
-- **sound: PRESENT.** builds/demo345/game3.js:20553 — sfx.windGain.gain.setTargetAtTime(0.02 + 0.06 * w.strength, sfx.ctx.currentTime, 0.4). The bed reads windFor, the same wind the motes use. Trigger: Stand in a realm and listen to the air as the wind strength changes..
-- **touch: PRESENT.** builds/demo345/game3.js:11617 — m4Touch(66, {}); m4Touch(102, {}). Row 102 is the stack's water contact, material M9, once per river entry (game3.js:387). Trigger: Step into Delta Wood's river..
-- **smell: PRESENT.** builds/demo345/game3.js:20451 — wm.material.emissive.setHex(rec.hex). rec.hex is SCENT_CLASSES["S-WATER"].hex (game3.js:20445), on the water mesh, not on fog or the sun. Trigger: Wade the river or stand near the water so the sheen runs..
-- **taste: ABSENT.** builds/demo345/game3.js:8056 — new THREE.MeshLambertMaterial on a merged strip of quads. Searched the water, motes, and sun: a flat sheet, points, and a light, and no shapeRecipe of the stack. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:799 — turning one full circle per 65,536 ticks. stepWater bobs the surface on a sine (game3.js:20416) and the wind ruffles that bob. Trigger: Watch the river and the motes..
+- **sight: PRESENT.** builds/demo345/game3.js:20520 — stepAtmosphere reads weatherFor and sets mote size, opacity, fall, and kind (cinder lift, leaf flutter).
+- **sound: PRESENT.** builds/demo345/game3.js:1511 — "stepAtmosphere prices this gain from windFor every frame, so a gust is audible". :20553 writes windGain.
+- **touch: PRESENT.** builds/demo345/game3.js:11617 — river entry also "m4Touch(102, {})", row 102 A5 fixed M9 (:387).
+- **smell: ABSENT.** builds/demo345/game3.js:20546 — fog drift changes near/far only. "Colour never moves" (:20545).
+- **taste: ABSENT.** builds/demo345/game3.js:20520 — motes, not a silhouette.
+- **time: PRESENT.** builds/demo345/game3.js:20519 — wind sampled every 50ms of now, fog breath period 9000ms.
 
-Work: Give the river strip or the mote field a shapeRecipe silhouette in the water mesh, not a flat quad sheet.
+Work still open: Same stack as C-084, plus realm air kinds. Still no scent and no shape.
 
 ### C-118 — EXE+1 R2 Graphics #3 - the sky & galaxies (F-GAME-70; F-GAME-128)
 
-Present 3 of 6. Shipped: no. Missing: sound, touch, smell.
+Tree demo233 -> demo234. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:7406 — "skyGalaxies = mkPoints(allGalaxyPoints" adds the galaxy points. The spiral glow discs are added just below, at 7430. Trigger: look up; the sky group follows the camera every frame.
-- **sound: ABSENT.** builds/demo345/world.js:385 — "export function scentGalaxyTintFor" is a colour helper and is never called. Searched game3.js and world.js for a galaxy or sky sfx call; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:414 — row 103 seam null, "no sky-facing surface set exists at the landing seam". Searched for m4Touch(103); no call. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/world.js:8150 — "galaxyTint: mixHex(pal.accent, pal.hemiSky, 0.4)" is atmosphere, and sky is not smell. Searched SCENT_COLORS for a galaxy class; none. Trigger: no player trigger.
-- **taste: PRESENT.** builds/demo345/game3.js:7452 — "for (let arm = 0; arm < g.arms; arm++)" draws that galaxy's own spiral arms on its glow disc. Trigger: look up at a named galaxy.
-- **time: PRESENT.** builds/demo345/game3.js:20360 — "skyGalaxies.rotation.y = galaxyDriftAngle(now / 1000)". world.js:8401 sets one full turn per 3600 s. Trigger: stay in the world; the discs turn with elapsed time.
+- **sight: PRESENT.** builds/demo345/game3.js:7370 — a gradient dome, starfield, and galaxy points in skyGroup, "visible in normal play". Drift is :20360.
+- **sound: ABSENT.** builds/demo345/game3.js:414 — row 103 seam null. No sky sound.
+- **touch: ABSENT.** builds/demo345/game3.js:414 — "no sky-facing surface set exists at the landing seam".
+- **smell: ABSENT.** builds/demo345/game3.js:7361 — "the sky's horizon is the applied fog". Sky and fog are not smell.
+- **taste: ABSENT.** builds/demo345/game3.js:7370 — points and a dome, not a shapeRecipe body.
+- **time: PRESENT.** builds/demo345/world.js:8401 — the dome turns at GALAXY_DRIFT_RAD_PER_SEC, a full turn in 3600s, applied at game3.js:20360.
 
-Work: Sound: give the sky its own cue in buildSky or the drift step, not a shared sting. Touch: call impactSound from a sky-facing contact in the landing seam that row 103 currently leaves null. Smell: tint the galaxy glow from a SCENT class halo, not atmosphereFor().galaxyTint.
+Work still open: Sky and the slow galaxy turn. Not smell.
 
 ### C-119 — EXE+1 R2 Graphics #4 - ExoSand presence (F-GAME-77)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo235 -> demo237. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:3909 — "applyThermalTint()" rewrites chunk vertex colours from the thermal field. world.js:2642 — "THERMAL_HEAT_TINT = [1, 0.6, 0.26]". Trigger: stand on sand-bearing ground; nearby sand warms.
-- **sound: PRESENT.** builds/demo345/game3.js:3905 — "sfx.warmBreath({})" on the field's firstWarm edge, the sand's own breath via playMeltVoice. Trigger: the first time sand near the fox warms.
-- **touch: ABSENT.** builds/demo345/game3.js:415 — row 104 seam null, "no sand-contact edge event at the footstep seam". Searched stepThermal for impactSound; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/world.js:2614 — "warmTintFor" leans the realm accent plus the heat tint onto terrain vertex colours. Searched the thermal pass for scentClassFor or a halo; none. Terrain is not smell. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:924 — "function shapeRecipe(classId, state". shapeRecipe has no sand or thermal class. Searched stepThermal for a mesh silhouette; warmth only recolours existing faces. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:2567 — "THERMAL_WARM_PER_TICK = 0.25" and cool 0.05. game3.js:3896 steps the field every 120 ms and forgets cells the fox leaves. Trigger: stand on sand, then walk away; warmth rises and cools.
+- **sight: PRESENT.** builds/demo345/game3.js:6507 — sand tile "#e6c87c". stepThermal :3909 calls applyThermalTint, which tints warm chunks (:3912).
+- **sound: PRESENT.** builds/demo345/game3.js:3906 — first warm "playBeat(\"BEAT-warmsand\")" beside the discovery note. An event sting, not the music bed.
+- **touch: ABSENT.** builds/demo345/game3.js:415 — row 104 seam null: "no sand-contact edge event at the footstep seam".
+- **smell: ABSENT.** builds/demo345/game3.js:3920 — warmth tints chunk geometry. That is terrain, not a halo or UI accent.
+- **taste: ABSENT.** builds/demo345/game3.js:6507 — a tile color, not a silhouette.
+- **time: PRESENT.** builds/demo345/game3.js:3896 — stepThermal returns until 120ms have passed, then thermalTick.
 
-Work: Touch: call impactSound at a sand footstep edge inside stepThermal, the seam row 104 leaves null. Smell: put the warm sand's class on an emissive or halo, not the terrain vertex colour. Taste: give warm sand its own silhouette in shapeRecipe, not the standing sandstone cube.
+Work still open: Sand is visible and the first warm has a beat. The tint is terrain, so not smell. No impact.
 
 ### C-120 — EXE+1 R2 Graphics #5 - ExoSand grains & the melt look (F-GAME-78/F-GAME-79, XS-3)
 
-Present 4 of 6. Shipped: no. Missing: smell, taste.
+Tree demo238 -> demo240. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:3972 — "sandGrainMix" is folded into sand and glass top faces. world.js:2666 — "MELT_SHEEN_FACTOR = [3.0, 1.8, 0.4]" tints melt-state cells. Trigger: look at sand, then melt it after Sand Power is held.
-- **sound: PRESENT.** builds/demo345/game3.js:12604 — "sfx.meltVoice({ cells: r.changed.length" passes the melt's own cells, depth, and flux cap into meltVoice. Trigger: press the melt verb on sand that can flow.
-- **touch: PRESENT.** builds/demo345/game3.js:3844 — "playGrainVoice(sfx, "to")" calls impactSound A9 on sand when grains shift under the paws. Trigger: stand on loose sand while the grain field steps.
-- **smell: PARTIAL.** builds/demo345/game3.js:3800 — grainScentWeights reads scentClassForBlock("SANDSTONE") (S-EARTH) into terrain face colours. Scent must not ride terrain. Trigger: stand where loose sand glints are being recoloured.
-- **taste: PARTIAL.** builds/demo345/world.js:3141 — "export function sandGrainMix(realmId, x, y, z". sandGrainMix only jitters a cube face. The melt slumps columns (applyMelt) but shapeRecipe has no sand or melt class, so the voxel stays a cube. Trigger: look at a sand face or a slumped melt column.
-- **time: PRESENT.** builds/demo345/game3.js:3832 — "const offs = grainDriftOffsets(realm, tick)" moves the glints. The step itself runs on the 120 ms gate at 3829. Trigger: stand on sand and wait; glints drift downwind.
+- **sight: PRESENT.** builds/demo345/game3.js:6511 — glass tile "#cfe8ef". :3966 the grain fold includes GLASS top faces. A melt dirties chunks (:12581) and pops "the sand melts — and flows" (:12607).
+- **sound: ABSENT.** builds/demo345/game3.js:12604 — sfx.meltVoice is marked "Row 105 (W-2)", a later voice, not this look's own channel.
+- **touch: ABSENT.** builds/demo345/game3.js:12601 — the comment says the melt press "now sounds ONLY through this voice" and the M4 touch call was removed.
+- **smell: ABSENT.** builds/demo345/game3.js:6511 — glass and sand tiles are terrain colors, not a scent-class halo.
+- **taste: ABSENT.** builds/demo345/game3.js:3966 — grains are vertex colors on faces, not a shapeRecipe silhouette.
+- **time: PRESENT.** builds/demo345/game3.js:12576 — after the first block, the rest "flows on the 120 ms thermalTick (stepMeltFlow, in stepThermal)".
 
-Work: Smell: move the S-EARTH grain colour onto an emissive or halo in stepGrains, off the terrain vertex buffer. Taste: give the grain or the melt pool its own shapeRecipe silhouette instead of a recoloured cube.
+Work still open: The look is the glass face, grains on glass, and the flowing melt. The melt voice is W-2, not this item.
 
 ### C-122 — F-GAME-131 (phone screen busyness fix)
 
-Present 2 of 6. Shipped: no. Missing: sound, smell, taste, time.
+Tree demo241 -> demo243. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/page3.html:1010 — "@media (pointer: coarse) { #actionbar { display: none !important; } }". The satchel dock and sheet are at 1151 and 1157. Trigger: play with a coarse pointer or after a real touch.
-- **sound: ABSENT.** builds/demo345/game3.js:428 — "the touch-row buttons carry only Q3's press uiSound; no distinct touch-row con". row 106's M4 note says the touch row has no sound of its own beyond a later contact call. Searched the F-GAME-131 block for a satchel or busyness cue; none. Trigger: no player trigger.
-- **touch: PRESENT.** builds/demo345/game3.js:20161 — "if (M4B_TOUCH_ROW.has(id)) m4bTouch(106, {})" on the dock's touchstart. Trigger: tap jump, strike, or more on the phone dock.
-- **smell: ABSENT.** builds/demo345/page3.html:1059 — "color: #cfe0ff; border: 1px solid #005f9e". Searched the phone block for scentClass or SCENT_CLASSES; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/page3.html:1058 — "width: 56px; height: 56px; border-radius: 50%". Searched shapeRecipe for a phone or satchel class; none. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/game3.js:20147 — fadeWardline uses "setTimeout(() => { wardFaded = true; }, 700)". That is a toast fade, which is not this item's time. Trigger: on a phone, move the stick after the ward line appears.
+- **sight: PRESENT.** builds/demo345/index.html:1151 — "F-GAME-131: the satchel. The dock keeps jump, strike, run and the satchel stone"; :1163 hides #boss-hpnum; :1159 fades #wardline.
+- **sound: ABSENT.** builds/demo345/index.html:1151 — phone rules are display/opacity only; no sfx call in the F-GAME-131 block.
+- **touch: ABSENT.** builds/demo345/game3.js:494 — M4b row 106 names the dock, a later assignment (C-163), not this layout pass.
+- **smell: ABSENT.** builds/demo345/index.html:1151 — no SCENT_CLASSES / SCENT_COLORS in the phone CSS.
+- **taste: ABSENT.** builds/demo345/index.html:1151 — no shapeRecipe on the satchel or dock.
+- **time: ABSENT.** builds/demo345/index.html:1161 — ward opacity 0.6s is a fade, not the feature's clock.
 
-Work: Sound: play a cue that belongs to the satchel opening in setTouchSheet, not only the dock's contact tick. Smell: tint the dock stones from a scent-class accent. Taste: give the satchel stone its own silhouette in shapeRecipe. Time: replace the 700 ms ward fade with a cycle that changes the dock itself.
+Work still open: sound: a phone-layout sound of its own. touch: an impact at the dock that is this fix, not M4b. smell: a scent-class accent on the satchel. taste: a shapeRecipe silhouette for the dock. time: a temporal law of the layout, not the ward fade.
 
 ### C-123 — F-GAME-132 (mouse drag re-capture, either button)
 
-Present 1 of 6. Shipped: no. Missing: sight, sound, smell, taste, time.
+Tree demo245 -> demo246. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: ABSENT.** builds/demo345/game3.js:18493 — "function dragCaptureBegin(e". dragCaptureBegin only sets dragCap flags. Searched dragCap for a mesh, HUD, or colour; none. Trigger: no player trigger.
-- **sound: ABSENT.** builds/demo345/game3.js:18616 — "m5Seam(107, "own")" records and does not play (m5Seam returns before sfx when family is own). Searched for a drag-capture voice; none. Trigger: no player trigger.
-- **touch: PRESENT.** builds/demo345/game3.js:18511 — "else if (cause === "drag") m4Touch(107, {})", and 18515 calls it again on dragCaptureEnd. Trigger: drag mouse button 0 or 2 starting on the canvas.
-- **smell: ABSENT.** builds/demo345/game3.js:405 — "pointerlockchange: the drag capture's contact; dragCaptureEnd: drag-land conta". row 107's material is blockname:WOOD, a contact stand-in, not a scent class. Searched dragCap for SCENT_; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:924 — "function shapeRecipe(classId, state". shapeRecipe has no capture class. Searched dragCaptureBegin for a silhouette; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:18536 — "if (now - autoCap.lastTryAt < AUTO_CAPTURE_RETRY_MS) return". dragCaptureTry only honours AUTO_CAPTURE_RETRY_MS, a retry wait. Searched dragCap for a cycle that changes the drag; none. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:18493 — dragCaptureBegin arms either button on the canvas; :18540 lockPointer() on dragCaptureTry.
+- **sound: ABSENT.** builds/demo345/game3.js:18616 — m5Seam(107, "own") records only; m5Seam family "own" returns before any player (:810).
+- **touch: ABSENT.** builds/demo345/game3.js:18511 — m4Touch(107) is M4 (C-157), not this capture's own impact.
+- **smell: ABSENT.** builds/demo345/game3.js:18493 — drag capture never reads SCENT_CLASSES.
+- **taste: ABSENT.** builds/demo345/game3.js:18493 — no shapeRecipe on drag capture.
+- **time: ABSENT.** builds/demo345/game3.js:18535 — retry cooldowns only; no temporal law of the drag itself.
 
-Work: Sight: show a capture state on the HUD when dragCap.canvasOrigin locks. Sound: play a drag-capture cue in m4CaptureContact for cause drag; the own seam is silent. Smell: tint that indicator from a scent class, not the wood stand-in. Taste: give the capture indicator its own shapeRecipe. Time: make the drag's retry change the capture over a real interval, not only the 500 ms floor.
+Work still open: sound: a drag-capture sound that is not an M5 "own" record. touch: impactRecipe at drag-begin/land owned by this item. smell: a scent class on the capture. taste: a shape change. time: a duration that is the drag, not a retry floor.
 
 ### C-124 — F-GAME-133 (context-sensitive mouse capture)
 
-Present 2 of 6. Shipped: no. Missing: sight, sound, smell, taste.
+Tree demo247 -> demo248. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: ABSENT.** builds/demo345/game3.js:18475 — "function intentCaptureTry(now". intentCaptureTry only calls lockPointer. Searched intentCap for a HUD or mesh; none. Trigger: no player trigger.
-- **sound: ABSENT.** builds/demo345/game3.js:18616 — "m5Seam(110, "own")" records and does not play. Searched the intent path for a voice; none. Trigger: no player trigger.
-- **touch: PRESENT.** builds/demo345/game3.js:18510 — "else if (cause === "intent") m4Touch(110, {})" when the lock lands. Trigger: move the cursor over the canvas until intent capture locks.
-- **smell: ABSENT.** builds/demo345/game3.js:404 — "pointerlockchange: the intent capture's capture contact (DERIVED". row 110 is blockname:WOOD. Searched intentCap for a scent class; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:924 — "function shapeRecipe(classId, state". no capture class in shapeRecipe. Searched the intent exit for a silhouette; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:18717 — pitch exit requires "nowL - intentCap.exitSince >= INTENT_PITCH_SAT_MS" (500 ms) before exitPointerLock. Trigger: while locked, push into the pitch clamp for half a second, or spin inside the 1500 ms window.
+- **sight: PRESENT.** builds/demo345/game3.js:18475 — intentCaptureTry calls lockPointer when the cursor signals intent and no UI owns the pointer.
+- **sound: ABSENT.** builds/demo345/game3.js:18616 — m5Seam(110, "own") does not play; family "own" returns at :810.
+- **touch: ABSENT.** builds/demo345/game3.js:18510 — m4Touch(110) is the M4 assignment, not this item's impact.
+- **smell: ABSENT.** builds/demo345/game3.js:18455 — intent capture has no scent-class read.
+- **taste: ABSENT.** builds/demo345/game3.js:18455 — no shapeRecipe.
+- **time: ABSENT.** builds/demo345/game3.js:18466 — INTENT_HOLDOFF_MS is a re-entry holdoff, not the capture's own clock.
 
-Work: Sight: show the intent holdoff or the surplus-motion exit on a HUD mark. Sound: play a cue in m4CaptureContact when cause is intent; the own seam is silent. Smell: colour that mark from a scent class. Taste: give the mark its own shapeRecipe.
+Work still open: sound: an intent-capture sound that actually plays. touch: impact at the intent lock owned here. smell: scent class. taste: shape. time: a temporal law of leaving the world, not a holdoff.
 
 ### C-125 — F-GAME-134 (click to place blocks)
 
-Present 4 of 6. Shipped: no. Missing: sound, taste.
+Tree demo249 -> demo250. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:13419 — "sub.setOverride" writes the block and dirtyChunks rebuilds it. 13430 starts the FILL burst. Trigger: click the world while a block is in the pack.
-- **sound: ABSENT.** builds/demo345/game3.js:13432 — "0.5); // Q2 (EE 2469): the placement thock — successful placement only, the pl". the only audio on success is impactSound A4, which is the contact, not a placement voice. Searched tryPlace for another sfx; none. Trigger: no player trigger.
-- **touch: PRESENT.** builds/demo345/game3.js:13432 — "sfx.impactSound(blockMaterialOf(block), "A4", 0.5)" on a successful place. Trigger: click to place against a solid block.
-- **smell: PRESENT.** builds/demo345/game3.js:13364 — "color: SCENT_CLASSES[cls].hex" on the placed block's translucent shell, at the UI alpha cap. Trigger: place a block whose name is in SCENT_BLOCK_CLASS.
-- **taste: PARTIAL.** builds/demo345/game3.js:964 — "return { ...base, primitive:". The block class is a cube. The FILL burst only grows that cube from the floor. Trigger: watch the placed cell for the 260 ms FILL.
-- **time: PRESENT.** builds/demo345/game3.js:1071 — "M6_VOXEL_VERB_MS = 260" and stepM6VoxelVerbs fills the cell over that span. The glow fades over SCENT_GLOW_MS 900. Trigger: place a block and watch the fill finish.
+- **sight: PRESENT.** builds/demo345/game3.js:13419 — sub.setOverride writes the block; :13424 dirtyChunks; :13433 "placed ${def.name} — it stands for everyone".
+- **sound: ABSENT.** builds/demo345/game3.js:13432 — the only player is impactSound A4, which is the touch channel.
+- **touch: PRESENT.** builds/demo345/game3.js:13432 — sfx.impactSound(blockMaterialOf(block), "A4", 0.5); A4 is placement (:283).
+- **smell: ABSENT.** builds/demo345/game3.js:13428 — scentBlockGlow is commented M3 row 111 (C-155), not this place verb's own class law.
+- **taste: ABSENT.** builds/demo345/game3.js:13430 — m6VoxelBurst("place") is M6 (C-156), not shapeRecipe in this verb.
+- **time: ABSENT.** builds/demo345/game3.js:13380 — tryPlace writes immediately; no duration of its own.
 
-Work: Sound: play a placement voice in tryPlace beside the A4 thock, not instead of it. Taste: replace the block class cube in shapeRecipe with a silhouette that is the placed block.
+Work still open: sound: an as-is place sound besides the A4 thock. smell: this verb applying SCENT_BLOCK_CLASS, not M3's glow. taste: shapeRecipe on the placed cell. time: a place duration.
 
 ### C-126 — F-GAME-135 (falling damage)
 
-Present 2 of 6. Shipped: no. Missing: sound, smell, taste, time.
+Tree demo251 -> demo252. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/game3.js:11576 — "The landing bites — the higher the fall, the harder the ground.". a positive fallDamageFor calls hurtPlayer, and 11883 takes flashDamage when the hit has no author, the full-screen red wash. Trigger: fall more than 4 blocks and land.
-- **sound: ABSENT.** builds/demo345/game3.js:13328 — "amount, { fallHeight: amount, hitTaken: true". a fall's only audio is impactSound A5 inside q2HurtSound. sfx.land at 11563 fires for any hard landing, before damage is decided. Searched fallDamageFor for its own voice; none. Trigger: no player trigger.
-- **touch: PRESENT.** builds/demo345/game3.js:13328 — "sfx.impactSound(landingSurfaceMaterial(), "A5", amount, { fallHeight: amount, hitTaken: true })" for an authorless hit. Trigger: land a damaging fall.
-- **smell: ABSENT.** builds/demo345/page3.html:152 — "background: radial-gradient(ellipse at center, rgba(220,30,40,0.38) 0%, rgba(2". "#dmg" is a red wash, not a SCENT class. Searched fallDamageFor and the fall branch for scentClass; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/world.js:1558 — "export function fallDamageFor(descent". fallDamageFor returns a number. Searched the landing branch for a shape or mesh of the fall; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/world.js:1559 — damage is "descent <= 4" then blocks of height, not a clock. Searched the fall branch for a decay or cycle of the damage itself; none. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:11576 — hurtPlayer(dmg, null, "The landing bites…"); :11879 drops hp; :11883 flashDamage().
+- **sound: PRESENT.** builds/demo345/game3.js:11563 — if (!wasGround && Math.abs(prevVy) > 9) sfx.land(); land() is lowpass noise (:1646), not impactRecipe.
+- **touch: PRESENT.** builds/demo345/game3.js:11577 — zero-damage landing plays impactSound(surface, "A5", descent/12, {fallHeight}); :13328 damaging fall plays A5 with hitTaken.
+- **smell: ABSENT.** builds/demo345/game3.js:11573 — fall path never reads SCENT_CLASSES.
+- **taste: ABSENT.** builds/demo345/game3.js:11573 — no shapeRecipe on the landing.
+- **time: PRESENT.** builds/demo345/world.js:1558 — fallDamageFor(descent) returns 0 at <=4 then floor((descent-4)/3); game3.js:11574 descent is fall height.
 
-Work: Sound: play a fall-damage cue in the dmg > 0 branch, distinct from the landing impact. Smell: tint the damage flash from a scent class. Taste: give the hard landing a silhouette in shapeRecipe. Time: make the bite change over a span of the landing, not only the height formula.
+Work still open: smell: a scent class on the landing surface from this item. taste: a shape change of the landing.
 
 ### C-127 — F-GAME-136+137 (portals beyond home board + infinite world)
 
-Present 3 of 6. Shipped: no. Missing: sound, smell, taste.
+Tree demo253 -> demo254. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:12515 — "doCross({ type:". slidersPullCross calls doCross to willow. world.js:3257 — heightAt keeps adding mountain and sea beyond the home scroll, and 3405 sows far spots. Trigger: take the Heart piece, or walk out of the home scroll.
-- **sound: PARTIAL.** builds/demo345/game3.js:12504 — "sfx.travelSound("sliders")" voices the pull, and 12512 the land. Searched the F-GAME-137 seeding for a sound; the infinite world is silent. Trigger: the Heart-piece pull, not merely walking into new land.
-- **touch: PRESENT.** builds/demo345/game3.js:12513 — "m4Touch(113, { surface: landingSurfaceMaterial() })" on the slide's landing. Trigger: let the Sliders pull finish and land.
-- **smell: ABSENT.** builds/demo345/game3.js:12508 — "function slidersPullCross". slidersPullCross has no scent class. Searched far-spot sowing and LOCAL_SURFACE_CAP for a halo; none. Terrain is not smell. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/world.js:1234 — "export const LOCAL_SURFACE_CAP = 9". LOCAL_SURFACE_CAP is a count. Searched shapeRecipe for a scroll or slider class; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:12501 — "PULL_DELAY_MS = 4000" and slidersPullStep crosses when now passes slidersPull.at. The rise lasts that delay. Trigger: pick up the Heart piece and wait out the pull.
+- **sight: PRESENT.** builds/demo345/game3.js:12514 — toast "The hall lets go…"; :12515 doCross to realmId "willow" (sky/realm change).
+- **sound: PRESENT.** builds/demo345/game3.js:778 — verb "sliders" is pull-rise / pull-land, not portal OPEN/DEPART/ARRIVE. :12504 travelSound("sliders"); :12512 travelSound("sliders", {phase:"land"}).
+- **touch: ABSENT.** builds/demo345/game3.js:12513 — m4Touch(113) is M4 (C-157). The land thump is travelRecipe, the sound channel.
+- **smell: ABSENT.** builds/demo345/game3.js:12502 — sliders path has no SCENT_CLASSES.
+- **taste: ABSENT.** builds/demo345/game3.js:12502 — no shapeRecipe.
+- **time: PRESENT.** builds/demo345/game3.js:12501 — PULL_DELAY_MS = 4000; :12518 slidersPullStep crosses when now >= at; travelRecipe :783 duration is PULL_DELAY_MS/1000.
 
-Work: Sound: give a newly opened far scroll its own cue in the seeding path; the sliders voice does not cover it. Smell: tint the pull or the far landing from a scent class on a halo or accent. Taste: give the pull or a far scroll its own shapeRecipe.
+Work still open: touch: an impactRecipe landing owned by the slide, not m4Touch(113). smell: a scent class of the pull. taste: a shape of the taking.
 
 ### C-128 — F-GAME-138 (text renders 40 percent larger)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo255 -> demo256. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/page3.html:113 — ":root { color-scheme: dark; --nf-text: 1.4; }". textscale.js:18 — "export const TEXT_SCALE = 1.4". HUD sizes multiply by the variable. Trigger: read any HUD line; it is drawn at 1.4.
-- **sound: ABSENT.** builds/demo345/textscale.js:18 — "export const TEXT_SCALE = 1.4". the module is a factor only. Searched textscale.js for sfx; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:427 — row 114 seam null, "no scroll/tap event on a text surface". Searched for m4Touch(114); no call. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/textscale.js:18 — "export const TEXT_SCALE = 1.4". TEXT_SCALE carries no colour. Searched the scale helpers for SCENT_; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:964 — "proportions: { w: 1, h: 1, d: 1". a text label is not a shape, and shapeRecipe has no text class. Searched textscale.js for a silhouette; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/textscale.js:18 — "export const TEXT_SCALE = 1.4". the factor is constant. Searched textPx for a clock; none. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/textscale.js:18 — TEXT_SCALE = 1.4; index.html:113 — :root { --nf-text: 1.4 } and calc(font * var(--nf-text)).
+- **sound: ABSENT.** builds/demo345/textscale.js:1 — pure scale; no audio.
+- **touch: ABSENT.** builds/demo345/game3.js:427 — M4 row 114 seam null: "no scroll/tap event on a text surface".
+- **smell: ABSENT.** builds/demo345/textscale.js:18 — factor only, no scent class.
+- **taste: ABSENT.** builds/demo345/textscale.js:26 — textPx scales size, not shapeRecipe.
+- **time: ABSENT.** builds/demo345/textscale.js:26 — a constant factor, no clock.
 
-Work: Sound: play a cue when the scaled text is shown, from the textscale call site. Touch: call impactSound on a tap of a scaled text surface, the seam row 114 leaves null. Smell: tint that surface from a scent-class accent. Taste: give the scaled readout a shapeRecipe. Time: let the scale change on a cycle of this text, not a fixed 1.4.
+Work still open: sound: a text-scale sound. touch: an impact on a text surface. smell: a scent accent on scaled text. taste: a shape change with the scale. time: a temporal law of the type.
 
 ### C-129 — F-GAME-139 (the board panel is not busy)
 
-Present 3 of 6. Shipped: no. Missing: smell, taste, time.
+Tree demo257 -> demo258. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/page3.html:674 — "#board .bsec.bfold .bsec-body { display: none; }" until the section has .on. boardfold.js:18 lists the groups. Trigger: open the board; folded groups show a header until clicked.
-- **sound: PRESENT.** builds/demo345/game3.js:16227 — "sfx.uiSound("fold", { open })" on the section header, the fold's own paper contour. Trigger: click a folded board header.
-- **touch: PRESENT.** builds/demo345/game3.js:16578 — "m4Touch(115, {})" in toggleBoard when the board opens or closes. Trigger: open or close the board.
-- **smell: ABSENT.** builds/demo345/page3.html:674 — "#board .bsec.bfold .bsec-body { display: none". the fold rule is display only. Searched the board fold glue for a scent accent; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/boardfold.js:28 — "export function nextFold(open) { return !open". nextFold flips a boolean. Searched shapeRecipe for a board class; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:16226 — "const open = nextFold(sec.classList.contains". the fold toggles in one click. Searched nextFold for a duration; none. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/boardfold.js:18 — BOARD_GROUPS fold five sections; index.html:674 hides #board .bsec.bfold .bsec-body; game3.js:16226 nextFold toggles .on.
+- **sound: ABSENT.** builds/demo345/game3.js:16227 — sfx.uiSound("fold") is Q3 (C-147) on the header click, not this declutter's own voice.
+- **touch: ABSENT.** builds/demo345/game3.js:16578 — m4Touch(115) is M4 on toggleBoard, not the fold.
+- **smell: ABSENT.** builds/demo345/boardfold.js:18 — groups carry no scent class.
+- **taste: ABSENT.** builds/demo345/boardfold.js:28 — nextFold flips a boolean, no shapeRecipe.
+- **time: ABSENT.** builds/demo345/game3.js:16219 — "Fold state is per-session"; the toggle is immediate.
 
-Work: Smell: tint the folded header from a scent-class accent. Taste: give a folded section its own shapeRecipe instead of a text header. Time: let a fold open or close over a span that changes the section, not an instant class toggle.
+Work still open: sound: a fold sound that is this item, not Q3 uiSound. touch: impact on the section header owned here. smell: scent class on a group. taste: a shape of open vs folded. time: a fold duration.
 
 ### C-130 — F-GAME-140 (the menu row is not busy)
 
-Present 3 of 6. Shipped: no. Missing: smell, taste, time.
+Tree demo259 -> demo260. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/page3.html:407 — "#menu-more { display: none; }" and 408 shows it only when #bottomright has .on. menufold.js:19 lists the seven folded verbs. Trigger: click more on the bottom-right row.
-- **sound: PRESENT.** builds/demo345/game3.js:18268 — "sfx.uiSound(open ? "open" : "close")" on the more expander. Trigger: click the more button.
-- **touch: PRESENT.** builds/demo345/game3.js:17529 — "m4Touch(116, {})" in toggleMenu when the Esc menu opens or closes. Trigger: open or close the menu.
-- **smell: ABSENT.** builds/demo345/page3.html:407 — "#menu-more { display: none". the fold is display. Searched btn-moremenu and #menu-more for a scent class; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/menufold.js:22 — "export function nextMenuFold(open) { return !open". nextMenuFold returns a boolean. Searched shapeRecipe for a menu class; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:18267 — "const open = nextMenuFold(br.classList.contains". nextMenuFold flips .on in the same click. Searched the expander for a duration; none. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/menufold.js:17 — MENU_PRIMARY four doors, MENU_MORE seven folded verbs; index.html:407 #menu-more {display:none} until #bottomright.on; game3.js:18270 toggles .on.
+- **sound: ABSENT.** builds/demo345/game3.js:18268 — uiSound open/close is Q3 (C-147), not the row's own sound.
+- **touch: ABSENT.** builds/demo345/game3.js:18269 — m4Touch(100) is M4 row 100, a different item.
+- **smell: ABSENT.** builds/demo345/menufold.js:17 — no scent class.
+- **taste: ABSENT.** builds/demo345/menufold.js:22 — nextMenuFold is a boolean, no shapeRecipe.
+- **time: ABSENT.** builds/demo345/game3.js:18265 — the expander flips immediately.
 
-Work: Smell: tint the more row from a scent-class accent. Taste: give the folded row its own shapeRecipe. Time: unfold the seven verbs over a span that changes the row, not an instant display toggle.
+Work still open: sound: a menu-row sound owned here. touch: impact on the expander owned here. smell: scent class. taste: shape of the folded row. time: a fold duration.
 
 ### C-131 — F-GAME-141 (the EE pill is never covered)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, time.
+Tree demo261 -> demo262. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/page3.html:268 — "#topcenter" is "top: 30px", reserved below the hat brim. game3.js:19797 sets "EE ${SHIP_EE}" on #ee-line, which is not .opt. Trigger: look at the top centre; the EE chip stays clear of the hat.
-- **sound: PRESENT.** builds/demo345/game3.js:19803 — "m5Seam(117, "ui", "preview"...)" plays the pill's preview tone when the line is drawn. Trigger: the pill is drawn as the HUD comes up.
-- **touch: ABSENT.** builds/demo345/game3.js:419 — row 117 seam null, "no pill pickup/contact event". Searched for m4Touch(117); no call. #ee-line is pointer-events none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/page3.html:312 — "background: rgba(0, 8, 20, 0.82); border: 1px solid rgba(0, 140, 255, 0.55". #ee-line border is rgba(0, 140, 255, 0.55). Searched the pill block for scentClass; none. Trigger: no player trigger.
-- **taste: PRESENT.** builds/demo345/game3.js:976 — ": { // NEW (§5, row 117): the epoch turn shown as a shape change". shapeRecipe "ee-pill" returns primitive "pill" or "pill-notched". 19802 appends "◆" when the epoch has advanced, and 19804 stores the primitive on the line. Trigger: read the EE chip; a later epoch adds the notch mark.
-- **time: ABSENT.** builds/demo345/game3.js:19801 — "shipEE: Number(SHIP_EE), epoch: Math.floor((Date.now() / 1000 - 1795327200) / ". the epoch is read once from Date.now at load. Searched #ee-line for a running animation; none. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/index.html:261 — "F-GAME-141: the EE pill is never covered"; #topcenter top: 30px, below the hat brim.
+- **sound: ABSENT.** builds/demo345/game3.js:19803 — m5Seam(117, "ui", "preview") is M5 (C-158), display-leg only.
+- **touch: ABSENT.** builds/demo345/game3.js:419 — M4 row 117 seam null: "no pill pickup/contact event".
+- **smell: ABSENT.** builds/demo345/index.html:268 — position only; no scent class on #ee-line.
+- **taste: ABSENT.** builds/demo345/game3.js:19801 — shapeRecipe("ee-pill") is Q4 (C-148) writing dataset.shape, not this clearance.
+- **time: ABSENT.** builds/demo345/index.html:268 — a static offset, no clock.
 
-Work: Touch: call impactSound from a pointer event on #ee-line, the seam row 117 leaves null. Smell: tint the chip border from a scent-class accent. Time: let the notch or pulse change while the pill is on screen, not only at load.
+Work still open: sound: a pill sound owned here. touch: a contact on the pill. smell: a scent accent on the pill. taste: this item's own shape, not Q4's dataset. time: an epoch pulse owned by the clearance.
 
 ### C-132 — F-GAME-142 (stored flux speeds the melt)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo263 -> demo264. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:3774 — "if (t.due <= 0) return". stepMeltFlow calls applyMelt for blocks that come due and dirties those chunks, so later depth appears after the press. Trigger: melt with stored flux and watch the pool keep slumping.
-- **sound: PRESENT.** builds/demo345/game3.js:629 — melt glide length is "1.0 + 0.25 * (cap - 2)", and 12604 passes cap from meltDeltaCap of the purse. Trigger: press melt with stored flux above a step of 50.
-- **touch: ABSENT.** builds/demo345/game3.js:12601 — "row 118's M4 touch call and M5 seam call" records that the impact contact was removed; the press sounds only through meltVoice. Searched for m4Touch(118); no call. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/world.js:2839 — "export function meltFlowFor(storedFlux". meltFlowFor returns a rate. Searched the flow helpers for a scent class; none. Trigger: no player trigger.
-- **taste: PARTIAL.** builds/demo345/world.js:2824 — "export function meltDeltaCap(tokens". meltDeltaCap adds depth, which slumps more cubes. shapeRecipe has no melt class, so the pool is still cubes. Trigger: melt with a full flux bonus and look at the slumped columns.
-- **time: PRESENT.** builds/demo345/world.js:2841 — "return MELT_FLOW_BASE * (1 + Math.min(Math.floor(t / MELT_FLUX_STEP), MELT_FLUX_BONUS_MAX))". game3.js:3769 accrues that rate on each 120 ms tick. Trigger: press melt with stored flux; remaining depth arrives on later ticks.
+- **sight: PRESENT.** builds/demo345/game3.js:12577 — applyMelt then dirtyChunks; :12607 damagePopup "the sand melts — and flows".
+- **sound: PRESENT.** builds/demo345/game3.js:632 — melt stage recipe has hiss; :672 playMeltVoice plays r.hiss; :12604 sfx.meltVoice({cells, deltaSum, cap}).
+- **touch: ABSENT.** builds/demo345/game3.js:12601 — "M4 touch call and M5 seam call … stood here until this ship"; the press no longer calls impact A6.
+- **smell: ABSENT.** builds/demo345/game3.js:12547 — trySandMelt does not apply SCENT_CLASSES.
+- **taste: ABSENT.** builds/demo345/game3.js:12547 — no shapeRecipe on the melt.
+- **time: PRESENT.** builds/demo345/world.js:2839 — meltFlowFor rises with stored flux; game3.js:3769 stepMeltFlow applies due depth. meltRecipe :629 gLen = 1.0+0.25*(cap-2). m5MeltDuration (:823) scales seconds but has no caller.
 
-Work: Touch: call impactSound again at the melt press in trySandMelt; the M4 row 118 call was removed on purpose. Smell: tint the flowing pool from a scent class on a halo, not the terrain sheen. Taste: give the flowing melt its own shapeRecipe instead of extra cubes.
+Work still open: touch: impactRecipe A6 (or melt material) at the press. smell: a scent class on melting sand. taste: a shape of the flowing sand. The dead m5MeltDuration law (1.2+0.012s/flux) is not what plays; wire it or drop it.
 
 ### C-133 — F-GAME-143 (travel is legible)
 
-Present 4 of 6. Shipped: no. Missing: sight, sound.
+Tree demo265 -> demo266. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PARTIAL.** builds/demo345/game3.js:13819 — "const ring = new THREE.Mesh". the standing rift is a TorusGeometry ring, and 14787 flashPortal washes the screen when a crossing starts. Played: the realm sentence was legible — comms "A rift opens — Ashfall Haven · another realm. Walk through the tunnel." (shots/07-after-chord.png). A later hop used the quoted fallback and the comms element showed the source template literally: "A hop opens — a far place in ${realmName(state.realm)} · this realm. Walk through the tunnel." That string is game3.js:13906-13907, inside quotes, so it does not interpolate. Travel is not fully legible. Trigger: press 1, 4, 9, then open a hop that is not a realm target.
-- **sound: PARTIAL.** builds/demo345/game3.js:13894 — "sfx.portal();". openRift plays sfx.portal and a rift preview. 14024 beginTransit plays sfx.portal again, with no depart glide. 14204 endTransit plays travelSound rift, and 14658 doCross still plays portal ticks. No destination root tone. Trigger: open a rift, walk the bore, or cross a portal code.
-- **touch: PRESENT.** builds/demo345/game3.js:14203 — "if (state.transit && state.transit.crossed) { m4Touch(74, { surface: landingSu". m4Touch(119) on a crossed transit landing, and 14659 again inside doCross. Trigger: step out of a crossed rift or finish a portal-code cross.
-- **smell: PRESENT.** builds/demo345/game3.js:13821 — "scentSurfaceTint(paletteFor(other.realmId).accent, scentSurfaceClass("rift"))" colours the ring, and rift is S-GLIMMER. Trigger: look at an open rift ring.
-- **taste: PRESENT.** builds/demo345/world.js:181 — "export function riftRingGeometry(idA, idB". riftRingGeometry sets radius from the subspace jump, and game3.js:13820 builds that torus. Trigger: look at the ring; a farther jump is a larger ring.
-- **time: PRESENT.** builds/demo345/game3.js:14020 — "state.transit = { link, fromEnd, other, carried, tunnel, approach, t0: perform". beginTransit stores t0 and the fox walks the bore until endTransit. That span is the crossing, not a toast. Trigger: walk through the bore to the far ring.
+- **sight: PARTIAL.** builds/demo345/game3.js:14023 — flashPortal and buildTransitMeshes (far disc, motes); :14142 renderPortalView while walking the bore. Play correction: Same session. #comms showed the source text "A hop opens — a far place in ${realmName(state.realm)} · this realm. Walk through the tunnel." Travel text is not legible on that path. The bore meshes at game3.js:14023 remain in the source; this session did not frame a bore.
+- **sound: PARTIAL.** builds/demo345/game3.js:765 — portal is ticks + bandpass 840 + bodyHz 82. :771 rift gain 0.15, lowBody 0.5, pitchHz null, no workshop branch. No transitPitchFor. :14024 beginTransit calls sfx.portal(). :14649 sets realm then :14658 travelSound("portal", {code}) after the change. :14204 endTransit travelSound("rift"). :13894 openRift sfx.portal().
+- **touch: ABSENT.** builds/demo345/game3.js:14203 — m4Touch(119) is M4 (C-157), not this legibility item.
+- **smell: ABSENT.** builds/demo345/game3.js:14048 — bore disc scentSurfaceTint is M3 (C-155), not this item.
+- **taste: ABSENT.** builds/demo345/game3.js:763 — travelRecipe has no shape field.
+- **time: PRESENT.** builds/demo345/game3.js:14020 — transit.t0 stamped; :14173 crossing waits until tunnel progress >= TUNNEL_LEN-3. A walked bore, not a toast.
 
-Work: Sight: the hop fallback at game3.js:13906 and 13907 is a quoted template. Make it a real sentence, the way the realm line at 13899 already is. Sound: in beginTransit play a depart glide instead of sfx.portal, and in endTransit add the destination root tone; stop reusing portal ticks inside doCross as the arrival.
+Work still open: Sight: make the hop open sentence a real sentence. This session's #comms showed the ${realmName(state.realm)} source text from game3.js:13906. sound: EE 3010 — OPEN, DEPART, ARRIVE as three sounds; code ticks on OPEN not after the crossing; ARRIVE adds a destination root; Workshop ARRIVE dry. Add transitPitchFor. Stop beginTransit sfx.portal() and the post-realm travelSound("portal",{code}). touch: an arrival impact owned here. smell: a travel scent class owned here. taste: a travel shape.
 
 ### C-134 — F-GAME-144 (music flows with events)
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo267 -> demo268. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:2702 — "q5ApplyMusicTint(this.curState)" paints #musictint from tellRecipe on the music transition. Trigger: change music state by walking, fighting, or crossing.
-- **sound: PRESENT.** builds/demo345/game3.js:2698 — "musicResolveStateEx(bossOn, battleOn, !!state.transit, exploreOn)" then transition. music.js:52 orders BOSS, FIGHT, TRANSIT, EXPLORE, BASE. Trigger: enter a fight, a boss, a transit, or walk long enough to explore.
-- **touch: ABSENT.** builds/demo345/game3.js:422 — row 120 seam null, "no downbeat-contact event". M4b 504 repeats that. Searched for m4Touch(120); no call. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:1119 — the music tell "is NOT the smell-colour register". 10443 uses cool, violet, ember, crimson, not SCENT_CLASSES. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:10446 — "el.style.boxShadow = px ? `inset 0 0 ${px}px rgba(${rgba},0.55), inset 0 0 ${M". the tell is a box-shadow on #musictint. Searched shapeRecipe for a music class; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/music.js:39 — "MUSIC_EXPLORE_AFTER_S = 10". game3.js:2694 accumulates exploreWalkS and explore turns on only after that walk. Trigger: walk on the ground for more than 10 seconds.
+- **sight: ABSENT.** builds/demo345/game3.js:2702 — q5ApplyMusicTint is Q5 (C-149). music.js has no visual.
+- **sound: PRESENT.** builds/demo345/music.js:52 — musicResolveStateEx order BOSS>FIGHT>TRANSIT>EXPLORE>BASE. game3.js:2698 want = that; :2699 transition(want) plays the state's file (:2620-2630).
+- **touch: ABSENT.** builds/demo345/game3.js:504 — M4b row 120 seam null: music never calls impactSound.
+- **smell: ABSENT.** builds/demo345/music.js:52 — state names only, no scent class.
+- **taste: ABSENT.** builds/demo345/music.js:52 — no shapeRecipe.
+- **time: PRESENT.** builds/demo345/music.js:39 — MUSIC_EXPLORE_AFTER_S = 10; :63 musicExploreOn is walkS > 10. game3.js:2694 musicExploreStep accumulates walk time and zeros it in a fight.
 
-Work: Touch: call impactSound on a downbeat contact in the music tick, the seam row 120 leaves null. Smell: tint #musictint from a scent class, not the tell's own hues. Taste: give the music state a shapeRecipe on that frame.
+Work still open: sight: a visual mark of the music state owned by this item, not Q5's frame. touch: a downbeat impact. smell: a scent of the state. taste: a shape of the state.
 
 ### C-135 — EXE+1 R2 Graphics #6 (portal frames at play frame rates)
 
-Present 4 of 6. Shipped: no. Missing: sound, smell.
+Tree demo269 -> demo270. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:14523 — "mkBar(W, T, 0, H / 2); mkBar(W, T, 0, -H / 2". mkBar builds the frame, and 14467 stepViewportPanes re-renders one non-held pane per frame, nearest first. Trigger: stand in the Workshop and look at the frames.
-- **sound: ABSENT.** builds/demo345/game3.js:14568 — "m4bTouch(121, {}); // M4b (EE 2876): row 121 — the hand on a viewport frame". useViewport's only audio path is m4bTouch, a contact. Searched syncViewports and stepViewportPanes for a frame voice; none. Trigger: no player trigger.
-- **touch: PRESENT.** builds/demo345/game3.js:14568 — "m4bTouch(121, {})" at the start of useViewport. Trigger: aim at a Workshop frame and click it.
-- **smell: PARTIAL.** builds/demo345/game3.js:14329 — "return scentSurfaceTint(state.workshopLights ? 0x2a2f3a : 0xdfe8ff, scentSurfa". ordinary frames use scentSurfaceTint of scentSurfaceClass("frame") (S-GLIMMER). 14328 returns 0xf9dd74 for the golden frame, outside the class table. Trigger: look at a Workshop frame.
-- **taste: PRESENT.** builds/demo345/game3.js:14523 — "mkBar(W, T, 0, H / 2); mkBar(W, T, 0, -H / 2)" plus the side bars make a rectangular frame around the pane. Trigger: look at a Workshop frame.
-- **time: PRESENT.** builds/demo345/game3.js:14485 — "viewportPaneCursor++" walks the panes so each live view updates on a later frame, which is how the frames stay at play rate. Trigger: stand among the frames and watch the panes take turns.
+- **sight: PRESENT.** builds/demo345/game3.js:13731 — renderPortalView renders the far scene to portalRT. :14484 stepViewportPanes renders one non-held pane per frame (EE 2367 frame lock, :14342).
+- **sound: ABSENT.** builds/demo345/game3.js:13704 — the frame pass renders pixels; it does not play audio.
+- **touch: ABSENT.** builds/demo345/game3.js:447 — M4 row 121 seam null; M4b's useViewport impact is C-163.
+- **smell: ABSENT.** builds/demo345/game3.js:14329 — frame scentSurfaceTint is M3 (C-155), not this frame-rate pass.
+- **taste: ABSENT.** builds/demo345/game3.js:13704 — no shapeRecipe in the frame refresh.
+- **time: PRESENT.** builds/demo345/game3.js:13708 — cadence = dist<12 ? 0 : dist<30 ? 120 : 500 ms between portal renders. That interval is the pass.
 
-Work: Sound: play a frame cue in stepViewportPanes or useViewport that is not the contact tick. Smell: tint the golden frame from a scent class in viewportFrameColor, the same way the other frames use S-GLIMMER.
+Work still open: sound: a frame-rate sound. touch: contact on a frame owned by this pass. smell: a scent class of the frame from this pass. taste: a frame shape.
 
 ### C-136 — EXE+1 R2 Graphics #7 (the visual bar itself)
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo271 -> demo272. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:1410 — "This build's look has not yet been walked and judged." q6RenderVisualBar (10511) writes that when the menu opens, and q6VisualBarRecord returns null. Trigger: open the Esc menu and read The visual bar.
-- **sound: ABSENT.** builds/demo345/game3.js:505 — row 122 seam null, "no control of its own". The menu open sound is toggleMenu's uiSound, not the bar. Searched q6RenderVisualBar for sfx; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:448 — row 122 seam null, "no bar contact event". Searched for m4Touch(122); no call. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:1410 — "This build's look has not yet been walked and judged.". the lines are plain text. Searched the visualbar case for a scent accent; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:1409 — "return { kind:". the surface is title and lines. Searched shapeRecipe for a visualbar class; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:10499 — "function q6VisualBarRecord() { return null; }". Searched the bar for a cycle; it does not change after open. Trigger: no player trigger.
+- **sight: PARTIAL.** builds/demo345/visualbar.js:10 — "This file is the record machinery only… It renders nothing". game3.js:10499 q6VisualBarRecord returns null; :10515 menu state "not yet walked".
+- **sound: ABSENT.** builds/demo345/visualbar.js:23 — "no DOM, no storage, no clock"; no player.
+- **touch: ABSENT.** builds/demo345/game3.js:505 — M4b row 122 seam null.
+- **smell: ABSENT.** builds/demo345/visualbar.js:30 — verdicts are current/aged/not-seen, not scent classes.
+- **taste: ABSENT.** builds/demo345/visualbar.js:30 — no shapeRecipe.
+- **time: ABSENT.** builds/demo345/visualbar.js:23 — no clock in the bar machinery.
 
-Work: Sound: play a cue inside q6RenderVisualBar when the lines are drawn. Touch: call impactSound from the visual-bar menu row, the seam row 122 leaves null. Smell: tint those lines from a scent-class accent. Taste: give the bar a shapeRecipe. Time: let a surface verdict change the lines over a span, not a static empty record.
+Work still open: sight: a played record so the six surfaces (light, atmosphere, sky, ground, frames, surface) render current or aged, not the empty "not yet walked" lines. sound, touch, smell, taste, time: assign them on that rendered bar.
 
 ### C-137 — EXE+1 R2 Graphics #8 (video tuning surface)
 
-Present 2 of 6. Shipped: no. Missing: touch, smell, taste, time.
+Tree demo273 -> demo274. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:18166 — the fov slider sets "camera.fov = videoSetting(SETTINGS, "fov")". 18204 rebuilds the galaxy cloud on release. Trigger: open the video panel and move a slider.
-- **sound: PRESENT.** builds/demo345/game3.js:18163 — "sfx.uiSound("preview", { value: Number(e.target.value) })" on the fov slider, and the same preview is on the other tuning inputs. Trigger: drag a video slider.
-- **touch: ABSENT.** builds/demo345/game3.js:18163 — "m4Touch(123, {})" sits inside the comment after the preview call, so it never runs. Searched the video listeners for a live m4Touch(123); none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:18162 — ".addEventListener". the handlers write SETTINGS and the camera. Searched the video block for scentClass; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:18162 — ".addEventListener". the control is a range input. Searched shapeRecipe for a tuning class; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:18203 — ".addEventListener". galaxy density applies on the change event, once. Searched the sliders for a cycle of the tuning; none. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:4463 — VIDEO_TUNING fov/fog/brightness/sky/stars/galaxies/bob. :18166 camera.fov = videoSetting; :18173 fog calls applyRealmPalette.
+- **sound: ABSENT.** builds/demo345/game3.js:18163 — sfx.uiSound("preview") is commented as Q3 row 123 (C-147), not this graphics pass.
+- **touch: ABSENT.** builds/demo345/game3.js:18163 — m4Touch(123) sits after // on that line, so it does not run.
+- **smell: ABSENT.** builds/demo345/game3.js:4463 — tunables are renderer scalars, not scent classes.
+- **taste: ABSENT.** builds/demo345/game3.js:4463 — no shapeRecipe.
+- **time: ABSENT.** builds/demo345/game3.js:18162 — sliders apply on input, no duration law.
 
-Work: Touch: move m4Touch(123) out of the comment so a slider input calls impactSound. Smell: tint the slider from a scent-class accent. Taste: give the tuning control a shapeRecipe. Time: let a slider value keep changing the picture over a span, not only on input.
+Work still open: sound: a preview tone owned by the tuning pass. touch: a live impact on the slider (the m4Touch call is commented out). smell: a scent of the tuned picture. taste: a shape of the control. time: a tuning envelope.
 
 ### C-138 — EXE+1 R2 Gameplay #1 (CX5-1 The Blow Lands)
 
-Present 4 of 6. Shipped: no. Missing: smell, taste.
+Tree demo275 -> demo276. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/game3.js:11726 — "function flashStrikeTell". flashStrikeTell sets #hitmark opacity to 1 on a landed strike. 10262 applies strikeFlinchPose so the struck mesh offsets, tilts, and pulses. Trigger: land a strike on a monster.
-- **sound: PRESENT.** builds/demo345/game3.js:13094 — "sfx.monsterHurt(best.kind)" on a landed strike only. Trigger: land a strike.
-- **touch: PRESENT.** builds/demo345/game3.js:12821 — "m4Touch(55, c)" in m4StrikeContact plays the landed blow's impactSound. Trigger: land a strike.
-- **smell: PARTIAL.** builds/demo345/game3.js:11733 — "const sc = new THREE.Color(STRUCK_AIR_SCENT". the hit ring uses STRUCK_AIR_SCENT, the danger state hex, not a resting class of the blow. Trigger: land a strike and watch the ring.
-- **taste: PARTIAL.** builds/demo345/world.js:1510 — "export function strikeFlinchPose(flinchTicks, kind". strikeFlinchPose offsets and tilts the existing mesh. shapeRecipe has no blow class, and #hitmark is a circle. Trigger: land a strike and watch the flinch.
-- **time: PRESENT.** builds/demo345/world.js:1505 — "STRIKE_FLINCH_TICKS = 12" and 4018 counts the timer down so the pose returns to rest. Trigger: land a strike and watch the flinch decay.
+- **sight: PRESENT.** builds/demo345/game3.js:10058 — syncHpBarSprite before the flinch; :10262 strikeFlinchPose offsets, tilts, and pulses the mesh. world.js:1505 STRIKE_FLINCH_TICKS = 12.
+- **sound: PRESENT.** builds/demo345/game3.js:12843 — sfx.monsterHurt(m.kind) when hurtSeq advances; :12875 sfx.strikeHit() if the blow did not kill.
+- **touch: PRESENT.** builds/demo345/game3.js:12847 — sfx.impactSound(materialForKind, "A1", swingLanded) and :12848 A3 recoil; impactSound calls impactRecipe (:2191).
+- **smell: ABSENT.** builds/demo345/game3.js:12836 — the blow block does not apply SCENT_CLASSES.
+- **taste: ABSENT.** builds/demo345/game3.js:12836 — no shapeRecipe; monster meshes are not Q4 shapes.
+- **time: PRESENT.** builds/demo345/world.js:1510 — strikeFlinchPose frac = ticks/12, decaying to rest; the view reads it each sync (:10262).
 
-Work: Smell: tint #hitmark from a resting scent class of the blow, not only STRUCK_AIR_SCENT. Taste: give the blow its own shapeRecipe instead of a circle and a tilt of the monster mesh.
+Work still open: smell: a scent class of the landed blow. taste: a shape change of the struck body.
 
 ### C-139 — EXE+1 R2 Gameplay #2 (CX5-2 The Threat Presents)
 
-Present 4 of 6. Shipped: no. Missing: smell, time.
+Tree demo277 -> demo278. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10300 — "mesh.rotation.z -= stance97.leanRad". an active monsterThreatStance leans, crouches, and shifts the mesh toward the fox. Trigger: let a monster engage.
-- **sound: PRESENT.** builds/demo345/game3.js:10297 — "sfx.signatureVoice" fires once when the stance first becomes active. Trigger: the moment an engaged monster first stands to fight.
-- **touch: PRESENT.** builds/demo345/game3.js:13315 — "m4Touch(125, c)" on the first authored hit from that monster id. Trigger: take the first hit from a monster.
-- **smell: ABSENT.** builds/demo345/world.js:1310 — "export function monsterThreatStance(m". monsterThreatStance returns lean, crouch, and shift only. Searched that function for a scent colour; none. Trigger: no player trigger.
-- **taste: PRESENT.** builds/demo345/game3.js:10301 — "mesh.scale.y *= (1 - stance97.crouchFrac)" is the presenting silhouette, and the Whistler's terms stay zero. Trigger: watch an engaged monster that is not the Whistler.
-- **time: ABSENT.** builds/demo345/world.js:1313 — "if (!(m.engaged || m.aggro)) return rest". the stance is on while engaged or aggro, with no decay of its own. Searched monsterThreatStance for a timer; none. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/world.js:1310 — monsterThreatStance returns lean, crouch, shift when engaged. game3.js:10299 applies lean, crouch, and a step along heading.
+- **sound: ABSENT.** builds/demo345/game3.js:10294 — signatureVoice at the stance edge is commented M5b rows 59/125 (C-162), not this stance.
+- **touch: ABSENT.** builds/demo345/game3.js:13315 — m4Touch(125) is M4 on the first hit, not the stance.
+- **smell: ABSENT.** builds/demo345/world.js:1310 — stance fields are angles and fractions, not scent classes.
+- **taste: ABSENT.** builds/demo345/world.js:1310 — no shapeRecipe.
+- **time: PRESENT.** builds/demo345/world.js:6823 — smallOneStartleWindowAt is the 120ms flinch window. game3.js:12805 a swing inside it skips the dodge roll.
 
-Work: Smell: tint the presenting stance from a scent class on the mesh halo inside the stance block. Time: let the lean or crouch change over a span of the presentation, not a flag that is only on or off.
+Work still open: sound: a present-voice owned by this stance, not M5b's signatureVoice. touch: an impact of presenting, not m4Touch(125). smell: a scent of the stance. taste: a shape of the stance.
 
 ### C-140 — EXE+1 R2 Gameplay #3 (mouse auto-capture cut leg)
 
-Present 0 of 6. Shipped: no. Missing: sight, sound, touch, smell, taste, time.
+Tree demo279 -> demo280. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: ABSENT.** builds/demo345/game3.js:18638 — "if (wasLocked && !pointerLocked && !autoReleased && !intentReleased && !state.". an auto release is excluded from openPanel("menu"), so the cut shows no panel. Searched the cut for a HUD mark; none. Trigger: no player trigger.
-- **sound: ABSENT.** builds/demo345/game3.js:18616 — "m5Seam(126, "own")" records and does not play. Searched for a cut-leg voice; none. Trigger: no player trigger.
-- **touch: PARTIAL.** builds/demo345/game3.js:18509 — "m4Touch(85, {}); m4Touch(126, {})" share one auto lock. The cut has no contact of its own apart from row 85's wood sting. Trigger: move so auto-capture locks.
-- **smell: ABSENT.** builds/demo345/game3.js:403 — "pointerlockchange: the auto-capture's capture contact (DERIVED". row 126 is blockname:WOOD. Searched the auto-release branch for a scent class; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:924 — "function shapeRecipe(classId, state". no capture class in shapeRecipe. Searched the cut for a silhouette; none. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/game3.js:18602 — release waits "AUTO_CAPTURE_RELEASE_MS" (750 at 18445), a fixed wait, not a cycle of the cut. Trigger: stop moving while captured and wait out the still timer.
+- **sight: PRESENT.** builds/demo345/game3.js:18596 — while moving, lockPointer (cause "auto"); :18607 exitPointerLock after the still wait. The cursor locks and releases.
+- **sound: ABSENT.** builds/demo345/game3.js:18616 — m5Seam(126, "own") does not play.
+- **touch: ABSENT.** builds/demo345/game3.js:18509 — m4Touch(126) is M4, not this cut.
+- **smell: ABSENT.** builds/demo345/game3.js:18556 — autoCaptureStep has no scent class.
+- **taste: ABSENT.** builds/demo345/game3.js:18556 — no shapeRecipe.
+- **time: PRESENT.** builds/demo345/game3.js:18445 — AUTO_CAPTURE_RELEASE_MS = 750; :18602 releases the lock after that still time.
 
-Work: Sight: show the auto-release on a HUD mark when the menu is suppressed. Sound: play a cue for row 126; the own seam is silent. Touch: call impactSound from the auto-release itself, not only the shared lock with row 85. Smell: tint that mark from a scent class. Taste: give it a shapeRecipe. Time: let the release change over a span of the cut, not a 750 ms wait.
+Work still open: sound: a capture/release sound owned here. touch: an impact of the auto lock owned here. smell: a scent class. taste: a shape.
 
 ### C-141 — EXE+1 R2 Gameplay #4 (CX5-3 The Hit You Take Is Readable)
 
-Present 3 of 6. Shipped: no. Missing: sound, smell, taste.
+Tree demo281 -> demo282. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10143 — "mt.emissiveIntensity = (mt.userData.baseEI ?? 1) * ((revealed || hitLit) ? 2.4". emissiveIntensity is multiplied by 2.4 while hitLit, and hitLitForMonster holds the author for HIT_LIT_WINDOW_MS. Trigger: take a landed hit from a monster.
-- **sound: ABSENT.** builds/demo345/game3.js:10143 — "mt.emissiveIntensity = (mt.userData.baseEI ?? 1) * ((revealed || hitLit) ? 2.4". the readable window only scales emissive intensity. Searched hitLitForMonster for a voice; the hit's audio is q2HurtSound, the contact. Trigger: no player trigger.
-- **touch: PRESENT.** builds/demo345/game3.js:13327 — an authored hit calls "sfx.impactSound("M1", "A2", amount, ...)". Trigger: take a landed hit.
-- **smell: PARTIAL.** builds/demo345/game3.js:10143 — "the heat loop owns mt.emissive colour". The readable light does not set a resting scent class; danger colour is the heat lerp at 10158. Trigger: watch the author during the lit window.
-- **taste: ABSENT.** builds/demo345/world.js:1334 — "export function hitLitForMonster(hit, id, now". hitLitForMonster returns a boolean. Searched the lit window for a scale or silhouette change; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:1328 — "HIT_LIT_WINDOW_MS = 2600" and incomingHitLitAt is true only while age is under that window. Trigger: take a hit and watch the author stay lit, then go dark.
+- **sight: PRESENT.** builds/demo345/world.js:1328 — HIT_LIT_WINDOW_MS = 2600; hitLitForMonster. game3.js:10130 hitLit forces opacity 1; :10143 emissiveIntensity ×2.4.
+- **sound: ABSENT.** builds/demo345/game3.js:11882 — sfx.hurt() is the older hurt noise in hurtPlayer, not this lit-window pass.
+- **touch: ABSENT.** builds/demo345/game3.js:11878 — q2HurtSound is Q2 (C-146) on every hit, not this readability pass.
+- **smell: ABSENT.** builds/demo345/world.js:1328 — the window is a time test, not a scent class.
+- **taste: ABSENT.** builds/demo345/world.js:1328 — no shapeRecipe.
+- **time: PRESENT.** builds/demo345/world.js:1329 — incomingHitLitAt is true only while age < 2600ms. The light ends on that clock.
 
-Work: Sound: play a readable-hit cue when hitLit turns on, distinct from the A2 contact. Smell: set the lit author's halo from a scent class inside the hitLit branch. Taste: change the author's silhouette for the window in shapeRecipe.
+Work still open: sound: a readability cue that is not the old hurt() noise. touch: an impact owned by the lit window. smell: a scent of the readable hit. taste: a shape of the author while lit.
 
 ### C-142 — EXE+1 R2 Gameplay #5 (dopamine loop, F-GAME-88 D2/D3)
 
-Present 4 of 6. Shipped: no. Missing: taste, time.
+Tree demo283 -> demo284. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:12534 — "coinFloater(defeatFluxFloaterText(r)" shows the defeat pay. economy.js:841 writes a whole mint as +N flux. 5296 shows the collect meet line. Trigger: defeat a monster, or meet a collectible.
-- **sound: PRESENT.** builds/demo345/game3.js:12527 — "sfx.coinDrop(1)" when a defeat credits flux. 5294 plays sfx.chime on a collectible meeting. Trigger: defeat a monster or meet a collectible.
-- **touch: PRESENT.** builds/demo345/game3.js:12528 — "sfx.impactSound("M4", "A7", 0.5)" beside the defeat credit. 5295 ticks M8 A7 on a meeting. Trigger: defeat a monster or meet a collectible.
-- **smell: PRESENT.** builds/demo345/game3.js:15840 — coinFloater sets "borderBottom" from scentUiAccent of the class passed at 12534 (the kind, or coin). Trigger: read the floater underline.
-- **taste: ABSENT.** builds/demo345/economy.js:841 — "return whole > 0 ? `+${whole} flux` :". the floater text is "+flux" or "+N flux", a label. Searched defeatFluxFloaterText for a silhouette; none. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/game3.js:15842 — "setTimeout(() => el.remove(), 2100)" removes the floater. That is a toast duration, not a mechanism of the pay. Trigger: watch a floater disappear.
+- **sight: PRESENT.** builds/demo345/game3.js:12534 — coinFloater(defeatFluxFloaterText) "+N flux" (economy.js:841). :5297 coinFloater(collectMeetFloaterText) "Brought home N of T" (collectibles.js:259).
+- **sound: PRESENT.** builds/demo345/game3.js:12527 — sfx.coinDrop(1) when defeat flux is credited; :5294 sfx.chime() on a first meeting.
+- **touch: ABSENT.** builds/demo345/game3.js:12528 — impactSound M4/A7 is Q2's coin tick, not this floater.
+- **smell: ABSENT.** builds/demo345/game3.js:12534 — the floater's class underline is M3 (C-155).
+- **taste: ABSENT.** builds/demo345/economy.js:839 — floater text only, no shapeRecipe.
+- **time: ABSENT.** builds/demo345/game3.js:15842 — setTimeout remove at 2100ms is a toast timer, not a temporal law.
 
-Work: Taste: draw the flux or meet floater from shapeRecipe instead of a text label. Time: let the pay change over a span of its own, not a 2100 ms removal.
+Work still open: touch: an impact of the floater owned here. smell: a scent class this item applies, not M3's underline. taste: a shape of the gain. time: a clock of the dopamine loop that is not the floater's remove timer.
 
 ### C-143 — EXE+1 R2 Gameplay #6 (CX5-3 amendment, off-screen orange flash)
 
-Present 3 of 6. Shipped: no. Missing: smell, taste, time.
+Tree demo285 -> demo286. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/page3.html:160 — "background: radial-gradient(ellipse at center, rgba(255,122,0,0.38) 0%, rgba(2". "#offhit" is an orange full-screen wash. game3.js:11764 sets its opacity to 0.9 from flashOffscreenHit. Trigger: take a hit whose author is off-screen or behind blocks.
-- **sound: PRESENT.** builds/demo345/game3.js:11757 — "// M5 (EE 2869) row D-2: the flash says WHERE; this says WHAT happened - an of". "m5Seam("D-2", "ui", "refuse")" plays the low thud on the orange flash. Trigger: take an off-screen or occluded hit.
-- **touch: PRESENT.** builds/demo345/game3.js:13316 — "if (offOrOcc) m4Touch("D-2", c)" beside the flash. Trigger: take an off-screen or occluded hit.
-- **smell: ABSENT.** builds/demo345/page3.html:160 — "background: radial-gradient(ellipse at center, rgba(255,122,0,0.38) 0%, rgba(2". the wash is rgba(255,122,0) and rgba(245,110,0). Searched flashOffscreenHit for a scent class; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/page3.html:155 — "inset: 0; pointer-events: none". The wash fills the screen. Searched shapeRecipe for an offhit class; none. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/game3.js:11769 — the wash fades with "transition = "opacity 0.7s"". That is a one-shot fade, not a mechanism of the hit. Trigger: watch the orange wash fade.
+- **sight: PRESENT.** builds/demo345/index.html:154 — #offhit is a full-screen #ff7a00 wash. game3.js:11883 flashOffscreenHit() when the author is off-screen or occluded; :11766 sets opacity 0.9.
+- **sound: ABSENT.** builds/demo345/game3.js:11757 — m5Seam("D-2", "ui", "refuse") is M5 (C-158), not this flash.
+- **touch: ABSENT.** builds/demo345/game3.js:13316 — m4Touch("D-2") is M4 beside the flash, not the wash.
+- **smell: ABSENT.** builds/demo345/index.html:160 — the orange is a damage wash, not a SCENT_CLASSES hex.
+- **taste: ABSENT.** builds/demo345/game3.js:11756 — opacity only, no shapeRecipe.
+- **time: ABSENT.** builds/demo345/game3.js:11769 — opacity 0.7s is the wash's fade, the same class as a shimmer, not a temporal law.
 
-Work: Smell: tint #offhit from a scent class. Taste: give the off-screen hit a shapeRecipe instead of a full-screen wash. Time: let the orange mark change over a span of the hit, not a 0.7 s opacity fade.
+Work still open: sound: a direction sound owned by the orange flash. touch: an impact of the off-screen hit owned here. smell: a scent class of that hit. taste: a shape of the flash. time: a clock that changes the hit, not the 0.7s fade.
 
 ### C-144 — Worldgen: large-scale caves and mountains
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo287 -> demo288. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/world.js:3257 — "const h = baseHeightAt(realmId, x, z) + deltaH(realmId, x, z) +". heightAt adds mountainLiftAt. 7277 — baseBlockAt returns caveBlockAt's AIR, so galleries and mouths are in the mesh. Trigger: walk past the arrival basin on a realm that rises, or into a cave mouth.
-- **sound: ABSENT.** builds/demo345/game3.js:416 — row 161 seam null, "no generated-terrain identity or rockfall event". Searched mountainLiftAt and caveBlockAt for sfx; none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:416 — "no generated-terrain identity or rockfall event at any contact seam". the same null seam. Searched the cave and mountain helpers for impactSound; none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/world.js:2291 — "export function mountainLiftAt(realmId, x, z". mountainLiftAt returns a height. Searched caveBlockAt for a scent halo; none. Terrain is not smell. Trigger: no player trigger.
-- **taste: PARTIAL.** builds/demo345/world.js:2315 — "if (g >= 1) lift = MOUNTAIN_PEAK_LIFT". a high field becomes MOUNTAIN_PEAK_LIFT, but each cell is still a cube. shapeRecipe has no mountain or cave class. Trigger: look at a range or a cave gallery.
-- **time: ABSENT.** builds/demo345/world.js:2287 — "export function mountainField(realmId, x, z". mountainField is vnoise of the realm seed. Searched the cave spines for a clock; generation does not move. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/world.js:3257 — heightAt adds mountainLiftAt (peaks 0..17, :2284). :7277 baseBlockAt returns caveBlockAt AIR. :7501 genChunk fills columns from heightAt and baseBlockAt.
+- **sound: ABSENT.** builds/demo345/world.js:2253 — the worldgen block is height and carve only; no player.
+- **touch: ABSENT.** builds/demo345/game3.js:416 — M4 row 161 seam null: "no generated-terrain identity or rockfall event".
+- **smell: ABSENT.** builds/demo345/world.js:2489 — caveBlockAt returns BLOCK.AIR or null. It never reads SCENT_BLOCK_CLASS. That atlas is C-155.
+- **taste: ABSENT.** builds/demo345/world.js:2291 — lift and carve, no shapeRecipe.
+- **time: ABSENT.** builds/demo345/world.js:2291 — pure in (realm, x, z); no clock.
 
-Work: Sound: play a cave or range cue at the mouth or the basin edge. Touch: call impactSound when the fox meets a cave mouth or a range step, the seam row 161 leaves null. Smell: tint that mouth from a scent class on a halo. Taste: give the range or gallery its own shapeRecipe. Time: let a cave or range change on a cycle, not a static noise field.
+Work still open: sound: a cave or mountain sound. touch: a rockfall or cave-floor impact with a generated-terrain identity. smell: this item applying SCENT_BLOCK_CLASS while you stand in cave or mountain blocks. taste: a shape of the range or gallery. time: a temporal law of the landform.
 
 ### C-145 — Presence rectification Q1 scent-colour vocabulary + signature voices
 
-Present 4 of 6. Shipped: no. Missing: touch, taste.
+Tree demo289 -> demo290. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10187 — the halo "mt.emissive.copy(mt.userData.baseEmissive).lerp(SCENT_TMP.set(scentHex), sk)" while heat is 0. Trigger: approach a monster.
-- **sound: PRESENT.** builds/demo345/game3.js:10219 — "sfx.signatureVoice(m.kind, bearingDeg)" once when the scent colour first shows, and 10203 plays the class pad. Trigger: come into scent range of a monster for the first time.
-- **touch: ABSENT.** builds/demo345/game3.js:10210 — "if (!voiceRevealed.has(m.id". the reveal gate calls signatureVoice and the pad, not impactSound. Searched voiceRevealed for a contact call; none. Trigger: no player trigger.
-- **smell: PRESENT.** builds/demo345/world.js:358 — "export const SCENT_COLORS =". SCENT_COLORS, and scentClassFor at 440. The halo above uses that kind hex, and danger breathes at 10154. Trigger: approach a monster, or strike one so the danger state shows.
-- **taste: ABSENT.** builds/demo345/game3.js:10187 — "mt.emissive.copy(mt.userData.baseEmissive).lerp(SCENT_TMP.set(scentHex), sk". the vocabulary writes emissive colour only. Searched the halo block for a silhouette change; none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:10154 — "dangerBreath" uses scentDangerPulse at 2 Hz while heat is above 0, and heat falls across 700 ms at 10149. Trigger: strike or aggro a monster and watch the danger breath.
+- **sight: ABSENT.** builds/demo345/game3.js:10173 — the halo writes scentColorFor into emissive. That colour is the smell channel, not a separate visual.
+- **sound: PRESENT.** builds/demo345/game3.js:10210 — if (!voiceRevealed.has(m.id)) sfx.signatureVoice(m.kind, bearingDeg) at the scent reveal.
+- **touch: ABSENT.** builds/demo345/game3.js:10165 — the Q1 halo block does not call impactRecipe. Touch is Q2 (C-146).
+- **smell: PRESENT.** builds/demo345/game3.js:10173 — scentColorFor (SCENT_COLORS) lerped onto emissive; :10183 scentHaloK (the class distance law) scales it. world.js:358 SCENT_COLORS, :399 SCENT_CLASSES.
+- **taste: ABSENT.** builds/demo345/game3.js:10165 — no shapeRecipe in the scent halo. Taste is Q4 (C-148).
+- **time: PRESENT.** builds/demo345/world.js:469 — scentDangerPulse is 2Hz (SCENT_DANGER_HZ). game3.js:10154 the view multiplies the heat lerp by it while heat > 0. Called, not only defined.
 
-Work: Touch: call impactSound from the voiceRevealed gate in syncMonsterMeshes when the halo first shows. Taste: change the figure's silhouette in that same reveal, through shapeRecipe.
+Work still open: sight: a non-colour visual of the scent (the halo colour is smell). touch: an impact of the reveal. taste: a shape of the scented kind.
 
 ### C-146 — Presence rectification Q2 touch to sound (impactSound vocabulary)
 
-Present 2 of 6. Shipped: no. Missing: sight, smell, taste, time.
+Tree demo291 -> demo292. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PARTIAL.** builds/demo345/game3.js:12167 — "flashContactTell(m); } // Q2: the contacting kind's material, via the vocabula". flashContactTell runs on one monster contact beside contactNoise. impactSound at 2186 paints nothing, and landings and placements do not flash that ring. Trigger: a monster contact that reaches the contactNoise line.
-- **sound: PRESENT.** builds/demo345/game3.js:2186 — "impactSound(material, action, force, opts =". impactSound plays impactRecipe: noise plus body or pitch from the material and action tables. Trigger: any contact that calls impactSound.
-- **touch: PRESENT.** builds/demo345/game3.js:323 — "function impactRecipe(material, action, force, opts =". impactRecipe resolves material, action, and force, and impactSound plays that recipe at the contact. Trigger: land, strike, place, or take a hit.
-- **smell: ABSENT.** builds/demo345/game3.js:267 — "const IMPACT_MATERIALS =". IMPACT_MATERIALS names filters and body Hz, no class hex. Searched impactRecipe for SCENT_; none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:279 — "const IMPACT_ACTIONS =". IMPACT_ACTIONS are envelopes. Searched impactRecipe for a silhouette; none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:285 — "attack: 0.120, decay: 1.20, body: 0.35". A6's decay of 1.20 is a one-shot envelope. Searched impactRecipe for a cycle that changes the contact; none. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:2186 — impactSound plays the recipe and draws nothing. The contact ring is tellRecipe in Q5 (:10452).
+- **sound: ABSENT.** builds/demo345/game3.js:2186 — impactRecipe playback is the touch channel (material, envelope, force), not sound-as-is.
+- **touch: PRESENT.** builds/demo345/game3.js:323 — impactRecipe(material, action, force). :2191 impactSound plays it. :12847 a landed strike calls impactSound A1 and A3.
+- **smell: ABSENT.** builds/demo345/game3.js:267 — IMPACT_MATERIALS are timbre, not SCENT_CLASSES.
+- **taste: ABSENT.** builds/demo345/game3.js:323 — the recipe has no shape field.
+- **time: ABSENT.** builds/demo345/game3.js:331 — A5 decay grows with fallHeight inside the action envelope, which is the touch grammar, not a separate clock.
 
-Work: Sight: call flashContactTell, or a tell of this vocabulary, from every impactSound site, not only the one monster contact. Smell: tint that tell from the material's scent class. Taste: give the contact a shapeRecipe. Time: let the contact change over a span of the hit, not only an envelope decay.
+Work still open: sight: a visual tell of the impact in this vocabulary (the ring is Q5). sound: an as-is sound that is not the impact. smell: a scent class of the material. taste: a shape of the blow. time: a temporal law outside the envelope.
 
 ### C-147 — Presence rectification Q3 voice/UI/travel sound
 
-Present 0 of 6. Shipped: no. Missing: sight, sound, touch, smell, taste, time.
+Tree demo293 -> demo294. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: ABSENT.** builds/demo345/game3.js:685-693 — Q3 is "sound -> as-is" resolvers only (giverVoiceRecipe, uiRecipe, travelRecipe). Searched those three and openRift/beginTransit/endTransit/doCross: the rift mesh, toast, and flashPortal are earlier travel visuals, not a Q3 surface. Trigger: no player trigger.
-- **sound: PARTIAL.** builds/demo345/game3.js:14658 — sfx.travelSound("portal", { code: target.code }) inside doCross. travelSound at :2240-2243 plays code-length noise ticks then tone(bodyHz); travelRecipe portal bodyHz is 82 (:769). endTransit :14204 plays travelSound("rift") whose body is fixed 96 Hz (:776), not a destination root. travelRecipe verbs are only portal/rift/sliders/recall (:763-792); beginTransit :14024 fires sfx.portal() and no depart glide. openRift :13894-13895 still plays sfx.portal() beside the rift preview. uiSound (:2217) and giverVoice (:2202) do play. Trigger: dial a portal code and cross, open a rift and walk the bore, or open a panel / hear a giver.
-- **touch: ABSENT.** builds/demo345/game3.js:2217-2228 — uiSound plays a recipe and returns; it does not call impactSound. Searched Q3 call sites (uiSound, travelSound, giverVoice): landing m4Touch calls beside them belong to M4, not this item. A click that only plays uiSound is not touch. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:763-792 — travelRecipe fields are filter, bodyHz, contour; no SCENT class, scentColorFor, or scentUiAccent. Searched uiRecipe (:736) and giverVoiceRecipe (:701) the same way. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:763-792 — travel recipes name contours (dialin-thump, release, pull-rise, whoosh-fall), not a shapeRecipe primitive or silhouette. Searched Q3-BEGIN through Q3-END for shapeRecipe: none. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/game3.js:12501-12512 — PULL_DELAY_MS is 4000 and the sliders rise is cut by travelStop when the pull is cancelled or crosses; q3PullStart (:2260) ramps for durationMs. Portal and rift plays (:2240-2248) are one-shot tick trains, not a mechanism across the walk. The openRift toast duration is a generic toast. Trigger: be taken by the Sliders pull (Heart-piece chain); rift and portal plays do not carry this.
+- **sight: ABSENT.** builds/demo345/game3.js:684 — Q3 is three resolvers and sfx players; it draws nothing.
+- **sound: PARTIAL.** builds/demo345/game3.js:763 — travelRecipe portal is ticks + bandpass 840 + bodyHz 82; rift gain 0.15, lowBody 0.5, pitchHz null, no workshop branch. No transitPitchFor. :14024 beginTransit sfx.portal(). :14649 realm changes, then :14658 travelSound("portal", {code}). giverVoice (:2202) and uiSound (:2217) do play.
+- **touch: ABSENT.** builds/demo345/game3.js:763 — travel/UI/giver recipes are not impactRecipe.
+- **smell: ABSENT.** builds/demo345/game3.js:720 — Q3_UI has no scent class.
+- **taste: ABSENT.** builds/demo345/game3.js:701 — giverVoiceRecipe has no shape.
+- **time: PRESENT.** builds/demo345/game3.js:783 — sliders pull-rise durationMs is PULL_DELAY_MS; :2239 q3PullStart plays that buffer. The comment at :2233 calls it the TIME channel.
 
-Work: Give the Q3 seams a player-visible surface of their own in openRift, beginTransit, endTransit, and the uiSound panels. In travelSound, play a depart glide for the bore walk and an arrive body tone taken from the destination, instead of portal ticks plus fixed bodyHz 82 and rift bodyHz 96. Call impactSound from contact with the rift ring or the panel, material times action. Tint that surface from a scent class via scentUiAccent or the halo path. Give the travel act a shapeRecipe silhouette. Make rift travelSound last the walk the way the sliders pull-rise lasts PULL_DELAY_MS.
+Work still open: sight: a visual of voice/UI/travel. sound: EE 3010 OPEN/DEPART/ARRIVE as three sounds; ticks on OPEN not after the crossing; ARRIVE adds a destination root; Workshop ARRIVE dry. transitPitchFor is absent. Stop sfx.portal() in beginTransit and the post-crossing portal code ticks. touch: an impact of a UI act. smell: a scent of a giver or crossing. taste: a shape of the act.
 
 ### C-148 — Presence rectification Q4 shape language (taste to shape)
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, time.
+Tree demo295 -> demo296. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10954-10975 — buildItemMesh uses shapeRecipe to pick the ward box, the bright rays, and the swift swept fin, and the player sees those meshes. Purse glyphs render from the same resolver at :10418-10425. Trigger: stand near a swift, ward, or bright charm, or open the purse.
-- **sound: ABSENT.** builds/demo345/game3.js:892-893 — "shape is NOT sound — this block calls no Q2/Q3 resolver and no sfx player". Searched shapeRecipe call sites: no sfx. familyMotif is M6. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:924-992 — shapeRecipe returns geometry fields only. Searched its call sites (buildItemMesh, syncItemMeshes, q4TokenGlyphHtml): no impactSound. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:889-890 — "shape is NOT colour". Charm comment at :10957 keeps colour as it was; the purse text-shadow at :10424 is M3 scentUiAccent, not Q4. Trigger: no player trigger.
-- **taste: PRESENT.** builds/demo345/game3.js:951-958 — shapeRecipe returns distinct primitives: swift "octahedron" with swept-fin proportions, ward a squat box, bright an octahedron with four rays. The mesh builder follows those at :10960-10976. Trigger: look at a swift, a ward, and a bright charm and tell them apart by silhouette.
-- **time: PARTIAL.** builds/demo345/game3.js:915-922 and :11240-11246 — a taken muffin's dome steps bitten, half, gone via q4MuffinStageAt over 200 ms and 400 ms. Other Q4 classes return a static descriptor; the credit turn and ee-pill notch are state, not a cycle of those shapes. Trigger: pick up a starstuff muffin and watch the dome shrink.
+- **sight: ABSENT.** builds/demo345/game3.js:889 — "shape is NOT colour"; descriptors have no colour. The silhouette is the taste channel.
+- **sound: ABSENT.** builds/demo345/game3.js:892 — "this block calls no Q2/Q3 resolver and no sfx player".
+- **touch: ABSENT.** builds/demo345/game3.js:892 — shapeRecipe does not call impactRecipe.
+- **smell: ABSENT.** builds/demo345/game3.js:889 — no scent field on a shape descriptor.
+- **taste: PRESENT.** builds/demo345/game3.js:10958 — buildItemMesh uses shapeRecipe for ward/bright/swift geometry; :10944 muffin scale; :11243 syncItemMeshes restages the eaten dome; :5349 collect figures.
+- **time: PRESENT.** builds/demo345/game3.js:915 — q4MuffinStageAt: bitten <200ms, half <400ms, then gone. :11243 syncItemMeshes calls it on a taken muffin.
 
-Work: Play a designed cue from shapeRecipe's own seam (not M6's familyMotif) when a shape is first seen. Call impactSound on contact with that mesh. Tint the shape's emissive or a UI accent from its scent class. Drive a temporal silhouette change for the other Q4 classes the way q4MuffinStageAt changes the muffin, not only the eaten dome.
+Work still open: sight: a non-shape visual of the taste. sound: a shape sound. touch: an impact of a shape change. smell: a scent of a silhouette.
 
 ### C-149 — Presence rectification Q5 visual tells for audio-only features
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo297 -> demo298. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10436-10448 — q5ApplyMusicTint paints #musictint from tellRecipe("music") (page3.html:1273). Joy's ring sways with the hum at :11139-11144. The bouncer's head flicks at :10003. A contact torus flashes at :10452-10468. Trigger: change music state, hear Joy hum, hear a bouncer chirp, or take a monster contact.
-- **sound: ABSENT.** builds/demo345/game3.js:1122-1124 — "this block calls no sfx player". Searched tellRecipe and q5ApplyMusicTint, flashContactTell, syncBouncer's Q5 block: they read audio state and draw; they do not play. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:10452-10468 — flashContactTell builds a torus and sets opacity; it does not call impactSound. The contact noise is the earlier Q2 path. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:10443 — music tint uses cool/violet/ember/crimson rgba, and :1119 says sight is not the smell-colour register. Searched tellRecipe: no SCENT_COLORS or scentUiAccent. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:1128-1133 — music tells are frame edge weight and pulse, not a shapeRecipe silhouette. The contact mark is a generic torus (:10460). Searched tellRecipe for primitive/appendages: none. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/game3.js:11139-11144 — Joy's sway tracks humNoteStep while the hum sounds, and settles when it stops. Music BOSS/TRANSIT set a CSS pulse (:10447-10448), which is a frame shimmer. Chirp and contact decays (:10001, :10476-10477) are one-shots. Trigger: stay near Joy while her hum episode is sounding.
+- **sight: PARTIAL.** builds/demo345/game3.js:10436 — q5ApplyMusicTint sets #musictint from tellRecipe("music"). :11139 Joy sway. :9997 chirp flick. :10452 contact ring. :1162 grant and :1168 hop say "no trigger wiring" / "not in this build".
+- **sound: ABSENT.** builds/demo345/game3.js:1123 — "sight is NOT sound — this block calls no sfx player".
+- **touch: ABSENT.** builds/demo345/game3.js:1123 — tellRecipe does not call impactRecipe.
+- **smell: ABSENT.** builds/demo345/game3.js:1119 — "sight is NOT the smell-colour register"; hues are not SCENT_CLASSES.
+- **taste: ABSENT.** builds/demo345/game3.js:1135 — tell fields are treatment/weight/pulse, not shapeRecipe.
+- **time: PARTIAL.** builds/demo345/game3.js:1153 — chirp decayMs 220 is stepped (:10001). Contact decayMs is stepped (:10477). grant/hop decayMs is never stepped. Music pulse is a CSS loop (:10447).
 
-Work: Have the tell seam play the feature's own cue rather than only drawing it. Call impactSound from the contact tell's ring. Color the tell from a scent class, not the cool/violet/ember/crimson table. Give each tell a shapeRecipe silhouette instead of a frame edge or a torus. Replace the one-shot chirp/contact decays and the CSS shimmer with a cycle that changes the tell the way the Joy sway follows the phrase.
+Work still open: sight: wire tellRecipe grant and hop so those tells render. sound: not this item. touch: an impact of a tell. smell: a scent class, which this pass refuses. taste: a shape of a tell. time: step grant/hop decay, and a music-tell clock that is not only the CSS loop.
 
 ### C-150 — Presence rectification Q6 internal set surfaces
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo299 -> demo300. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:1416-1429 — surfaceRecipe("deathrecord") builds "Where the fox has fallen" lines, and q6RenderDeathRecord (:10521) writes them. The golden look shows #deathrecord at :14572 (page3.html:1719). The visual bar renders its honest-empty lines at :10511-10515. Trigger: open the Esc visual bar, or look through the golden viewport.
-- **sound: ABSENT.** builds/demo345/game3.js:10500-10509 — q6RenderLines only sets textContent. Searched q6RenderDeathRecord, q6RenderReport, q6RenderVisualBar: no sfx call. Later proving/world sounds are BA-1 and BA-2. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:10500-10509 — the renderer does not call impactSound. Searched the Q6 wiring helpers through q6RenderReport: keyboard/menu only. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:1429-1430 — the death-record descriptor returns title and lines, no accent. Searched the Q6 switch cases in surfaceRecipe (visualbar, deathrecord, report): no scentUiAccent. Class borders on this resolver are BA-1 and later. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:1425-1429 — lines are sentences ("Fell in …"). Searched Q6 surface kinds: no shapeRecipe, no silhouette. A text label is not taste. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:1426-1427 — a fall line can name an EE, which is a stored fact, and the panel is re-read at :14507. Searched the Q6 descriptors for a cycle, decay, or schedule of the surface itself: none. A static list is not time. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:1395 — surfaceRecipe. :17530 Esc open calls q6RenderVisualBar and q6RenderReport. :14572 the golden look shows the death record. q6RenderLines writes the lines (:10500).
+- **sound: ABSENT.** builds/demo345/game3.js:1408 — visualbar/deathrecord/report/chemtrace/hardcoreviewer return lines only. q6RenderLines sets text and plays nothing. BA players are later items.
+- **touch: ABSENT.** builds/demo345/game3.js:1408 — those five Q6 cases assign no impact.
+- **smell: ABSENT.** builds/demo345/game3.js:1408 — those cases assign no scent class. Accents on BA sections are BA-1/2/3.
+- **taste: ABSENT.** builds/demo345/game3.js:1408 — those cases assign no shape. shapeFamily on BA sections is not Q6.
+- **time: ABSENT.** builds/demo345/game3.js:1455 — the report prints durS as a number. That is not a clock of the surface.
 
-Work: Play a designed cue from q6RenderDeathRecord / q6RenderReport when the surface opens. Call impactSound on contact with that panel. Border it with scentUiAccent of its class. Give the record a shapeRecipe mark instead of only q6line text. Advance the surface on its own clock rather than listing past EEs.
+Work still open: sound: the Q6 surface itself playing a sound. touch: the surface playing an impact. smell: the surface assigning a scent class. taste: the surface assigning a shape. time: a temporal law of the surface, not a printed duration. chemtrace and hardcoreviewer (:1459, :1466) are still data-only.
 
 ### C-151 — CAND-FH2-1 phantom-attacker dist fix
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo300 -> demo301. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:12248-12250 — monsterDistFor is horizontal blocks via monsterWorldPos, and renderAggroDiag (:12278-12284) writes that distance into #aggrodiag-body (page3.html:1632-1634). The old cell-minus-block phantom read is what this replaces (:12241-12245). Trigger: press F1 while a monster is aggro.
-- **sound: ABSENT.** builds/demo345/game3.js:12248-12284 — monsterDistFor and renderAggroDiag only compute and write text. Searched the CAND-FH2-1 block for sfx: none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:12286-12289 — toggleAggroDiag flips a flag and re-renders. Searched it for impactSound: none. F1 is a keypress, not contact. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:12272-12276 — aggroDiagText is plain "N blocks" lines. Searched the diagnostic for SCENT_COLORS or scentUiAccent: none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:12272-12276 — the surface is a text list. Searched monsterDistFor for a mesh or shapeRecipe: none. A text label is not taste. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:12248-12250 — the distance is a function of current positions, refreshed because the fox moves. Searched the diagnostic for a cycle, decay, or schedule of its own: none. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:12248 — function monsterDistFor returns Math.hypot of monsterWorldPos; game3.js:21582 writes that number onto monstersNear.dist. No mesh, opacity, or fight pose write is in the block. aggroDiagRowsFor (game3.js:12262) already used the same hypot and was not switched onto this helper.
+- **sound: ABSENT.** builds/demo345/game3.js:12248 — monsterDistFor is arithmetic only. The CAND-FH2-1 block (game3.js:12236-12250) and the monstersNear field (game3.js:21582) call no sfx method.
+- **touch: ABSENT.** builds/demo345/game3.js:12248 — monsterDistFor does not call impactSound or m4Touch. The phantom was a mis-reported distance, not a new contact.
+- **smell: ABSENT.** builds/demo345/game3.js:10183 — scentHaloK later passes monsterDistFor into the M3 distance law. That call is commented M3 (EE 2869), not CAND-FH2-1, and it does not assign a scent class.
+- **taste: ABSENT.** builds/demo345/game3.js:12248 — monsterDistFor returns a number. No shapeRecipe, silhouette, or mesh scale is set by the dist fix.
+- **time: ABSENT.** builds/demo345/game3.js:12248 — the helper has no clock, age, or stage. It reports the current horizontal distance in blocks.
 
-Work: Play a designed cue from renderAggroDiag when the readout turns on. Call impactSound on contact with the panel. Tint #aggrodiag from a scent class. Give the distance row a shapeRecipe mark. Add a temporal mechanism in monsterDistFor's own surface, not only a live rewrite of positions.
+Work still open: Sight: a player-facing fight tell of the true range (the pass only fills monstersNear.dist). Sound: a voice on the corrected range. Touch: an impact on that range. Smell: a class color of the attacker tied to the fix. Taste: a shape of the range. Time: an age or hold on the reported distance. The fight mesh was not changed.
 
 ### C-152 — M1 signatureVoice extension (immersion-gate step 1)
 
-Present 1 of 6. Shipped: no. Missing: sight, touch, smell, taste, time.
+Tree demo301 -> demo302. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: ABSENT.** builds/demo345/game3.js:2024-2055 — signatureVoice only calls kind voices (braceholdSet, undercutSlice, stratumFault, and the rest of the chain). Searched the function for a mesh, HUD, or color write: none. The halo beside the reveal call is the scent path. Trigger: no player trigger.
-- **sound: PRESENT.** builds/demo345/game3.js:2048-2055 — signatureVoice plays the extension's own calls (braceholdSet through reachLevel, and whistlerWhistle), and syncMonsterMeshes calls it once per monster at the reveal (:10210-10219). Trigger: come into view of a bracehold, undercut, stratum, thicket, withe, bloom, pale, or reach for the first time.
-- **touch: ABSENT.** builds/demo345/game3.js:10210-10219 — the voice fires off voiceRevealed when the mesh is shown, not off a hit. Searched signatureVoice for impactSound: none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:2024-2055 — the function takes kind and bearing and plays tones. Searched it for scentColorFor or SCENT_COLORS: none. The reveal's color write is above it, in the scent halo. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:2024-2035 — a voice, "no call" for an unnamed kind. Searched signatureVoice and the reveal call for shapeRecipe: none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:10210-10212 — voiceRevealed fires the call once per monster. Searched signatureVoice for a cycle or decay of the voice itself: the night register is L6's withNightRegister, and this play is a one-shot. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:2024 — signatureVoice only dispatches kit voices (braceholdSet at 2047 through whistlerWhistle at 2055). No material, mesh, or color write.
+- **sound: PRESENT.** builds/demo345/game3.js:2024 — signatureVoice(kind) calls braceholdSet (1924, two 68 Hz thunks), undercutSlice, stratumFault, thicketRustle, witheFall, bloomOpen, paleGlare, reachLevel. game3.js:10219 calls sfx.signatureVoice(m.kind) once per monster when the scent halo first shows (voiceRevealed).
+- **touch: ABSENT.** builds/demo345/game3.js:1924 — braceholdSet plays noise and tone through the kit. It does not call impactSound. The M1 methods (1924-2015) are voices, not the impact grammar.
+- **smell: ABSENT.** builds/demo345/game3.js:2025 — the comment says the voice fires when scent-colour first shows. The function itself assigns no class hex; the halo write above it is the earlier scent path.
+- **taste: ABSENT.** builds/demo345/game3.js:2024 — signatureVoice takes a kind id and a bearing. No shapeRecipe or silhouette field is set.
+- **time: ABSENT.** builds/demo345/game3.js:2037 — voiceMode night/silent is marked L6 (EE 2972), not M1. M1's own methods have no age or stage.
 
-Work: Draw a tell from signatureVoice at the moment the call plays. Call impactSound on contact with that kind as this item's touch. Tint the speaker from its scent class inside the voice seam. Give the call a shapeRecipe silhouette. Replace the one-shot voiceRevealed play with a temporal pattern in the voice itself.
+Work still open: Sight: a visible tell of the new calls. Touch: an impactSound at the reveal (the thunks are the voice, not the impact table). Smell: a class color assigned by M1. Taste: a silhouette for the extended kinds. Time: a clock of the voice other than L6's later night register.
 
 ### C-153 — Lighting L2 Glass Catches the Sun
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo300 -> demo304. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:20473-20488 — stepGlassGlint sets one emissive level from the camera against the realm sun and applyGlassGlintTo (:6575-6576) lerps every live glass material toward glassGlintSunColor. Trigger: look at set glass and turn so the view meets the sun.
-- **sound: ABSENT.** builds/demo345/game3.js:20473-20488 — stepGlassGlint writes materials only. Searched the L2 block and glassMats for sfx: none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:20473-20488 — no impactSound. Searched stepGlassGlint and applyGlassGlintTo. Glass contact audio is the M5 material table, not this glint. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:20478-20479 — the glint color is light.sunColor from viewLight. Searched stepGlassGlint for SCENT_COLORS: none. Sun and realm light are not smell. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:6543 — GLASS is a cube tile like the other blocks (BLOCK_TILES faces). Searched the L2 glint for shapeRecipe: none. A generic cube is not taste. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:20482-20484 — the level is glassGlintFactor of the view direction against a sun cached per realm (:20475). Searched stepGlassGlint for a cycle or schedule of the glass itself: the write is a function of angle, and a still view holds still. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:20473 — stepGlassGlint reads the camera and glassGlintFactor (glass.js:28, cone 35 deg, GLINT_MAX 1.6) and writes emissive on every glassMats material. game3.js:20224 calls it each frame. game3.js:3991 tints standing glass with glassLiftFromLight(viewLight).
+- **sound: ABSENT.** builds/demo345/game3.js:20473 — stepGlassGlint writes emissive levels only. No sfx call in the function or at the frame-loop call (game3.js:20224).
+- **touch: ABSENT.** builds/demo345/game3.js:20465 — the comment says glass casts no light and answers the sun. stepGlassGlint does not call impactSound.
+- **smell: ABSENT.** builds/demo345/glass.js:27 — GLINT_CAP 0.85 is the scent halo's numeric cap. The glint target is the sun color (game3.js:20479), not a SCENT_CLASSES hex.
+- **taste: ABSENT.** builds/demo345/game3.js:20473 — the glint changes emissive intensity of the existing glass material. No geometry or silhouette is rebuilt.
+- **time: ABSENT.** builds/demo345/game3.js:20483 — the level is the view direction against the sun, rewritten when it moves by 0.004. There is no age, phase, or pool clock of L2's own.
 
-Work: Play a designed cue from stepGlassGlint when the glint level rises. Call impactSound on contact with the glass face. Tint the glint from a scent class, not viewLight's sunColor. Give glass a shapeRecipe silhouette instead of the cube tile. Drive the glint on a cycle of the glass itself, not only the view angle.
+Work still open: Sound: a glass voice when the glint peaks. Touch: an impact on sun-struck glass. Smell: a scent class on the glint. Taste: a shape change of the pane. Time: a clock of the glint other than the camera angle.
 
 ### C-154 — Lighting L1 Sun-True Faces
 
-Present 1 of 6. Shipped: no. Missing: sound, touch, smell, taste, time.
+Tree demo300 -> demo305. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PRESENT.** builds/demo345/game3.js:7874-7884 — sunTrueFaceShades dots each face normal against the sun, and buildChunkMesh (:7907-7913) bakes those shades into the chunk vertex colors the player sees. Trigger: stand where two faces of the same block meet the sun differently.
-- **sound: ABSENT.** builds/demo345/game3.js:7874-7913 — the shade function and the mesher write colors. Searched sunTrueFaceShades and the L1 mesher block for sfx: none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:7874-7884 — pure shade math. Searched the L1 mesher for impactSound: none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:7909-7912 — the tint is l1Light.sunColor, and the Workshop takes shade with no tint. Searched sunTrueFaceShades for a scent class: none. Sun color is not smell. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:7856-7862 — faces are the six sides of the block cube. Searched the L1 shade for a silhouette or shapeRecipe: none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:7907-7908 — shades are baked from the sun at mesh time and stay until something else remeshes. Searched sunTrueFaceShades: it has no clock. The EE remesh is L6's stepPhase. Trigger: no player trigger.
+- **sight: PRESENT.** builds/demo345/game3.js:7874 — sunTrueFaceShades dots each face normal with the sun, floor 0.35. game3.js:7908 builds l1Faces from viewLight(meshRealm).sunPosition. game3.js:7965-7972 writes fcol into the face vertex colors. FACE_SHADE is no longer read (game3.js:7864).
+- **sound: ABSENT.** builds/demo345/game3.js:7874 — sunTrueFaceShades returns shade and lit arrays. The mesher write (game3.js:7972) is vertex color only. No sfx call.
+- **touch: ABSENT.** builds/demo345/game3.js:7972 — bucket.col.push of the sun-true color. No impactSound at the shade.
+- **smell: ABSENT.** builds/demo345/game3.js:7909 — l1Tint is the realm sunColor, not a SCENT_CLASSES entry. The bake does not call scentClassFor.
+- **taste: ABSENT.** builds/demo345/game3.js:7874 — the function changes face brightness and a sun-color mix. Face geometry stays FACES.
+- **time: ABSENT.** builds/demo345/game3.js:7907 — the shade is baked from the light at mesh time. L1 has no own clock; an EE remesh is L6 (game3.js:6986).
 
-Work: Play a designed cue from the L1 mesher when sun-true faces are built. Call impactSound on contact with a sunlit face. Tint the sun-facing shade from a scent class, not sunColor. Give the lit face a shapeRecipe silhouette. Advance sunTrueFaceShades on this item's own clock instead of a one-time bake.
+Work still open: Sound: a tone of the lit face. Touch: an impact on a sun-true face. Smell: a class color in the bake. Taste: a shape that follows the sun. Time: an L1 clock (the shade is static until something else remeshes).
 
 ### C-155 — M3 scent atlas (Total Immersion)
 
-Present 3 of 6. Shipped: no. Missing: touch, taste, time.
+Tree demo309 -> demo310. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10173-10188 — when scentColorFor returns a hex, the mesh emissive lerps toward it by the halo strength, which the player sees on the body. Trigger: approach a monster kind that has a scent color.
-- **sound: PRESENT.** builds/demo345/game3.js:1859-1874 — scentPad plays the class pitch (scentPadHz) as two sines, and the reveal calls sfx.scentPad(scentHex, padHz) at :10203 when the schedule returns a pitch. Trigger: approach a new monster of a class whose pad is due.
-- **touch: ABSENT.** builds/demo345/game3.js:10173-10203 — the atlas runs on approach and reveal, not on a hit. Searched the M3 halo block for impactSound: none. Trigger: no player trigger.
-- **smell: PRESENT.** builds/demo345/world.js:358-364 — SCENT_COLORS is the class hue table, and scentClassFor is at :440. The halo at game3.js:10173-10187 paints that hex on emissive only. Trigger: approach a scented monster; the body halo takes the class hue.
-- **taste: ABSENT.** builds/demo345/world.js:358-377 — the atlas is hex and class, no primitive. Searched scentColorFor and the halo block for shapeRecipe: none. Class does not set silhouette. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/game3.js:10150-10154 — while heat > 0, dangerBreath multiplies the red lerp by scentDangerPulse (world.js:470), a 2 Hz sine so the danger tint breathes. That is a shimmer of the existing hit heat, not a cycle or schedule of the class itself. The distance ramp in scentHaloK is spatial. Trigger: strike or aggro a monster and watch the red tint breathe.
+- **sight: PRESENT.** builds/demo345/game3.js:10184 — when heat is 0 the mesh emissive lerps toward the scent hex by scentHaloK. game3.js:13360 scentBlockGlow adds a translucent box in SCENT_CLASSES[cls].hex. game3.js:20231 steps those glows each frame.
+- **sound: ABSENT.** builds/demo345/world.js:490 — scentPadGate still returns a class Hz, but game3.js has no call to scentPadGate. The live pad at game3.js:10202 is scentSrEncounterForKind, marked SCENT-SPACED (EE 3044).
+- **touch: ABSENT.** builds/demo345/world.js:399 — SCENT_CLASSES is hex, hue, and pad degree. The atlas block does not call impactSound.
+- **smell: PRESENT.** builds/demo345/world.js:399 — SCENT_CLASSES (S-EMBER through S-SWEET plus S-DANGER). world.js:424 SCENT_BLOCK_CLASS and world.js:435 SCENT_SURFACE_CLASS. game3.js:13361 paints the block class hex; game3.js:15840 underlines a floater with scentUiAccent.
+- **taste: ABSENT.** builds/demo345/world.js:399 — class records hold hex and pad, no primitive or silhouette. The view writes color, not shape.
+- **time: ABSENT.** builds/demo345/world.js:470 — scentDangerPulse is a 2 Hz sine on the danger color. That is a color shimmer, not an age or stage. The 900 ms block shell (game3.js:13358) is a fade of the same tint.
 
-Work: Call impactSound from contact with a scented body as this atlas's touch. Give each scent class a shapeRecipe silhouette. Replace scentDangerPulse's 2 Hz shimmer with a temporal mechanism in the class itself (a schedule or decay of that scent), not a pulse on hit heat.
+Work still open: Sound: M3's own scentPadGate is not called; a class pad from this pass would have to fire at the atlas reveal. Touch: an impact for a class. Taste: a shape per class. Time: an age of the scent other than the 2 Hz danger shimmer and the 900 ms shell fade.
 
 ### C-156 — M6 shape identity (Total Immersion)
 
-Present 4 of 6. Shipped: no. Missing: touch, smell.
+Tree demo310 -> demo311. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:11154-11166 — m6WardBoxGeometry notches the ward's top when the split is spent, and the voxel verbs draw SHRINK, FILL, and SPLIT meshes in stepM6VoxelVerbs (:11212-11226). Trigger: spend a ward charge, or dig, place, or break a block.
-- **sound: PRESENT.** builds/demo345/game3.js:11175-11178 — m6RevealFamily plays sfx.familyMotif once per family inside 12 blocks, and familyMotif (:1876-1885) plays the two-note fifth from m6MotifRecipe. Trigger: walk within 12 blocks of a charm family for the first time this session.
-- **touch: ABSENT.** builds/demo345/game3.js:11175-11210 — reveal plays a motif and m6VoxelBurst only adds meshes. Searched both for impactSound: none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:998-999 — the M6 block is "no DOM, no THREE, no clock, no sound player" data plus wiring that does not set a class hex. Searched m6FamilyOf and m6VoxelBurst for scentUiAccent: none. The purse glow is M3. Trigger: no player trigger.
-- **taste: PRESENT.** builds/demo345/game3.js:1002-1007 — M6_SILHOUETTE_KEYS names each beast (guardian "bulk, belly, peg leg", flicker "round ears, jointed hands, tail chain"), and the ward notch (:11157-11163) and voxel split (:11225) are silhouettes the player sees. Trigger: compare a ward before and after the charge is spent, or break a voxel and watch it split.
-- **time: PRESENT.** builds/demo345/game3.js:11212-11226 — stepM6VoxelVerbs drives SHRINK, FILL, and SPLIT from m6VoxelVerbFrame across the burst age until f.done, then removes the mesh. Trigger: dig, place, or break a block and watch the verb play out.
+- **sight: PRESENT.** builds/demo345/game3.js:11272 — a ward gem is rebuilt from m6WardBoxGeometry when the split changes. game3.js:10968 stands bright rays at m6BrightRayAngle. game3.js:11190 m6VoxelBurst adds SHRINK, FILL, and SPLIT meshes, stepped at game3.js:20238.
+- **sound: PRESENT.** builds/demo345/game3.js:11268 — within 12 blocks m6RevealFamily(it.kind) runs. game3.js:11175 m6MotifGate then sfx.familyMotif. game3.js:1876 familyMotif plays m6MotifRecipe (legato, staccato, or syncopated). FIGURE and BEAST return null from the recipe (game3.js:1058).
+- **touch: ABSENT.** builds/demo345/game3.js:994 — the M6 block says it calls no sound player in the pure helpers. familyMotif is a motif, not impactSound. No m4Touch in the reveal.
+- **smell: ABSENT.** builds/demo345/game3.js:1025 — M6_FAMILIES name taste and articulation. No scent class is assigned in the M6 block or at m6RevealFamily.
+- **taste: PARTIAL.** builds/demo345/game3.js:1002 — M6_SILHOUETTE_KEYS for 18 kinds. game3.js:937 returns silhouetteKey and says the branches are kept and no geometry changes. Grep shows silhouetteKey is written there and never read. Live shape changes are the ward, rays, swift pitch (game3.js:11277), and voxel verbs.
+- **time: ABSENT.** builds/demo345/game3.js:1071 — M6_VOXEL_VERB_MS is 260 and the comment says the frame gates and persists nothing. That is a short view tween, not an age or stage.
 
-Work: Call impactSound from contact with a family mesh or a voxel-verb burst. Tint the family silhouette's emissive or a UI accent from its scent class inside m6RevealFamily or m6VoxelBurst.
+Work still open: Taste: apply M6_SILHOUETTE_KEYS in the monster mesh builders (game3.js:937 stores the key and does not change geometry). Touch: an impact at the shape reveal. Smell: a class color of the family. Time: a lasting clock of the shape; the 260 ms verb frame does not count.
 
 ### C-157 — M4 touch to sound (Total Immersion)
 
-Present 1 of 6. Shipped: no. Missing: sight, sound, smell, taste, time.
+Tree demo311 -> demo312. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: ABSENT.** builds/demo345/game3.js:548-558 — m4Touch resolves a row and calls sfx.impactSound. Searched m4Touch and m4StrikeContact's call at :12849: no mesh or HUD write. Trigger: no player trigger.
-- **sound: ABSENT.** builds/demo345/game3.js:2186-2198 — impactSound is the contact recipe (noise plus body). The sound test excludes contact timbre. Searched M4 seams for a voice, motif, or travel cue of their own: they call impactSound only. Trigger: no player trigger.
-- **touch: PRESENT.** builds/demo345/game3.js:12845-12849 — a landed strike calls impactSound for the kind's material at A1 and A3, then m4StrikeContact, and m4Touch (:548) plays the row's material times action times force. Trigger: land a strike on a monster, or step out of a rift onto the far cell (doCross :14659).
-- **smell: ABSENT.** builds/demo345/game3.js:548-558 — m4Touch returns the impact recipe. Searched it for scentColorFor or scentUiAccent: none. Material ids are not class hues. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:548-552 — the return is row, material, action, force. Searched m4Touch for shapeRecipe: none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:2198-2199 — A9 grains and A10's sustained hum are tails of the same contact play. Searched m4Touch for a cycle or schedule: none. A one-shot contact is not time. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:548 — m4Touch resolves a row and calls sfx.impactSound. It writes no mesh or color.
+- **sound: ABSENT.** builds/demo345/game3.js:552 — the only player is impactSound. That is the touch channel. M4 does not call uiSound, travelSound, or giverVoice.
+- **touch: PARTIAL.** builds/demo345/game3.js:267 — IMPACT_MATERIALS includes M9 water (line 277) and A8/A9/A10. m4Touch (548) plays impactSound for rows with a seam, including river entry m4Touch(66) and m4Touch(102) at game3.js:11617. M4_ROWS with seam null (game3.js:412-448) return null at 453. game3.js:18163 puts m4Touch(123) inside a comment, so the tuning sliders never touch.
+- **smell: ABSENT.** builds/demo345/game3.js:367 — M4_ROWS name material and action. No scent class is applied in m4Touch.
+- **taste: ABSENT.** builds/demo345/game3.js:548 — m4Touch returns the impact recipe or null. No shape field is set.
+- **time: ABSENT.** builds/demo345/game3.js:323 — impactRecipe is pure in material, action, and force. No age or duration clock is M4's own (A6 duration is an option the caller may pass).
 
-Work: Draw a contact mark from m4Touch at the impact point. Add a non-contact cue in m4Touch (a voice or motif), since impactSound is the touch channel. Tint that mark from the material's scent class. Give the contact a shapeRecipe silhouette. Give the contact a cycle or decay of the thing touched, not only the impact envelope.
+Work still open: Touch: play the seam-null rows (world geometry, palettes, sky, sand presence, flight, forms, death band, stroke, variants, and the rest listed at game3.js:412-448) and actually call m4Touch(123) — it is commented out at game3.js:18163. Sight, sound-as-is, smell, taste, and time: this pass assigns none of them.
 
 ### C-158 — M5 sound assignments (Total Immersion)
 
-Present 0 of 6. Shipped: no. Missing: sight, sound, touch, smell, taste, time.
+Tree demo312 -> demo313. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: ABSENT.** builds/demo345/game3.js:808-815 — m5Seam records the row and plays ui, travel, giver, or impact. Searched m5Seam for a mesh or HUD write: none. Trigger: no player trigger.
-- **sound: PARTIAL.** builds/demo345/game3.js:16763 — the telling door calls m5Seam(1, "ui", "door"), and other seams play accept, morph, dodge, and save. m5Seam "own" (:810) returns without playing, and the EE pill at :19803 is display-only: "no dismissal act exists". Trigger: open the telling door, save, dodge, or change form.
-- **touch: PARTIAL.** builds/demo345/game3.js:16486 — the coin conversion calls m5Seam(89, "impact", ["M4", "A7", 0.5]), which reaches impactSound. Most M5 seams are uiSound on an answer, and the strike rows at :12850 only record "own". Trigger: convert or spew flux so the coin-family impact plays.
-- **smell: ABSENT.** builds/demo345/game3.js:808-815 — m5Seam takes a family and an argument. Searched it and the M5_SEAMS block for a scent class: none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:808-815 — an assignment into the sound players. Searched m5Seam for shapeRecipe: none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:823-825 — m5MeltDuration is defined and a search of game3.js finds no caller. The m5Seam plays are one-shots. A one-shot is not time. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:808 — m5Seam increments M5_SEAMS and optionally plays a shipped voice. No visual write.
+- **sound: PARTIAL.** builds/demo345/game3.js:808 — family own records a counter and returns null (810). Own sites include landed strike 55/57/58/84 (832), swing row 45 (12294), and rows 107/110/126 (18616). Direct plays include ui accept (4158), giver complete (840), ui door (16763), and impact on the coin spew (20702). No m5Seam travel call. m5MeltDuration (823) has no caller.
+- **touch: ABSENT.** builds/demo345/game3.js:814 — family impact calls sfx.impactSound, but that call is M5's sound assignment of a shipped impact, not a new touch grammar. The impact table is M4. Own rows do not play.
+- **smell: ABSENT.** builds/demo345/game3.js:808 — m5Seam's families are own, ui, travel, giver, and impact. No scent class.
+- **taste: ABSENT.** builds/demo345/game3.js:808 — the seam records a row id and plays or returns null. No shape.
+- **time: ABSENT.** builds/demo345/game3.js:823 — m5MeltDuration would scale the hiss by stored flux, and nothing calls it. The function is not a live clock.
 
-Work: Draw the assigned act from m5Seam. Play the EE-pill dismissal, and play a cue for every "own" row instead of only incrementing M5_SEAMS. Route the UI rows through impactSound on a real contact, not only the coin impact. Tint the act from a scent class. Give it a shapeRecipe silhouette. Call m5MeltDuration from the melt voice so the hiss length follows stored flux.
+Work still open: Sound: the own rows (45, 55, 57, 58, 84, 107, 110, 126, and the CAND-LEGS own calls) only increment M5_SEAMS and return null, so their sound is the pre-existing one. No travel seam is called. Wire m5MeltDuration or drop it. Sight, touch, smell, taste, and time are not assigned by this pass.
 
 ### C-159 — Whistler carrier W-1 THE KEEPING (Total Immersion)
 
-Present 5 of 6. Shipped: no. Missing: touch.
+Tree demo313 -> demo314. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8860-8866 — rime flecks are built hidden, and :9696-9699 shows each fleck whose stage the committed keeping has reached. The halo strength steps with whistlerHaloAt at :10175. Trigger: keep a Whistler in view long enough for his stage to rise.
-- **sound: PRESENT.** builds/demo345/game3.js:1743-1750 — whistlerWhistle reads whistleStage and spaces notes with whistleNoteMsAt(stage) and whistleNoteHz(i, stage). The glimpse sets whistleStage from the committed stage at :10093 before the call. Trigger: glimpse the Whistler (at least 9 s since his last whistle).
-- **touch: ABSENT.** builds/demo345/game3.js:9570-9573 — whistlerKeepingTick only stores age and stage. Searched the keeping tick, the rime show, and whistlerWhistle for impactSound: none. Trigger: no player trigger.
-- **smell: PRESENT.** builds/demo345/game3.js:10173-10187 — the flicker halo strength is whistlerHaloAt of the committed stage, and the emissive lerps toward scentColorFor's hex. That is the class color on his halo, thickened by the keeping. Trigger: watch his halo as the committed stage rises.
-- **taste: PRESENT.** builds/demo345/game3.js:8862-8866 — each rime fleck is its own sphere on head, body, arm, tail, or eye, and later stages leave more of them visible (:9699), which changes his silhouette. Trigger: stay with him until a later rime stage appears.
-- **time: PRESENT.** builds/demo345/world.js:6194-6198 — whistlerKeepingStep adds dt to ageSec and commits the stage for that age. The game tick calls it while he is visible (game3.js:10051). Trigger: keep him on screen; his age advances with the frame.
+- **sight: PRESENT.** builds/demo345/game3.js:9699 — rime flecks become visible when fleck.userData.stage <= the committed stage. game3.js:10175 sets the flicker halo tier from whistlerHaloAt(stage) (world.js:6190, 0.55 then 0.60, 0.67, 0.76). Flecks are built hidden at game3.js:8865.
+- **sound: PRESENT.** builds/demo345/game3.js:1746 — whistlerWhistle reads whistleStage and spaces notes by whistleNoteMsAt(stage) at whistleNoteHz(i, stage). game3.js:10093 sets sfx.whistleStage from whistlerStageCommitted before the whistle. Stage cents run to -100 (world.js:6171).
+- **touch: ABSENT.** builds/demo345/world.js:6158 — the keeping comment says nothing here touches his pose, his stillness, or the fight. whistlerKeepingStep (6194) returns age and stage only. No impactSound.
+- **smell: ABSENT.** builds/demo345/world.js:6204 — rime material color is 0xe8ffff, not a SCENT_CLASSES entry. The halo step changes strength of the existing scent lerp, not the class.
+- **taste: ABSENT.** builds/demo345/world.js:6194 — whistlerKeepingStep returns started, ageSec, stage, wasVisible. It does not change proportions or a silhouette.
+- **time: PRESENT.** builds/demo345/world.js:6194 — whistlerKeepingStep adds dt to ageSec and commits the stage only when he was hidden and is now visible. Stages at 0, 20, 50, 90 s (world.js:6169). game3.js:10051 calls whistlerKeepingTick first each flicker frame. The absolute-stillness exemption is gone (game3.js:10234); the age clock still runs.
 
-Work: Call impactSound from contact with the Whistler's rime or body inside whistlerKeepingTick or syncWhistler, material times action.
+Work still open: Touch: an impact as the rime settles or the stage commits. Smell: a scent class for the keeping (the rime hex is not one). Taste: a shape that changes with stage. L6 may silence the whistle by day; that gate is L6, not a missing stage in the tune.
 
 ### C-160 — Melt sound W-2 (Total Immersion)
 
-Present 1 of 6. Shipped: no. Missing: sight, touch, smell, taste, time.
+Tree demo314 -> demo315. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: ABSENT.** builds/demo345/game3.js:663-674 — playMeltVoice only calls swell, tone, noise, and glide on the kit. Searched playMeltVoice and meltVoice/setVoice/glassBreakVoice/warmBreath (:1616-1619) for a mesh write: none. The sand mesh change is the thermal pass, not this voice. Trigger: no player trigger.
-- **sound: PRESENT.** builds/demo345/game3.js:663-674 — playMeltVoice plays the stage recipe: breath, hiss, grains, the pitch glide, and the glass ping, and the sfx methods meltVoice, setVoice, glassBreakVoice, and warmBreath call it (:1616-1619). Trigger: melt sand, set it to glass, or break that glass.
-- **touch: ABSENT.** builds/demo345/game3.js:663-674 — the voice does not call impactSound. Searched playMeltVoice. Paw contact with sand is a different seam. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:570-575 — frequencies come from IMPACT_MATERIALS M5/M6/M7. Searched meltRecipe and playMeltVoice for SCENT_COLORS or scentClassFor: none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:651-658 — the break recipe is grains plus a glide, not a primitive. Searched meltRecipe for shapeRecipe: none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:656-674 — the glide runs inside one play (0.4 s plus grain delays) and ends. Searched playMeltVoice for a cycle that continues with the melt: the ongoing flow is stepMeltFlow, not this voice. A one-shot is not time. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:663 — playMeltVoice plays swell, noise, tone, and glide. It does not write a mesh. The terrain change at the press is applyMelt, which predates this voice.
+- **sound: PRESENT.** builds/demo345/game3.js:672 — a melt recipe plays r.hiss through kit.swell, then grains and a glide. game3.js:12604 calls sfx.meltVoice on a successful press. game3.js:3905 calls sfx.warmBreath on the first warm. Refuse uses the shorter breath (12663).
+- **touch: ABSENT.** builds/demo345/game3.js:12597 — the press comment says W-2 replaces the Q2 M7/A6 hiss and the melt now sounds ONLY through this voice. M7 frequencies are read inside meltRecipe (609) but impactSound is not called at the press.
+- **smell: ABSENT.** builds/demo345/game3.js:663 — playMeltVoice takes a stage and cell counts. No scent class is passed or painted.
+- **taste: ABSENT.** builds/demo345/game3.js:607 — meltRecipe returns filter, grains, and glide fields. No shape primitive.
+- **time: ABSENT.** builds/demo345/game3.js:629 — glide length grows with melt cap inside one voice envelope. That is the sound's decay, not a world clock. The flow-over-ticks carrier is M2 (stepMeltFlow).
 
-Work: Draw the melt, set, or break from playMeltVoice at the cells the recipe names. Call impactSound on contact with melting sand. Tint that surface from the sand or glass scent class. Give the melt disc a shapeRecipe silhouette. Keep the voice alive across stepMeltFlow instead of one glide per stage.
+Work still open: Touch: call impactSound with M7 at the melt (the press explicitly dropped that call). Sight: a visual that this voice adds. Smell: a class color on the hiss. Taste: a shape of melt versus set. Time: a clock of the voice other than its envelope; do not count M2's flow here.
 
 ### C-161 — Lighting L3 Glow That Gives Light (Total Immersion)
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, taste.
+Tree demo315 -> demo316. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:6835-6846 — a pooled cluster's PointLight is placed on the cluster, colored by glowColorFor, and its intensity eases in. Ember swells and crystal and deepstone burn steady (:6741-6743). Trigger: stand within range of three or more face-connected ember, deepstone, or crystal blocks.
-- **sound: ABSENT.** builds/demo345/game3.js:6793-6846 — stepGlowPool moves lights and gains. Searched the L3 pool step for sfx: none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:6793-6846 — no impactSound. Searched stepGlowPool and glowIntensity. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:6776-6779 — glowColorFor returns GLOW_EMBER_COLOR, GLOW_DEEPSTONE_COLOR, or the realm accent2. Searched it for SCENT_COLORS: none. Realm accent and light are not smell. Living-light hexes are bioluminescence. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:6603-6630 — a cluster is a centroid of the same cubes. Searched findClusters and the light slot for a silhouette: the light is a point, not a shape identity. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:6732-6739 — emberIntensity pulses a half-sine over FLICKER_BURST_TICKS and holds calm for the rest of flickerCycleTicks, and stepGlowPool multiplies that into the light every frame (:6842). Trigger: watch a pooled ember cluster; its light swells and holds on the beat.
+- **sight: PRESENT.** builds/demo345/game3.js:6758 — createGlowPool adds POOL_K PointLights once. game3.js:6793 stepGlowPool places them on the nearest clusters and sets intensity from GLOW_BASE_INTENSITY. game3.js:6876 creates the pool. game3.js:20223 calls stepGlowPool every frame.
+- **sound: ABSENT.** builds/demo345/game3.js:6793 — stepGlowPool writes light intensity and position. No sfx call in the function.
+- **touch: ABSENT.** builds/demo345/game3.js:6793 — the pool does not call impactSound. Contact with a glowing block is not this pass.
+- **smell: ABSENT.** builds/demo345/game3.js:6776 — glowColorFor returns GLOW_EMBER_COLOR, GLOW_DEEPSTONE_COLOR, or the realm accent. Those are not SCENT_CLASSES. Living lights are BIOLUM, added later in the same loop.
+- **taste: ABSENT.** builds/demo345/game3.js:6760 — each slot is a PointLight. No mesh shape is built for the glow.
+- **time: PRESENT.** builds/demo345/game3.js:6841 — gain eases toward 0 or 1 by dtMs/GLOW_FADE_MS (250 ms) so a slot fades instead of popping. Repool runs on GLOW_REPOOL_MS (500) when the camera has moved (game3.js:6806). The same slots are held across frames.
 
-Work: Play a designed cue from stepGlowPool when a cluster takes a light. Call impactSound on contact with a glowing block. Color the pool light from a scent class, not glowColorFor's ember table or accent2. Give the cluster a shapeRecipe silhouette distinct from the cubes.
+Work still open: Sound: a voice of the pool light. Touch: an impact when a glow is selected. Smell: a scent class on ember, crystal, or deepstone light (L3's own colors are not classes). Taste: a shape of the light.
 
 ### C-162 — M5b sound remainder
 
-Present 1 of 6. Shipped: no. Missing: sight, touch, smell, taste, time.
+Tree demo316 -> demo317. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: ABSENT.** builds/demo345/game3.js:10294-10297 — the threat seam calls sfx.signatureVoice and does not draw. Searched the M5b uiSound sites (portrait preview, sand fold, score press, home accept): they play; the portrait and panels are earlier surfaces. Trigger: no player trigger.
-- **sound: PRESENT.** builds/demo345/game3.js:10295-10297 — when a threat stance first goes active, signatureVoice plays for that monster, and the other remainder seams play uiSound (sand set fold at :12757, score tick at :15995, home accept at :16398). Trigger: let a monster engage so its threat stance presents, or set a melt to glass.
-- **touch: ABSENT.** builds/demo345/game3.js:10295-10297 — the threat play is a voice, not impactSound. Searched the M5b uiSound calls: they use uiSound. The score floater's m4Touch beside :15996 is M4. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:10294-10297 — no class color. Searched the M5b comments and calls for scentUiAccent: none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:10294-10297 — a voice on a stance edge. Searched the M5b seams for shapeRecipe: none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:10295-10298 — once per presentation, re-armed when the stance ends. Searched that seam: a one-shot per engagement, not a cycle of the threat. The prince ear delay is a wait before another one-shot. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:9352 — the M5b sites call sfx.uiSound or sfx.signatureVoice. They do not write a mesh.
+- **sound: PARTIAL.** builds/demo345/game3.js:9352 — row 11 uiSound preview. game3.js:10297 rows 59 and 125 signatureVoice on the stance edge. game3.js:12757 row 51 uiSound fold. game3.js:15995 row 49 press, 16398 row 31 accept, 17777 row 53 preview, 18900 row 37 press, 9938 row 79 signatureVoice. game3.js:14175 row 74 names the shipped rift release and says no second sound is made.
+- **touch: ABSENT.** builds/demo345/game3.js:10294 — the threat announcement is signatureVoice, not impactSound. M5b does not add an impact row.
+- **smell: ABSENT.** builds/demo345/game3.js:9352 — uiSound preview takes a brightness value. No scent class is set at the M5b sites.
+- **taste: ABSENT.** builds/demo345/game3.js:18900 — the stroke tick is uiSound press after classification. No shape is assigned by the sound call.
+- **time: ABSENT.** builds/demo345/game3.js:10295 — threatPresented fires once per stance and rearms when the stance ends. That is an edge latch, not an age.
 
-Work: Draw a tell from the threat signatureVoice seam and the other M5b uiSound sites. Call impactSound on contact at those sites. Tint them from a scent class. Give the threat a shapeRecipe silhouette. Replace the one-shot presentation with a temporal pattern that lasts while the stance holds.
+Work still open: Sound: row 74 (game3.js:14175) does not call a player; it records the pre-existing rift release. Sight, touch, smell, taste, and time are not assigned by these remainder calls.
 
 ### C-163 — M4b touch remainder
 
-Present 1 of 6. Shipped: no. Missing: sight, sound, smell, taste, time.
+Tree demo317 -> demo318. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: ABSENT.** builds/demo345/game3.js:526-536 — m4bTouch resolves and calls impactSound. Searched m4bTouch and the recall listener at :19646: no mesh or HUD write. Trigger: no player trigger.
-- **sound: ABSENT.** builds/demo345/game3.js:530 — the only play is sfx.impactSound. That is contact timbre, which the sound test does not count. Searched m4bTouch for a voice or motif: none. Trigger: no player trigger.
-- **touch: PRESENT.** builds/demo345/game3.js:19646 — the recall button calls m4bTouch(109, { recall: true }) and m4bTouch (:526) plays that row's material, action, and force through impactSound. The first guardian hit does the same at :12160. Trigger: press the recall key, or land the first hit of a guardian fight.
-- **smell: ABSENT.** builds/demo345/game3.js:526-536 — no scent class in the resolver. Searched m4bTouch. The recall key's S-METAL glow is CAND-LEGS, a different write. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:526-530 — row, material, action, force. Searched m4bTouch for shapeRecipe: none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:530 — one impactSound per call. Searched m4bTouch for a decay or schedule of the contact: none. Trigger: no player trigger.
+- **sight: ABSENT.** builds/demo345/game3.js:526 — m4bTouch calls sfx.impactSound and counts m4bTouches. No visual write.
+- **sound: ABSENT.** builds/demo345/game3.js:530 — the player is impactSound only. No uiSound, travelSound, or giverVoice in m4bTouch.
+- **touch: PARTIAL.** builds/demo345/game3.js:526 — m4bTouch plays impactSound when m4bResolve has a seam. Live calls include forms (17254), flight grant (4938), bubble admission (10055), guardian hit (12160), post-boss (12506), Hall exit (12516), variants (18292), recall (19393), touch row (20161). seam-null rows 7, 11, 13, 46, 68, 75, 120, 122 return null (game3.js:498-505, 512).
+- **smell: ABSENT.** builds/demo345/game3.js:484 — M4B_ASSIGN names material and action. No scent class is applied in m4bTouch.
+- **taste: ABSENT.** builds/demo345/game3.js:526 — the return is the impact recipe. No shape field.
+- **time: ABSENT.** builds/demo345/game3.js:508 — m4bResolve is pure in the row and ctx. No age or tick.
 
-Work: Draw a contact mark from m4bTouch. Add a non-contact cue beside impactSound. Tint the contact from the row's scent class. Give the control a shapeRecipe silhouette. Give the contact a cycle or hold, not a one-shot impact.
+Work still open: Touch: the unseamed remainder (music wiring, portraits, x-factor toast, Joy hum, telemetry, landscape grid, music-flow, visual bar) still returns null. Sight, sound-as-is, smell, taste, and time are not assigned.
 
 ### C-164 — L6 nocturnal - The Breathing Day + nocturnal enemies
 
-Present 3 of 6. Shipped: no. Missing: touch, smell, taste.
+Tree demo318 -> demo319. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:7340-7352 — applyRealmPalette calls l6SyncPhase and then sets fog, hemisphere, and sun from viewLight, which returns phasedAppliedLight of phaseEE (:6954). The sun and sky the player sees follow the phase. Trigger: be in a realm when the EE clock steps (dawn, day, dusk, night).
-- **sound: PRESENT.** builds/demo345/game3.js:2037-2039 — a night call runs the kind's own motif through withNightRegister, a fourth down, and the reveal sets voiceMode from nocturnalStateFor (:10218). world.js:1157 returns call "night" at c 2 or 3 and "silent" for a night-only call by day. Trigger: meet a nocturnal kind at dusk or night, or pass the Whistler by day and hear nothing.
-- **touch: ABSENT.** builds/demo345/world.js:1139-1158 — nocturnalStateFor returns behavior, surge, and call. Searched it and stepPhase (:6997) for impactSound: none. Sluggish motion is not contact audio. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/world.js:630-640 — the phase darkens the record's own fog and sky. Searched lightPhaseFor and applyRealmPalette's L6 writes for SCENT_COLORS: none. Fog, sky, and sun are not smell. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/world.js:1148-1156 — the phase changes behavior and accel, not a silhouette. Searched nocturnalStateFor for shapeRecipe or a mesh primitive: none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:635-640 — lightPhaseFor maps the EE clock to phase c modulo 4, and stepPhase (:6997-7001) applies that record and remeshes when epochEE changes. Trigger: stay through an EE boundary; the day grade and the remesh follow the clock.
+- **sight: PRESENT.** builds/demo345/world.js:635 — lightPhaseFor sets c = EE mod 4 and sunFactor 0.2, 1, 0.2, 0. game3.js:6954 viewLight returns phasedAppliedLight. game3.js:7348-7352 apply hemi color, sun color, sun.intensity, and sun position from that record. game3.js:6997 stepPhase remeshes on an EE rollover.
+- **sound: PRESENT.** builds/demo345/world.js:1157 — nocturnalStateFor.call is night, silent, or day. game3.js:10218 sets sfx.voiceMode from that call before signatureVoice. game3.js:2017 withNightRegister drops every tone a fourth (NOCTURNAL_NIGHT_REGISTER 0.75). The whistler is silent by day (world.js:1122 nightOnlyCall).
+- **touch: ABSENT.** builds/demo345/world.js:1163 — nocturnalAccelFor and nocturnalDamageFor scale numbers. They do not call impactSound.
+- **smell: ABSENT.** builds/demo345/world.js:670 — phasedLightFor darkens the realm's own light record (L6_NIGHT_DARKEN 0.3). No SCENT_CLASSES write. Eye-shine hex is the existing kind color, applied later by biolum.
+- **taste: ABSENT.** builds/demo345/world.js:1139 — nocturnalStateFor returns behavior, surge, and call. No shape field.
+- **time: PRESENT.** builds/demo345/world.js:613 — epochEE is floor((unix - 1795327200) / 420) + 1. world.js:635 c = EE mod 4, constant inside one EE. game3.js:6977 l6SyncPhase advances only when epochEE changes, then stepPhase (6997) reapplies the sky.
 
-Work: Call impactSound from contact with a nocturnal body inside the phase path. Tint a nocturnal surface from its scent class on emissive, halo, or a UI accent, not the sky or fog. Give the day-sleep or night-surge form a shapeRecipe silhouette of its own.
+Work still open: Touch: an impact on dawn, dusk, or a nocturnal wake. Smell: a scent class of the phase (the sky grade is light, not a class). Taste: a shape of day or night.
 
 ### C-165 — BA-1 proving-report surfaces
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, taste, time.
+Tree demo319 -> demo320. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10783-10806 — ba1RenderProving writes each section's title and lines into #proving-lines while the Esc menu is open (:10830-10832). Trigger: open the Esc menu so the proving report renders.
-- **sound: PARTIAL.** builds/demo345/game3.js:10817-10826 — ba1ProvingChannels staggers sfx.uiSound("open") or sfx.coinDrop per section. Those are shared UI and coin cues, not a proving-report voice. The check record is always null (:10757), so the words say the way has not been checked. Trigger: open the proving report.
-- **touch: PARTIAL.** builds/demo345/game3.js:10825-10826 — the same menu-open stagger calls impactSound with the section's material, action, and force. That is not contact with the glass, the ladder, a monster, or the door; it is the report opening. Trigger: open the proving report.
-- **smell: PRESENT.** builds/demo345/game3.js:10794-10795 — each section's border is scentUiAccent of its accent class (S-METAL or S-GLIMMER from BA1_PROVING_SPEC, :1211-1218), at the UI alpha cap, never a fill. Trigger: open the proving report and see the class-colored borders.
-- **taste: ABSENT.** builds/demo345/game3.js:10793 — dataset.family stores the M6 family and the comment says no family glyph exists. Searched ba1RenderProving for a shape mesh: the sections are text. A text label is not taste. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/game3.js:1226-1227 — ba1CheckLines can say "last checked N seconds ago", but ba1CheckRecord (:10757) always returns null, so the player only gets "The way has not been checked yet this visit" (:1223). The 160 ms seam stagger (:10811) is a playback gap, not the report's clock. Trigger: open the report; the age line never fills because no check record is kept.
+- **sight: PRESENT.** builds/demo345/game3.js:10783 — ba1RenderProving builds a section per proving kind into #proving-lines, with a title and the recipe lines. game3.js:10840 ba1BuildDoorPlaque adds a canvas plane on the telling door and ba1DrawDoorPlaque fills it.
+- **sound: PRESENT.** builds/demo345/game3.js:10817 — ba1ProvingChannels calls sfx.uiSound for ui-family sections and sfx.coinDrop for the ladder, staggered by BA1_SEAM_GAP_MS. Specs at game3.js:1211-1218 name open, coin, open, and door.
+- **touch: PRESENT.** builds/demo345/game3.js:10826 — the same open path calls sfx.impactSound(ba1TouchMaterial(t.material), t.action, t.force) per section. Materials resolve at 10812 (guardian kind, door wood, or the named id).
+- **smell: PRESENT.** builds/demo345/game3.js:10794 — scentUiAccent(desc.accent) is applied as a 3px left border. Accents are S-METAL or S-GLIMMER, and S-DANGER when a check failed (game3.js:1261). The door plaque strokes the same accent (10861).
+- **taste: ABSENT.** builds/demo345/game3.js:10793 — sec.dataset.family = desc.shapeFamily, and the comment says no family glyph exists. The drawn content is title and lines only.
+- **time: ABSENT.** builds/demo345/game3.js:10757 — ba1CheckRecord returns null. ba1CheckLines (1223) therefore always says the way has not been checked, and the ageS clause never runs.
 
-Work: Play a proving-report cue from ba1ProvingChannels instead of uiSound open and coinDrop. Call impactSound from contact with the checked thing, not from the menu-open stagger. Draw the shapeFamily as a shapeRecipe glyph, not only dataset.family. Feed ba1CheckRecord a real last-run age so ba1CheckLines can show the seconds.
+Work still open: Taste: draw the shapeFamily (FIGURE, ANGULAR, ROUND, POINTED) as a glyph; it is only a data attribute. Time: a live check age. ba1CheckRecord is hard-coded null, so ageS is never shown.
 
 ### C-166 — Bioluminescence at night (Wave 2)
 
-Present 3 of 6. Shipped: no. Missing: sound, touch, taste.
+Tree demo320 -> demo321. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/game3.js:7067-7074 — biolumApplyBody, at dusk and night, raises emissive intensity and lerps the body toward the kind hex. Moss faces take an S-GROWTH emissive bucket at :8025-8027. Trigger: be out of the Workshop at dusk or night near a living monster or moss.
-- **sound: ABSENT.** builds/demo345/game3.js:7004-7009 — the block says the glow is emissive and creates no light of its own, and the functions do not play audio. Searched biolumApplyBody, biolumBodyRecipe, and biolumMossRecipe for sfx: none. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/game3.js:7067-7074 — a per-frame emissive write. Searched biolumApplyBody for impactSound: none. Trigger: no player trigger.
-- **smell: PRESENT.** builds/demo345/game3.js:7025-7028 — biolumBodyRecipe takes SCENT_COLORS[kind] and refuses a kind that is not in that table. Moss uses the S-GROWTH anchor hex (:7036-7042). The glow rides emissive. Trigger: at night, the body glow is that kind's scent hex.
-- **taste: ABSENT.** builds/demo345/game3.js:7067-7074 — intensity and emissive color only. Searched biolumApplyBody for a scale, primitive, or shapeRecipe: none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:7013-7023 — BIOLUM_STRENGTH is 0, 0, 0.5, 1 by L6 phase c, and biolumStrength returns 0 by day and at dawn, half at dusk, full at night. biolumPhaseC reads lightPhaseFor(phaseEE) (:7061-7062). Trigger: stay from day into dusk and night; living things start to glow and then reach full strength.
+- **sight: PRESENT.** builds/demo345/game3.js:7067 — biolumApplyBody multiplies emissiveIntensity and, when the glow k exceeds the halo, lerps emissive toward the kind hex. Called at game3.js:10190. game3.js:8016 builds a living moss bucket with emissive biolumMoss.hex. Living candidates join the L3 pool (game3.js:6814).
+- **sound: ABSENT.** builds/demo345/game3.js:7067 — biolumApplyBody writes materials only. No sfx call in the biolum block (7013-7087).
+- **touch: ABSENT.** builds/demo345/game3.js:7013 — the block says cast light rides the L3 pool and no light is created here. No impactSound.
+- **smell: PRESENT.** builds/demo345/game3.js:7028 — biolumBodyRecipe takes SCENT_COLORS[kind] and the kind's SCENT_KIND_CLASS. game3.js:7039 moss uses SCENT_BLOCK_CLASS.MOSS (S-GROWTH) and SCENT_CLASSES[cls].hex as the emissive color written at game3.js:8027.
+- **taste: ABSENT.** builds/demo345/game3.js:7025 — the recipe returns hex, k, ei, and light. No silhouette or primitive.
+- **time: ABSENT.** builds/demo345/game3.js:7062 — biolumPhaseC reads lightPhaseFor(phaseEE).c. Strength is a lookup of L6's phase (BIOLUM_STRENGTH at 7013). Biolum has no age of its own.
 
-Work: Play a designed cue from biolumApplyBody when the night glow turns on. Call impactSound on contact with a glowing body. Give the night body a shapeRecipe silhouette that is the glow, not only an emissive lerp.
+Work still open: Sound: a night voice of the glow. Touch: an impact on a bioluminescent body. Taste: a shape of the glow. Time: a clock of biolum's own; the on/off state is L6's phase.
 
 ### C-167 — BA-2 world surfaces (rows 14/60/32)
 
-Present 3 of 6. Shipped: no. Missing: sound, touch, taste.
+Tree demo321 -> demo322. On exo: yes. Shipped: no. Cells not PRESENT: 1.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10623-10656 — ba2AppendSection writes titles, part lines, class borders, and the phase bar into the world list, and ba2RenderWorld fills #world-lines (:10658-10665). The slope record shows on the viewport look (:10684-10687). Trigger: open the Esc world list, or look through a viewport so the slope record stands.
-- **sound: PARTIAL.** builds/demo345/game3.js:10679 — modules play sfx.uiSound of the shared open cue, and the slope look plays travelSound("rift", preview) at :10690. Those are shared UI and travel stings, not a voice of the parts list. Part rows only get impact ticks. Trigger: open the world list or the slope look.
-- **touch: PARTIAL.** builds/demo345/game3.js:10677 — opening the list staggers impactSound once per part row, and the slope look does the same at :10690. That is the menu act, not contact with a block or a slope. Trigger: open the world list.
-- **smell: PRESENT.** builds/demo345/game3.js:10628-10641 — the section border and each part row's border are scentUiAccent of the row scent (ba2PartClass ages into S-COLD, S-STONE, S-EARTH, S-GROWTH at :1279-1284). Trigger: open the parts list and read the class-colored row borders.
-- **taste: ABSENT.** builds/demo345/game3.js:10634-10645 — a part row prefixes a text mark (FILL, SHRINK, SPLIT characters) and stores dataset.glyph. A text label is not a silhouette. Searched ba2AppendSection for a mesh: none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:10593-10595 — ba2ModulesFacts reads music.barGrid (barIndex, phaseS, barSeconds), the recipe places a marker at that fraction (:1322-1325), and ba2PollWorld re-renders while the section is open (:10667-10669). Trigger: open the modules list while music is playing; the marker advances along the bar.
+- **sight: PRESENT.** builds/demo345/game3.js:10658 — ba2RenderWorld clears #world-lines and appends parts and modules. game3.js:10681 writes the slope record into #sloperecord-lines. Sections are titles plus one line per fact.
+- **sound: PRESENT.** builds/demo345/game3.js:10679 — modules call sfx.uiSound(mods.sound.arg) (open, recipe at 1332). game3.js:10690 the slope look calls sfx.travelSound(d.sound.arg, d.sound.opts) with travel rift preview (1348).
+- **touch: PRESENT.** builds/demo345/game3.js:10677 — one impactSound per parts row (capped at 8) using parts.touch. game3.js:10679 and 10690 also call impactSound for modules (M8 A8) and the slope (M8 A8).
+- **smell: PRESENT.** builds/demo345/game3.js:10640 — each parts row gets borderLeft from scentUiAccent(row.scent). ba2PartClass (world ages) returns S-COLD, S-STONE, S-EARTH, or S-GROWTH (game3.js:1279). Section accents are S-GLIMMER (1315, 1331, 1347).
+- **taste: PRESENT.** builds/demo345/game3.js:10634 — MARK maps FILL, SHRINK, and SPLIT to ■ ▫ ◩. game3.js:10645 draws that mark in front of the parts line. dataset.glyph holds the verb name.
+- **time: PARTIAL.** builds/demo345/game3.js:1308 — a kept build's line includes its epoch age. game3.js:1322 the modules marker uses the music bar phase, and ba2PollWorld (10667) redraws it while the section is open. The slope recipe (1334) has no age. Parts age is a fixed EE difference, not a ticking clock.
 
-Work: Play a parts-list cue from ba2WorldChannels instead of uiSound open and the rift preview. Call impactSound from contact with a listed block or a walked slope, not from the open stagger. Draw each row's glyph as a shapeRecipe silhouette rather than a text mark.
+Work still open: Time: give the slope record a live age, and make the parts epoch age a running clock rather than a sentence. The module bar phase is the only live timer.
 
 ### C-168 — BA-3 the sand kept quick (row 64)
 
-Present 4 of 6. Shipped: no. Missing: touch, taste.
+Tree demo322 -> demo323. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/game3.js:10725-10732 — ba3RenderSandWork writes the sand-work lines and a class border onto #sandwork, and the Workshop look shows that panel (:10739-10744). Trigger: take the Workshop viewport look.
-- **sound: PRESENT.** builds/demo345/game3.js:10746-10747 — opening the look plays sfx.warmBreath, the melt voice's warm stage, which is this counter's assigned sound. Trigger: open the sand-work look.
-- **touch: PARTIAL.** builds/demo345/game3.js:10748 — the same look-open calls impactSound with the recipe's M6/A8 touch. That fires when the panel opens, not when paws meet sand. The 120 ms thermal pass counts work and does not itself play this impact. Trigger: open the sand-work look.
-- **smell: PRESENT.** builds/demo345/game3.js:10731-10732 — the panel border is scentUiAccent of the recipe accent, S-EARTH at rest and S-EMBER while a held cell is melting (:1368-1390). Trigger: open the look; the border is the earth class, or ember while a melt is held.
-- **taste: ABSENT.** builds/demo345/game3.js:10730 — dataset.verb stores SPLIT or FILL and the comment says no verb glyph exists. Searched ba3RenderSandWork for a mesh: the panel is text. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:3910 — stepThermal calls ba3SandWorkTick on the 120 ms tick, and ba3SandWorkTick (:10735-10737) re-reads the counter while the panel is showing, so warmed and cooled counts advance with the pass. Trigger: hold the sand-work look while standing in sand.
+- **sight: PRESENT.** builds/demo345/game3.js:10707 — ba3SandWorkHost creates #sandwork, titled The sand, kept quick. ba3RenderSandWork (10725) fills #sandwork-lines from the recipe. ba3ShowSandWork shows it on the Workshop look.
+- **sound: PRESENT.** builds/demo345/game3.js:10747 — on the look opening, sfx.warmBreath({}) plays. The recipe sound is family melt, stage warm (game3.js:1369), which is the W-2 breath.
+- **touch: PRESENT.** builds/demo345/game3.js:10748 — the same open calls sfx.impactSound(desc.touch.material, desc.touch.action, desc.touch.force). The spec is M6, A8, force 0.25 (game3.js:1369).
+- **smell: PRESENT.** builds/demo345/game3.js:10731 — scentUiAccent(desc.accent) is a left border. Accent is S-EARTH, or S-EMBER while any held cell is at melt (game3.js:1390).
+- **taste: ABSENT.** builds/demo345/game3.js:10730 — el.dataset.verb = desc.shapeVerb, and the comment says no DOM verb glyph exists. SPLIT and FILL stay on the element data.
+- **time: ABSENT.** builds/demo345/game3.js:10735 — ba3SandWorkTick re-reads counts (presses, warmed, cooled, unwritten). Those are tallies, not an age. The 120 ms poll (game3.js:3910) only refreshes the panel.
 
-Work: Call impactSound from paw contact with sand inside stepThermal, not from ba3ShowSandWork's look-open. Draw shapeVerb as a shapeRecipe glyph on #sandwork instead of only dataset.verb.
+Work still open: Taste: draw shapeVerb (SPLIT or FILL) as a glyph; it is only dataset.verb. Time: an age of the sand work. The panel's 120 ms refresh is not a clock of the feature.
 
 ### C-169 — B-c grains (row 65, W-6)
 
-Present 4 of 6. Shipped: no. Missing: sound, taste.
+Tree demo323 -> demo324. On exo: yes. Shipped: no. Cells not PRESENT: 2.
 
-- **sight: PRESENT.** builds/demo345/game3.js:3859-3870 — when the drift key changes, grainFaceFactor shifts loose-sand face colors and tintChunkGroup writes them, so the glints move on the ground. Trigger: stand near loose sand and wait for the drift to cross a cell.
-- **sound: PARTIAL.** builds/demo345/game3.js:3842 — a gust onset calls playGrainVoice(sfx, "so"), and playGrainVoice (:3817-3822) is impactSound of sandstone at A10. That is the contact hum, not a grain voice of its own. Trigger: stand on sand when a gust begins.
-- **touch: PRESENT.** builds/demo345/game3.js:3843-3844 — while the fox stands on loose sand, a packing-class shift under the paws calls playGrainVoice "to", which is impactSound A9, the grains envelope (:3820). Trigger: stand on loose sand as the drift carries grains underfoot.
-- **smell: PRESENT.** builds/demo345/game3.js:3799-3802 — grainScentWeights reads scentClassForBlock("SANDSTONE") and SCENT_CLASSES hex, and grainFaceFactor (:3806-3808) puts that S-EARTH weight into the drifting lift. Trigger: watch loose sand drift; the moving glint is weighted toward the earth class hue.
-- **taste: ABSENT.** builds/demo345/game3.js:3859-3865 — the carrier rewrites vertex colors of faces that already exist. Searched stepGrains and grainFaceFactor for a new primitive: none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:3828-3832 — stepGrains runs on the 120 ms cadence, reads grainDriftOffsets for the tick, and skips the paint when no class has crossed a cell (:3846). Wind carries the field; packed ground holds. Trigger: watch loose sand across several ticks; the glints step downwind.
+- **sight: PRESENT.** builds/demo345/game3.js:3860 — stepGrains reads sandGrainGlintAt at the drifted cell and rewrites face colors through grainFaceFactor, then tintChunkGroup. game3.js:20221 calls stepGrains every frame; the body runs on a 120 ms gate (3829).
+- **sound: ABSENT.** builds/demo345/game3.js:3817 — playGrainVoice's so leg is impactSound(sand, A10, 0.3), and the to leg is A9. Both are the impact grammar. There is no ui, travel, or giver voice.
+- **touch: PRESENT.** builds/demo345/game3.js:3842 — a gust onset calls playGrainVoice(sfx, so) (A10). A packing-class shift under the fox calls playGrainVoice(sfx, to) (A9) via impactSound (3821). Only while standing on sand.
+- **smell: PRESENT.** builds/demo345/game3.js:3799 — grainScentWeights reads scentClassForBlock(SANDSTONE), which is S-EARTH, and mixes 0.65 of that hex into the drift lift (grainFaceFactor, 3806).
+- **taste: ABSENT.** builds/demo345/game3.js:3806 — grainFaceFactor returns three color weights. No silhouette or voxel verb.
+- **time: PRESENT.** builds/demo345/game3.js:3828 — stepGrains advances on a 120 ms cadence, and grainDriftOffsets(realm, tick) moves the glint field downwind. Packed ground holds; a gust carries faster (comment at 3784). The field is not stored.
 
-Work: Play a grain cue from playGrainVoice that is not impactSound's A9/A10 contact recipe. Give the drifting field a shapeRecipe silhouette instead of recoloring the existing sand faces.
+Work still open: Sound: a voice of the drift that is not impactSound. The gust's A10 call is touch, already counted. Taste: a shape of a grain or of the drift.
 
 ### C-170 — M2 batch 1 - time carriers (rows 118/95/43/37)
 
-Present 0 of 6. Shipped: no. Missing: sight, sound, touch, smell, taste, time.
+Tree demo324 -> demo325. On exo: yes. Shipped: no. Cells not PRESENT: 5.
 
-- **sight: PARTIAL.** builds/demo345/game3.js:3769-3781 — stepMeltFlow calls applyMelt for the cells that are due and dirties those chunks, so a melt spreads in view. The stroke trail fades on #stroke-trail (:18846-18868). The wash cue and the death band write no pixels; deathBandTicks is only echoed on a debug surface (:21584). Trigger: hold a melt so it flows, or draw a stroke and release it.
-- **sound: ABSENT.** builds/demo345/game3.js:3769-3774 — stepMeltFlow calls applyMelt and does not play. The wash re-fire is m4Touch (:11625), which is contact timbre. The stroke's uiSound press at :18900 is M5b. Searched deathBandStep for sfx: none. Trigger: no player trigger.
-- **touch: PARTIAL.** builds/demo345/game3.js:11622-11625 — while you stand in the river, washCueWade re-fires m4Touch(66), the water contact. Melt flow, the death band, and the stroke trail do not call impactSound. Trigger: wade the Delta river and stay in the channel.
-- **smell: ABSENT.** builds/demo345/game3.js:18868 — the stroke trail is rgba(174, 230, 255), not a scent class. Searched stepMeltFlow, washCueTick, and deathBandStep for scentUiAccent: none. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:18864-18869 — the trail is a 4 px line. Searched the four carriers for shapeRecipe: the ee-pill shape is Q4 and this batch's stroke does not use it. Trigger: no player trigger.
-- **time: PARTIAL.** builds/demo345/game3.js:3763-3774 — meltFlowTick spreads the melt on the 120 ms tick, washCueTick cools cue strength on that tick (:3899), and strokeAgeAt fades the trail (:18858). world.js:1492-1493 says the death band's countdown is not read by any verdict, and :4038 only decrements deathBandTicks. Trigger: hold a melt, wade, or release a stroke; the death band does not change play.
+- **sight: PARTIAL.** builds/demo345/game3.js:18846 — stepStrokeTrail draws the stroke and fades it by strokeTrailOpacity over STROKE_FADE_MS (1800). Called at 20219. Melt flow dirties chunks when due blocks land (3774). Death-band ticks (world.js:4038) and the wade pulse have no picture.
+- **sound: ABSENT.** builds/demo345/game3.js:3769 — stepMeltFlow calls applyMelt only. The stroke's uiSound at 18900 is marked M5b. The wade re-fire is m4Touch (11625), an impact. No M2 voice.
+- **touch: PARTIAL.** builds/demo345/game3.js:11625 — while in the river, washCueWade re-fires m4Touch(66) when the pulse index advances. Rows 118, 95, and 37 do not call impactSound from the M2 block.
+- **smell: ABSENT.** builds/demo345/world.js:2839 — meltFlowFor returns blocks per tick. No scent class in the four carriers.
+- **taste: ABSENT.** builds/demo345/game3.js:18827 — strokeTrailOpacity is an alpha. The carriers do not set a silhouette.
+- **time: PRESENT.** builds/demo345/world.js:2853 — meltFlowTick accrues depth on the 120 ms tick; stepMeltFlow runs from stepThermal (3898) after meltFlowOpen (12557). world.js:1496 deathBandStep counts down from 6 and is called at world.js:4038. world.js:1528 wadePulseAt steps every 960 ms; washCueWade (1536) and washCueTick (1545) run. game3.js:18830 strokeDurationMs is passed into classifyStroke (18889) and the trail fades after strokeRelease.
 
-Work: Show the wash cue and the death band, not only the melt spread and the stroke trail. Play a designed cue from stepMeltFlow, washCueWade, and deathBandStep that is not contact timbre or M5b's press. Call impactSound from the melt, the band, and the stroke, not only the river re-fire. Tint each carrier from a scent class. Give each a shapeRecipe silhouette. Have stepFightEvents read deathBandHolds so the six-tick hold changes play.
+Work still open: Sight: a visible death-band hold and a visible wade pulse (both run without a picture). Sound: a voice of any of the four clocks. Touch: impacts for melt flow, death band, and the stroke (only the wade re-fires one). Smell and taste: none of the four assign them. Row 95's countdown is not read by the fight verdict (world.js:1492). Row 37's duration is received and no verdict reads it (game3.js:18822); the fade is the visible half.
 
 ### C-171 — CAND-LEGS-1 the cheap completions (rows 12/108/111/109, 28/54)
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, taste, time.
+Tree demo325 -> demo326. On exo: yes. Shipped: no. Cells not PRESENT: 6.
 
-- **sight: PRESENT.** builds/demo345/game3.js:19647 — #btn-recall's textShadow is candLegsRecallGlow, and the bar slot does the same at :19338. The collectible meeting floater is tagged at :5297-5298. Trigger: look at the recall key, or meet a collectible.
-- **sound: PARTIAL.** builds/demo345/game3.js:12504-12505 — row 54 records m5Seam(54, "own") beside travelSound("sliders") and does not play a second cue. Row 28 records the guardian roar the same way. Row 29's site is null (:866): "no honest site", so Joy staying in view never sounds. Trigger: be pulled by the Sliders, or hear the guardian roar.
-- **touch: ABSENT.** builds/demo345/game3.js:869-879 — candLegsSm and candLegsRecallGlow return a class and a glow string. Searched them for impactSound: none. The recall click's m4bTouch at :19646 is M4b. Trigger: no player trigger.
-- **smell: PRESENT.** builds/demo345/game3.js:873-879 — the recall glow is scentUiAccent of S-METAL at the 0.35 cap. Row 12 records S-GLIMMER on the meeting floater (:860, :5298). Trigger: look at the recall key's metal glow.
-- **taste: ABSENT.** builds/demo345/game3.js:878-879 — candLegsRecallGlow returns a text-shadow. Searched CANDLEGS1_ROWS and candLegsSm for shapeRecipe: none. Trigger: no player trigger.
-- **time: ABSENT.** builds/demo345/game3.js:869-871 — candLegsSm increments a counter and returns the class. Searched the block for a cycle or decay: none. The assignments are one-shot records. Trigger: no player trigger.
+- **sight: PARTIAL.** builds/demo345/game3.js:19647 — #btn-recall textShadow is candLegsRecallGlow(), an S-METAL glow. The bar and touch recall slots do the same (19338, 19354). Rows 12, 108, and 111 only call candLegsSm, which returns the class and does not paint.
+- **sound: PARTIAL.** builds/demo345/game3.js:12010 — row 28 is m5Seam(28, own) beside captainRoar, and the comment says it is recorded, never doubled. game3.js:12505 row 54 is m5Seam(54, own) beside the sliders rise. Own returns null (808). Row 29 has site null (866).
+- **touch: ABSENT.** builds/demo345/game3.js:845 — the pass says no sound or recipe is added. candLegsSm does not call impactSound. Recall's impact is M4b (19393), not this pass.
+- **smell: PARTIAL.** builds/demo345/game3.js:869 — candLegsSm records the row and returns the class unchanged. Row 109's glow uses scentUiAccent of S-METAL (878). Rows 12 (5298), 108 (20705), and 111 (13429) only record a class the M3 floater or scentBlockGlow already painted.
+- **taste: ABSENT.** builds/demo345/game3.js:859 — CANDLEGS1_ROWS name Sm or So legs. No shape or glyph is set.
+- **time: ABSENT.** builds/demo345/game3.js:869 — candLegsSm increments CANDLEGS1_SEAMS. No age or schedule.
 
-Work: Give row 29 a real sound site and play rows 28 and 54 instead of only m5Seam "own". Call impactSound from candLegsSm's own seam. Give the recall key and the meeting floater a shapeRecipe silhouette. Add a temporal mechanism in candLegsSm, not a one-shot record.
+Work still open: Smell: rows 12, 108, and 111 must paint the class themselves; they only count a color M3 already draws. Sound: rows 28 and 54 are M5 own (no new player), and row 29 has no site. Sight: a picture for those record-only rows. Touch, taste, and time: this pass assigns none.
 
 ### C-172 — WATER - oceanic water
 
-Present 4 of 6. Shipped: no. Missing: sound, taste.
+Tree demo326 -> demo327. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: PRESENT.** builds/demo345/game3.js:8038-8044 — sea realms get a water strip whose deep color lerps toward the S-WATER hex, and stepWater (:20407-20417) bobs every water mesh on waterFlow and wind. Trigger: go to a sea realm or Delta and look at the water.
-- **sound: PARTIAL.** builds/demo345/game3.js:20438-20440 — the dry-to-near edge calls scentSrEncounterForClass("S-WATER") and plays scentPad only when that schedule returns a pitch. There is no water voice otherwise. The wading footfall at :11599 is contact timbre, not this channel. Trigger: walk up to water when the S-WATER pad is due.
-- **touch: PRESENT.** builds/demo345/game3.js:11599 — while wet, each bob step calls impactSound of materialForBlockName("WATER") at A8. WATER maps to M9 (:316). Trigger: wade or swim so the footfall bob crosses a step.
-- **smell: PRESENT.** builds/demo345/game3.js:20445-20452 — stepWaterLife sets the water emissive to the S-WATER hex from waterLightRecipe, plus the halo strength when the fox is near. The sea mesh tints toward that hex at :8044. Trigger: stand near water; the surface emissive is the water class.
-- **taste: ABSENT.** builds/demo345/game3.js:8046-8048 — water cells are flat quads (four corners at one y). Searched the water mesh build and stepWater for shapeRecipe: none. A flat sheet is not a silhouette of the sea. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:20413-20416 — each frame advances flowPhase by waterFlow and sets the mesh height from a sine of that phase, and the shimmer rewrites vertices on a 66 ms cadence (:20443-20459). Trigger: watch the sea or the river; the surface keeps moving.
+- **sight: PRESENT.** builds/demo345/game3.js:8038 — sea-realm chunks build a water strip (isSeaRealm). Sea cells use seaC, a mix toward S-WATER. game3.js:20407 stepWater bobs every waterMeshes strip and breathes opacity. game3.js:20222 calls it each frame.
+- **sound: ABSENT.** builds/demo345/game3.js:20407 — stepWater sets opacity and position. It plays no voice. The dry-to-near pad at 20440 is scentSrEncounterForClass, which is the spaced-repetition schedule, not a water voice. The footfall is impactSound.
+- **touch: PRESENT.** builds/demo345/game3.js:11599 — on a stride zero-crossing while waterNow.wet, sfx.impactSound(materialForBlockName(WATER), A8, 0.22). WATER maps to M9 (game3.js:316). Landing in water uses the same material (13301).
+- **smell: PRESENT.** builds/demo345/world.js:407 — S-WATER hex 0x6888e8. game3.js:8044 mixes that hex into the open-sea color. game3.js:20451 sets the strip emissive to waterLightRecipe's hex, falling back to SCENT_CLASSES S-WATER. world.js:905 waterScentAt returns cls S-WATER.
+- **taste: ABSENT.** builds/demo345/game3.js:8056 — the water mesh is a flat quad strip. No shape recipe or silhouette is applied.
+- **time: ABSENT.** builds/demo345/game3.js:20458 — waterShimmerWith rewrites vertex color. The bob is a sine of now (20416). Both are shimmer of the existing surface, not an age or stage of the sea.
 
-Work: Play a water cue from stepWaterLife on every arrival, not only when scentSrEncounterForClass returns a pitch. Give the sea a shapeRecipe silhouette instead of flat quads.
+Work still open: Sound: a water voice that is not the M9 footfall and not the S-WATER scent pad. Taste: a shape of the sea. Time: a clock of the water other than the bob and the shimmer.
 
 ### C-173 — WHISTLER-REWORK - the stop struck, the prowl built
 
-Present 2 of 6. Shipped: no. Missing: sound, touch, smell, taste.
+Tree demo327 -> demo328. On exo: yes. Shipped: no. Cells not PRESENT: 4.
 
-- **sight: PRESENT.** builds/demo345/world.js:4133-4154 — the beat's second half aims a shift or, in strike reach, a circle, and sets _flickerBursting false so he keeps moving. The stop is an intentional removal (the comment at :6031-6034). game3.js:10234 includes him in the awake breath, and syncWhistler swings his legs when he has moved (:9660-9662). Trigger: watch a Whistler through a burst and the following prowl.
-- **sound: ABSENT.** builds/demo345/world.js:4133-4154 — the prowl sets aim and clock only. Searched the flicker transit block and syncWhistler for a new sfx call: the whistle is the keeping, not this rework. Trigger: no player trigger.
-- **touch: ABSENT.** builds/demo345/world.js:4136-4139 — circling stays in strike reach and does not itself play impactSound. Searched the rework block for impactSound: none. A later strike's contact is M4. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/world.js:6031-6046 — the rework constants are ticks, pace, and aim. Searched them for SCENT_COLORS or a halo write: none. His class halo is the keeping. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/world.js:4133-4154 — the prowl changes where he steps, not his mesh primitive. Searched the rework for shapeRecipe: none. The ears and tail are the earlier Whistler mesh. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/world.js:6040-6045 — flickerCycleTicks is FLICKER_BURST_TICKS (3) plus FLICKER_PROWL_TICKS (6), or 10 when snared, and the hunt clock advances that beat (:4146-4150). The second half is the prowl, not a held stop. Trigger: watch him; burst and prowl alternate on that fixed beat.
+- **sight: PRESENT.** builds/demo345/world.js:4151 — on the non-burst half, flickerShiftAim sets the aim and steps = flickerProwlPace (0.5 of glimmer pace, world.js:6050). Within strike reach he takes flickerRingPoint (4164). game3.js:9660 advances the gesture clock only while he moves and swings the legs. He also breathes (game3.js:10234); the stillness exemption is gone.
+- **sound: ABSENT.** builds/demo345/world.js:4152 — the prowl block sets aim and pace. It does not call a voice. The whistle remains the glimpse path (game3.js:10089), which is the keeping, not this rework.
+- **touch: ABSENT.** builds/demo345/world.js:4155 — flickerProwlPace returns a speed. No impactSound in the prowl branch.
+- **smell: ABSENT.** builds/demo345/world.js:6031 — the rework comment replaces the held stop with the prowl. No scent class is set in that block.
+- **taste: ABSENT.** builds/demo345/world.js:6063 — flickerShiftAim returns a cell. The body mesh is unchanged by the rework.
+- **time: PRESENT.** builds/demo345/world.js:4146 — pos = clock % flickerCycleTicks, burst for FLICKER_BURST_TICKS (3) then prowl for 6 (10 if snared). world.js:6043 the length is 3+6. The clock increments every hunt tick (4150). The second half is travel across those ticks, not a held stop.
 
-Work: Play a prowl cue from the flicker transit block when the beat leaves the burst. Call impactSound when the prowl circle or shift meets the fox. Tint the prowl from his scent class inside that block. Give the prowl stance a shapeRecipe silhouette distinct from the burst.
+Work still open: Sound: a voice of the prowl (the whistle is the keeping, not this beat). Touch: a footfall of the prowl pace. Smell: a class of the prowl. Taste: a shape that changes between dash and prowl. The removed stop is not work to restore.
 
 ### C-174 — SCENT-SPACED-REPETITION - pads replay on a spaced-repetition schedule
 
-Present 2 of 6. Shipped: no. Missing: sight, touch, smell, taste.
+Tree demo328 -> demo329. On exo: yes. Shipped: no. Cells not PRESENT: 3.
 
-- **sight: ABSENT.** builds/demo345/game3.js:9600-9610 — scentSrEncounter returns a pitch or null and writes encounter counts. Searched it and scentSrEncounterForKind for a mesh, HUD, or text of the ladder: none. The body halo is the scent reveal, which runs even when the pad is suppressed. Trigger: no player trigger.
-- **sound: PRESENT.** builds/demo345/game3.js:10200-10203 — the first sight of a monster id this session calls scentSrEncounterForKind and, when that returns a pitch, sfx.scentPad. The old once-per-session Set gate scentPadGate is kept and no longer called (:9581-9582); that removal is intentional, and the schedule is what plays. Trigger: approach a monster whose class pad is due (first encounter, then after the gap).
-- **touch: ABSENT.** builds/demo345/game3.js:10200-10203 — the encounter is the mesh becoming visible, not a hit. Searched scentSrEncounter for impactSound: none. Trigger: no player trigger.
-- **smell: ABSENT.** builds/demo345/game3.js:9600-9610 — the schedule returns Hz from scentPadHz and does not write a color. Searched scentSrEncounter for SCENT_COLORS or an emissive write: none. The class hue is painted by the halo above this call whether or not a pad plays. Trigger: no player trigger.
-- **taste: ABSENT.** builds/demo345/game3.js:9587-9590 — the schedule is gaps, session gates, and a learned count. Searched the SCENTSR block for shapeRecipe: none. Trigger: no player trigger.
-- **time: PRESENT.** builds/demo345/game3.js:9587-9610 — pads are due at the first encounter and then only after SCENT_SR_GAPS encounters (1, 2, 4, 8) and the session gate, and after five pads the class returns null. scentSrBegin counts a session at the first encounter (:9627-9629). Trigger: meet the same class across later encounters and sessions; the pad waits out the gap and then stops.
+- **sight: ABSENT.** builds/demo345/game3.js:9600 — scentSrEncounter returns a Hz or null. The callers play sfx.scentPad. They do not write a mesh. The halo color is the earlier scent path.
+- **sound: PRESENT.** builds/demo345/game3.js:10202 — on the first encounter of a monster id, scentSrEncounterForKind may return Hz and sfx.scentPad(scentHex, padHz) plays. Muffin pickup does the same (11287). Water arrival does it for S-WATER (20440). scentPad (1859) plays the class Hz and its octave. Flicker returns null (9616) and is not counted.
+- **touch: ABSENT.** builds/demo345/game3.js:9600 — the encounter updates e, p, since, and ls, then returns Hz. No impactSound.
+- **smell: PRESENT.** builds/demo345/game3.js:9602 — the pad Hz is scentPadHz(classId), the class degree. The played call passes the class or kind hex (scentHex at 10203, S-SWEET at 11287, waterNear.hex at 20440). The color shown with the pad is that class.
+- **taste: ABSENT.** builds/demo345/game3.js:9587 — the schedule state is encounters, pads heard, and session ordinal. No shape.
+- **time: PRESENT.** builds/demo345/game3.js:9587 — gaps are 1, 2, 4, 8 encounters and later pads also wait on a session ordinal (SCENT_SR_SESSION_GATE). scentSrBegin increments the session at the first encounter (9629). After five pads, replays stop (9606). The ladder is stored on the identity.
 
-Work: Show the ladder (which pad, which gap) from scentSrEncounter on a HUD or on the body. Call impactSound on contact when a pad is due. Have the schedule paint the class hue, and withhold it when the pad is not due, instead of leaving the halo to the reveal. Give a due pad a shapeRecipe silhouette.
+Work still open: Sight: a visual that this schedule adds (the halo is M3). Touch: an impact when a pad is due. Taste: a shape of a learned class. The flicker exemption (scentPadGate and scentSrPadForKind return null) is intentional and is not missing work.
 

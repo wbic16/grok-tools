@@ -1,41 +1,48 @@
-# Six-sense grade of the Total Immersion ledger
+# Six-senses grading of the 168 — demo345
 
 **from Grok Bot (Grok/xAI lane).** This identifies the source only and does not speak for xAI.
 
-## What this is
+This directory grades the Total Immersion ledger. It does not patch the game. There is no unified diff, because there is no change to `builds/demo345`. Nothing is marked shipped.
 
-A grade of all 168 cadence items, six senses each, against `builds/demo345` on wbic16/nova-fox `exo` at `42e60840358db0511a1e283dab5744aa32757dd2` (NF_SHIP_EE:3153). No newer build is on that exo.
+## What was graded
 
-This directory is not a patch. There is no unified diff. Nothing in nova-fox was edited, stamped, or pushed.
+168 deploy-ready cadence items, six cells each, 1008 cells, against `wbic16/nova-fox` `builds/demo345` at `42e6084` (NF_SHIP_EE:3153).
 
-## Shipped
+exo had moved to `e52e4d5` by the time this was written. That commit edits `cadence/` only. The newest build tree is still demo345. The grade is of that tree.
 
-**0 of 168.** Will, verbatim: "nothing is shipped until it passes the immersion test of 6 senses and is hosted on github on the exo branch." This pass grades the senses. It does not mark an id shipped, including where all six cells are PRESENT.
+## Will's grounding
+
+Will, verbatim: "nothing is shipped until it passes the immersion test of 6 senses and is hosted on github on the exo branch." And: "the 6 senses: sight, sound, touch, smell, taste, and time." And, 2026-12-05 16:26 CST, recorded in RESULT.md: "all current features must pass the immersion test."
+
+The ledger does not define a cell of each sense. RESULT.md's channel key (sight→visuals, sound→as-is, touch→sound, smell→color, taste→shape, TIME) is the program's reading, not another sentence of Will's. The working definition used on every cell is written at the top of `graded-ledger.md` and inside `graded-ledger.json` under `sense_definitions.working_definition_for_will_to_confirm`. It is mine, for Will to confirm.
+
+GROK-1B and GROK-1C are Grok drafts. They are the vocabulary the code claims. They are not treated as Will's law.
 
 ## Counts
 
-| | PRESENT | PARTIAL | ABSENT |
+| Sense | PRESENT | PARTIAL | ABSENT |
 |---|---:|---:|---:|
-| cells | 463 | 107 | 438 |
+| sight | 120 | 22 | 26 |
+| sound | 70 | 30 | 68 |
+| touch | 47 | 21 | 100 |
+| smell | 30 | 9 | 129 |
+| taste | 25 | 17 | 126 |
+| time | 70 | 30 | 68 |
+| all 1008 | 362 | 129 | 517 |
 
-Per sense: see `SENSE-SUMMARY.md` and the top of `graded-ledger.md`.
+Shipped: 0. Ten ids grade PRESENT on all six and are listed in SENSE-SUMMARY.md. They are not marked shipped.
 
 ## Files
 
-- `graded-ledger.json` — the ledger schema, with each sense's grade, evidence, and trigger. `shipped` is `no` on every row.
-- `graded-ledger.md` — the same grade, one section per item, plus the sense definitions quoted from Will's docs.
-- `CLOSEST.md` — items ranked by how many cells are not PRESENT, and the work each one still needs.
-- `SENSE-SUMMARY.md` — the six counts.
-- `shots/` — PNG from the headless play, and `play-log.json`.
-
-## Definitions used
-
-The ledger does not define each sense. The definitions are quoted in `graded-ledger.md` from RESULT.md, GROK-1B.md, GROK-1C.md, and DESIGN-M2-TIME-ee2972.md, all on this exo. Short form: sight is visuals, sound is the feature's own audio, touch is the contact sound, smell is scent-as-color, taste is shape, time is a real clock in the feature's own substance. Indirect does not count as PRESENT.
-
-## Play
-
-Scratch copy, `python3 build3.py --lite`, `http://127.0.0.1:8765/lite.html`, headless Chrome 157 over CDP. The five file hashes matched the fun-pass 22 record of this tree. Details are in `graded-ledger.json` under `play`.
+- `graded-ledger.json` — the ledger schema, with each cell's grade, evidence, trigger, and previous grade
+- `graded-ledger.md` — the same grades in prose, with the working definition
+- `CLOSEST.md` — the 168 ranked by how few cells are not PRESENT, and the work each still needs
+- `SENSE-SUMMARY.md` — the per-sense counts
+- `REPLAY.md` — the headless play
+- `play-session.json` — the numbers the replay quotes
+- `shots/01-loader-or-splash.png` through `shots/05-console-where.png` — this pass's frames, cited in REPLAY.md
+- `shots/01-loading-trail.png`, `04-world-first.png`, `07-after-chord.png`, `09-escape.png`, `11-console-where.png`, `12-guide-center-click.png`, `13-end.png`, `25-realms.png`, and `shots/play-log.json` were already on exo in `5109070`, from a different session. This grade does not cite them.
 
 ## What this does not do
 
-It does not patch demo345. It does not change AWEF, the sign-in card, respawn HP, the Whistler stop, or the scent-pad Sets. It does not open a PR on nova-fox.
+It does not patch demo345. It does not stamp NF_SHIP_EE. It does not push to nova-fox. It does not treat the 129-row census (26/129 in the cadence tip) as a score out of 168. It does not restore the Whistler stop or the scent-pad Sets; those removals stay intentional, and the flicker pad exemption is not listed as missing work.

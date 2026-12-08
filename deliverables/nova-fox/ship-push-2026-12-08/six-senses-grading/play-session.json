@@ -1,0 +1,92 @@
+{
+ "url": "http://127.0.0.1:8765/lite.html",
+ "title_after_begin": "Nova Fox (EE3153)",
+ "scheme": "WASD",
+ "forward_key": "KeyW",
+ "spawn": {
+  "x": 8.5,
+  "y": 18.0001,
+  "z": 8.5,
+  "realm": "nova"
+ },
+ "after_forward_900ms": {
+  "x": 6.647380233291242,
+  "y": 19.0001,
+  "z": 10.352619766708758,
+  "realm": "nova"
+ },
+ "dx": -1.8526197667087576,
+ "dz": 1.8526197667087576,
+ "xz_distance": 2.6200000000000045,
+ "after_space": {
+  "x": 6.647380233291242,
+  "y": 19.950100000000003,
+  "z": 10.352619766708758,
+  "realm": "nova"
+ },
+ "jump_dy": 0.9500000000000028,
+ "hp_begin": 20,
+ "hp_end": 20,
+ "objective_begin": "Objective: listen to Joy",
+ "objective_end": "Objective: Emi \u2014 keep the crossing, meet newcomers and old friends: 0 of 5 met",
+ "comms_begin": "The sand is warming under your paws, Fox \u2014 this ground notices you.",
+ "comms_end": "A hop opens \u2014 a far place in ${realmName(state.realm)} \u00b7 this realm. Walk through the tunnel.",
+ "menu_display_after_escape": "block",
+ "console_text": "",
+ "console_click": {
+  "x": 0,
+  "y": 0,
+  "w": 0,
+  "h": 0,
+  "id": "btn-console",
+  "text": "console",
+  "hit": "CANVAS"
+ },
+ "auth_click_hit": "btn-auth-dismiss",
+ "begin_click_hit": "splash-btn",
+ "monster_kinds_end": {
+  "surface": 9,
+  "bouncer": 4,
+  "guardian": 1,
+  "wisp": 1,
+  "flicker": 2,
+  "smallone": 1
+ },
+ "boss_begin": {
+  "alive": true,
+  "hp": 30,
+  "phase": 1,
+  "boss": {
+   "state": "patrol",
+   "slamTick": -1
+  },
+  "cell": {
+   "gx": 29,
+   "gy": 17
+  }
+ },
+ "resources_200": [
+  "n-02.mp3 200",
+  "n-03-wasd.mp3 200",
+  "n-05.mp3 200",
+  "n-04.mp3 200",
+  "n-01.mp3 200",
+  "n-06.mp3 200",
+  "n-09.mp3 200",
+  "n-08.mp3 200",
+  "n-07.mp3 200",
+  "01-nova-prime.ogg 200",
+  "11-monster-fight.ogg 200",
+  "12-rift-traversal.ogg 200",
+  "13-guardian-boss.ogg 200",
+  "14-exploration.ogg 200"
+ ],
+ "errors": [],
+ "shots": [
+  "shots/01-loader-or-splash.png",
+  "shots/02-world-after-begin.png",
+  "shots/03-after-move-jump.png",
+  "shots/04-escape-menu.png",
+  "shots/05-console-where.png"
+ ]
+}
