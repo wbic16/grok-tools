@@ -1,0 +1,42 @@
+--- a/game3.js	2026-12-08 03:24:22.509385436 +0000
++++ b/game3.js	2026-12-08 03:32:04.410615678 +0000
+@@ -11388,9 +11388,12 @@
+   return true;
+ }
+ 
+-// Horizontal move with a one-block step assist: meadow ground rises
+-// and falls a block at a time, and a fox should flow over it, not
+-// snag. (Stepping is toward away-from-ground, so it works on a
++// Horizontal move with a step assist: meadow ground rises and
++// falls, and a fox should flow over it, not snag. The first
++// stage clears a one-block rise; the second clears a two-block
++// rise, because heightAt does not limit the step between
++// neighbours. A rise of three or more still stops the fox.
++// (Stepping is toward away-from-ground, so it works on a
+ // ceiling too.)
+ function moveHorizontal(axis, delta) {
+   const startA = state.pos[axis], startY = state.pos.y;
+@@ -11404,12 +11407,19 @@
+     return true;
+   }
+   if (moveAxis(axis, delta)) {
++    // The one-block step still hit. Retry one block higher
++    // before giving up and clamping to the face.
+     state.pos[axis] = startA;
+-    state.pos.y = startY;
+-    moveAxis(axis, delta);
+-    return true;
++    state.pos.y = startY + 2.02 * state.gravDir;
++    if (collides() || moveAxis(axis, delta)) {
++      state.pos[axis] = startA;
++      state.pos.y = startY;
++      moveAxis(axis, delta);
++      return true;
++    }
++    return false; // stepped two and moved; gravity settles us
+   }
+-  return false; // stepped up and moved; gravity settles us
++  return false; // stepped one and moved; gravity settles us
+ }
+ 
+ const keys = new Set();
