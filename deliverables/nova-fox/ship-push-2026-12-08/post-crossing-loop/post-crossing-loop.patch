@@ -1,0 +1,143 @@
+--- a/game3.js
++++ b/game3.js
+@@ -11446,8 +11446,18 @@
+   if ((fwd || strafe) && danceUntil) danceUntil = 0; // F-GAME-105: walking off ends the dance
+   strafe *= state.gravDir;
+   const sin = Math.sin(state.yaw), cos = Math.cos(state.yaw);
+-  const wishX = (-sin * fwd + cos * strafe);
+-  const wishZ = (-cos * fwd - sin * strafe);
++  let wishX = (-sin * fwd + cos * strafe);
++  let wishZ = (-cos * fwd - sin * strafe);
++  // Post-crossing latch: the held key may only step directly away
++  // from the ring, into the realm. Toward it, or around it, is not
++  // a choice yet — a tangent would walk him off the line the fresh
++  // press needs in order to take the same door home.
++  const rel = arrivalReleaseAxis();
++  if (rel) {
++    const approach = wishX * rel.x + wishZ * rel.z;
++    if (approach < 0) { wishX = rel.x * approach; wishZ = rel.z * approach; }
++    else { wishX = 0; wishZ = 0; }
++  }
+   const wishLen = Math.hypot(wishX, wishZ) || 1;
+   // EE 1037 (item 4): the dash begins — along the wish if there is
+   // one, else along the facing; the burst itself is velocity, set
+@@ -11542,6 +11552,12 @@
+   }
+   const wasGround = state.onGround;
+   const prevVy = state.vel.y;
++  const relV = arrivalReleaseAxis();
++  if (relV) {
++    const vApp = state.vel.x * relV.x + state.vel.z * relV.z;
++    if (vApp < 0) { state.vel.x = relV.x * vApp; state.vel.z = relV.z * vApp; }
++    else { state.vel.x = 0; state.vel.z = 0; }
++  }
+   const hitX = moveHorizontal("x", state.vel.x * dt);
+   const hitZ = moveHorizontal("z", state.vel.z * dt);
+   if (hitX) state.vel.x = 0;
+@@ -13795,9 +13811,13 @@
+ // Stand the local end of the standing link in the world: the ring,
+ // wearing the far realm's accent, and the live view through it —
+ // which looks at the OTHER end's landing ground.
+-function showRiftEnd(which) {
++function showRiftEnd(which, opts = {}) {
+   const link = state.riftLink;
+   if (!link) return;
++  // A rebuild (the viewport look hands the view back) keeps a
++  // post-crossing latch already on this end. A fresh open does not
++  // set one: the door you just opened is the walk you are on.
++  const awaitRelease = !!(opts.awaitRelease || (state.rift && state.rift.awaitRelease));
+   if (state.rift) {
+     scene.remove(state.rift.mesh);
+     state.rift = null;
+@@ -13850,7 +13870,7 @@
+   state.rift = {
+     target: viewTarget, end: which, x: end.x, z: end.z,
+     feetY: end.feetY, mesh, disc, faceYaw: end.faceYaw, viewOk,
+-    armed: false, geo,
++    armed: false, awaitRelease, geo,
+   };
+   if (viewOk) renderPortalView(performance.now(), true);
+ }
+@@ -13971,7 +13991,9 @@
+     syncReadout();
+   }
+   for (const c of carried) carryMonsterThrough(c.m, fromEnd, c.mdx, c.mdz, 2.4);
+-  showRiftEnd(fromEnd === "a" ? "b" : "a");
++  // The end he just stepped out of. The key still held is the walk
++  // that finished this crossing, not a choice to take the door back.
++  showRiftEnd(fromEnd === "a" ? "b" : "a", { awaitRelease: true });
+   motif.onArrival(); // MW-3: on arrival the destination's loop is the base — the guest motif does not resume for this link
+ }
+ 
+@@ -14212,6 +14234,34 @@
+ // pulsates and whirrs — it never spins. The ring breathes (scale,
+ // all axes together); the whirr sounds while the fox is within
+ // earshot of the carved mouth.
++// Movement keys that carry the fox. The post-crossing latch treats
++// any of them still down as the walk that finished the bore.
++function arrivalKeysHeld() {
++  const mv = state.scheme === "AWEF"
++    ? ["KeyF", "KeyA", "KeyW", "KeyE"]
++    : ["KeyW", "KeyS", "KeyA", "KeyD"];
++  for (let i = 0; i < mv.length; i++) if (keys.has(mv[i])) return true;
++  return keys.has("ArrowUp") || keys.has("ArrowDown") ||
++    keys.has("ArrowLeft") || keys.has("ArrowRight");
++}
++// The latch ends on the release itself. A fresh press after that
++// release is a new choice, even when the press follows in the same
++// turn (the veer return re-aims and walks straight back in). A key
++// that never came up is still the walk that finished the bore.
++function arrivalReleaseIfClear() {
++  if (state.rift && state.rift.awaitRelease && !arrivalKeysHeld())
++    state.rift.awaitRelease = false;
++}
++// Unit axis from the fox toward the ring, while the latch holds.
++// Null when there is nothing to hold off.
++function arrivalReleaseAxis() {
++  const r = state.rift;
++  if (!r || !r.awaitRelease) return null;
++  const dx = r.x - state.pos.x, dz = r.z - state.pos.z;
++  const len = Math.hypot(dx, dz);
++  if (len < 0.05) return null;
++  return { x: dx / len, z: dz / len };
++}
+ function pulseRift(now, dist) {
+   const r = state.rift;
+   if (!r) return;
+@@ -14247,6 +14297,20 @@
+   }
+   // A crossing arms only once the fox has stepped clear of the
+   // ring he stepped out of — the same door, never a hair trigger.
++  // A completed crossing already stands 3.4 blocks out (riftEnd's
++  // behind:true landing), which is past this 2-block radius, and
++  // the arrival has turned him to face the ring (F-GAME-52). The
++  // forward key still down from the bore is not a fresh decision
++  // to go back: Will, 2026-11-24, the same portal stays traversable
++  // while he is in range — it is not a 1-way trip — and the guide's
++  // Ashfall step is to be there, then head back when he is ready.
++  // The latch holds until those movement keys come up. Releasing,
++  // then walking in, is the choice. A tune's near ring is not
++  // latched; holding forward into the door just opened is the walk.
++  if (r.awaitRelease) {
++    if (arrivalKeysHeld()) return;
++    r.awaitRelease = false;
++  }
+   if (!r.armed) {
+     if (dist2 > 4) r.armed = true;
+     return;
+@@ -19173,6 +19237,7 @@
+ let wTap = null;
+ document.addEventListener("keyup", (e) => {
+   keys.delete(e.code);
++  arrivalReleaseIfClear();
+   if (e.code === "F4") lookBackHeld = false; // EE 2249: look back lasts exactly as long as the key is held
+   if (e.code === "Slash" && state.dialDownAt) {
+     const ms = performance.now() - state.dialDownAt;
+@@ -19912,6 +19977,7 @@
+   touch.stickId = null;
+   const mv = stickCodes();
+   for (const c of [mv.f, mv.b, mv.l, mv.r]) keys.delete(c);
++  arrivalReleaseIfClear();
+   $("stick-knob").style.transform = "translate(-50%, -50%)";
+ }
+ function stickPoint(t) {
