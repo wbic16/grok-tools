@@ -1,0 +1,72 @@
+--- a/game3.js	2026-12-08 03:46:04.788370075 +0000
++++ b/game3.js	2026-12-08 03:46:04.784370089 +0000
+@@ -7186,10 +7186,12 @@
+ const SPARK_MIN_SPEED = 0.25;      // blocks/s: a slower frame is still — it adds nothing and clears the carry
+ const SPARK_JUMP_BLOCKS = 3;       // a frame displacement past this is a relocation (rift, respawn), not movement
+ const SPARK_MAX_PER_FRAME = 4;     // burst cap (a swift fox at the 100 ms dt clamp makes 2.6)
+-const SPARK_BIRTH_Y = 0.15;        // born just above the feet
++const SPARK_BIRTH_Y = 2.05;        // FIX: above the head. 0.15 (feet) measured behind the first-person eye (viewZ > 0) and, in third person, at ndcY -0.75..-1.9 — the hotbar (top 629) and the guide
+ const SPARK_LIFE_MS = 900, SPARK_LIFE_JITTER_MS = 150; // lifetime band [750, 1050] ms
+-const SPARK_RISE = 0.6;            // blocks/s upward drift
+-const SPARK_SIZE = 0.22;           // point size, blocks (size-attenuated)
++const SPARK_RISE = 0.8;            // blocks/s upward drift. The unseen 0.6 left an aging trail under the hotbar; a short rise keeps the fleck in the open view
++const SPARK_SIZE = 26;             // FIX: pixels, attenuation off. 0.22 world-units was ~19px at the fox and would blow up if the fleck sat near the eye
++const SPARK_VIEW_LEAD = 1.6;       // FIX: blocks ahead of the foot point, along the step. The eye sits on the path, so a fleck born at the feet is already behind it
++const SPARK_SIDE = 0.55;           // FIX: blocks, alternating, off the look ray. A trail along the camera's forward collapses to one pixel (ashfall night third: eight live sparks in sy 366..399 at x=640)
+ const SPARK_MAX = 48;              // the visual ring (swift-run steady state ~28 live)
+ const SPARK_FULL_COUNT = 20;       // live sparks for a full-strength trail light
+ const SPARK_LIGHT_I = 0.5;         // the trail's pool light at full strength (x L6 glowFactor 1.5 at night = 0.75 < BIOLUM's 1.2)
+@@ -7240,7 +7242,8 @@
+   let i = 1;
+   while (c0 + d >= SPARK_SPACING * i && out.length < SPARK_MAX_PER_FRAME) {
+     const f = (SPARK_SPACING * i - c0) / d; // where along this frame's segment the threshold falls
+-    out.push({ x: from.x + dx * f, y: from.y + dy * f + SPARK_BIRTH_Y, z: from.z + dz * f, seq: em.seq++ });
++    const inv = d > 0 ? 1 / d : 0;
++    out.push({ x: from.x + dx * f, y: from.y + dy * f + SPARK_BIRTH_Y, z: from.z + dz * f, seq: em.seq++, ux: dx * inv, uy: dy * inv, uz: dz * inv });
+     i++;
+   }
+   em.carry = (c0 + d) - SPARK_SPACING * (i - 1);
+@@ -7274,10 +7277,27 @@
+   sparkRt.alive = new Uint8Array(SPARK_MAX);
+   geo.setAttribute("position", new T.BufferAttribute(sparkRt.pos, 3));
+   geo.setAttribute("color", new T.BufferAttribute(sparkRt.col, 3));
+-  const mat = new T.PointsMaterial({ size: SPARK_SIZE, vertexColors: true, transparent: true, depthWrite: false,
+-    blending: T.AdditiveBlending, sizeAttenuation: true });
++  // A soft disc, so a fleck reads as a spark and not as another square star. Absent on the pin's fake THREE.
++  let map = null;
++  if (T.DataTexture) {
++    const n = 32, data = new Uint8Array(n * n * 4), c = (n - 1) / 2;
++    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
++      const dlt = Math.hypot(x - c, y - c) / c;
++      const a = dlt >= 1 ? 0 : Math.pow(1 - dlt, 1.6);
++      const o = (y * n + x) * 4;
++      data[o] = data[o + 1] = data[o + 2] = 255; data[o + 3] = Math.round(a * 255);
++    }
++    map = new T.DataTexture(data, n, n);
++    map.needsUpdate = true;
++  }
++  // depthTest off: nova day first had live sparks in the NDC frame (sy 138 and 190) and the framebuffer there was (0,4,4). The fleck was inside the block ahead of the eye.
++  const matOpts = { size: SPARK_SIZE, vertexColors: true, transparent: true, depthTest: false, depthWrite: false,
++    blending: T.AdditiveBlending, sizeAttenuation: false };
++  if (map) matOpts.map = map;
++  const mat = new T.PointsMaterial(matOpts);
+   const pts = new T.Points(geo, mat);
+   pts.frustumCulled = false; // the ring's points move every frame; its bounding sphere would be stale
++  pts.renderOrder = 3; // after the world. depthTest is off, and a chunk drawn later was painting over the fleck (nova night first: in-frame sparks, framebuffer still (0,4,4))
+   sc.add(pts);
+   sparkRt.pts = pts;
+   return pts;
+@@ -7307,7 +7327,12 @@
+     const i = R.head; R.head = (R.head + 1) % SPARK_MAX;
+     if (!R.alive[i]) R.live++;
+     R.alive[i] = 1; R.birth[i] = now; R.life[i] = sparkLifeMs(b.seq);
+-    R.pos[i * 3] = b.x; R.pos[i * 3 + 1] = b.y; R.pos[i * 3 + 2] = b.z;
++    const lead = SPARK_VIEW_LEAD;
++    const ux = b.ux || 0, uz = b.uz || 0;
++    const side = ((b.seq || 0) % 2 === 0 ? 1 : -1) * SPARK_SIDE;
++    R.pos[i * 3] = b.x + ux * lead - uz * side;
++    R.pos[i * 3 + 1] = b.y + (b.uy || 0) * lead;
++    R.pos[i * 3 + 2] = b.z + uz * lead + ux * side;
+   }
+   const gain = sparkPhaseGain(sparkPhaseNow());
+   for (let i = 0; i < SPARK_MAX; i++) {
