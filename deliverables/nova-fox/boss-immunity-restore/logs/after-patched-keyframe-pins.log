@@ -1,0 +1,10 @@
+PASS PIN-KF-1 (the locomotion cycle plays — unit-level; played-path leg BLOCKED, no MCP play server): the real sync
+PASS PIN-KF-2 (no pose holds beyond the bound — unit-level): through the real syncWithe, over a full cycle of the l
+PASS PIN-KF-3 (the action cycle fires on the action and returns to locomotion — unit-level): an attack event starts
+PASS PIN-KF-4 (the baseline lacks the system, so it fails PIN-KF-1 — here: this tree carries keyframes.js and a syn
+PASS PIN-KF-6 (one pure interpolation law): kfSample is KF-COS — equals the key pose at every key time, is continuo
+PASS PIN-KF-7 (the one build kind, and only it): KF_CYCLES lists exactly the withe with exactly locomotion, action 
+PASS PIN-KF-8 (GUARD, mesh-only and nothing else moved): the player block writes no sim field (m.gx/gy/vx/vy/hp/hea
+PASS PIN-KF-9 (the player is pure and the interplay is named): keyframes.js has no import, no DOM/THREE/performance
+PASS PIN-KF-10 (GUARD, nothing else moved in build3.py): build3.py with the keyframes.js bundling lines removed has
+9 passed, 0 failed

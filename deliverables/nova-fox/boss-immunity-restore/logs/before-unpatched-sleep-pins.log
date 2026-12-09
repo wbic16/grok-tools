@@ -1,0 +1,9 @@
+PASS PIN-SLEEP-1 (sleep is live, not a frozen pose): inside one sleep, a resting withe's and a resting pillar's ren
+PASS PIN-SLEEP-2 (waking is unchanged; consumer re-pin EE 3071, ship 26: the ternary's awake branch is the WHISTLER
+PASS PIN-SLEEP-3 (rest gates charm): the real cuteMotion run for a RESTING withe (neighbour in range, hash forced t
+PASS PIN-SLEEP-4 (the pillar rests his senses): the real syncLongEars run — resting: both ears hold the rest yaw fo
+PASS PIN-SLEEP-5 (GUARD, the L6 pin set stands unmodified): l6-pins.mjs is byte-identical to the baseline tree's an
+PASS PIN-SLEEP-6 (own unit section): the sleep block and its three call sites exist in game3.js — SLEEP-RENDER-BEGI
+PASS PIN-SLEEP-7 (GUARD, mesh-only and nothing else moved): world.js is byte-identical to the baseline tree's (modu
+PASS PIN-SLEEP-8 (the stir is brief and the withe alone sways): over 200 windows no stir lasts >= 1 s, the stir sta
+8 passed, 0 failed

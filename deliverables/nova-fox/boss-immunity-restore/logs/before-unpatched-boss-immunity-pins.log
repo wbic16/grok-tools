@@ -1,0 +1,5 @@
+FAIL  PIN-BOSS-1: no single immune interval exceeds 3 ticks (1950 ms) in the instrumented fights A/B/C  [maxRun A=5 B=4 C=60 runsA=4,4,4,4,4,5,4,4,4,4]
+FAIL  PIN-BOSS-2: total immune time <= 0.4 of reference fight A (wake -> kill)  [A immune 41/66 = 0.621 (B 0.583)]
+FAIL  PIN-BOSS-3: every shuttered beat is telegraphed — slam only after the rear, wind/rush only from the crouch (view: rear + crouch tells, Heart dark when shut)  [untold shuttered samples=101 (first stalk after null) rear=true crouch=false dark=false]
+PASS  PIN-BOSS-4: the fight completes end to end — engageable (wakes), killable under reference A (hp 30 unchanged), the Deep Stone's Heart piece reachable after  [engaged=true killed=true ttk=65 strikes=10 hp=30 reached=true]
+1 passed, 3 failed

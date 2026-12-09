@@ -1,0 +1,44 @@
+import { launch, sleep } from "./cdp-lib.mjs";
+import { writeFileSync, mkdirSync } from "node:fs";
+const [,, url, port, tag, hpArg, distArg] = process.argv;
+const DIST = distArg ? +distArg : 6.5;
+const out = `pf-${tag}`; mkdirSync(out, { recursive: true });
+const c = await launch(+port);
+await c.send("Page.navigate", { url });
+for (let i = 0; i < 60; i++) { await sleep(1000); if (await c.evalJs("!!(window.NOVA_FOX3 && NOVA_FOX3.state)").catch(() => false)) break; }
+await sleep(2000);
+await c.evalJs(`(() => { const b = document.getElementById('btn-auth-dismiss'); if (b) b.click(); })()`);
+await sleep(800);
+await c.evalJs(`(() => { const b = document.getElementById('splash-btn'); if (b) b.click(); if (window.__splashDismiss) window.__splashDismiss(); })()`);
+await sleep(1500);
+await c.evalJs(`NOVA_FOX3.sub.questDone = true`);
+await c.evalJs(`(() => { const d = document.getElementById('guide-dismiss'); if (d) d.click(); })()`);
+await c.evalJs(`(() => { const S = NOVA_FOX3; S.teleportTo(44, 30); S.state.pos.y = 5.01; })()`);
+await sleep(5000);
+const place = `(() => { const S = NOVA_FOX3; const g = S.sub.monsters.find(m => m.kind === 'guardian');
+  const gxw = g.px * 2 + 1.5, gzw = g.py * 2 + 1.5;
+  const dx = 44.5 - gxw, dz = 30.5 - gzw, L = Math.hypot(dx, dz) || 1;
+  S.state.pos.set(gxw + dx / L * ${DIST}, 5.01, gzw + dz / L * ${DIST}); S.state.vel.set(0, 0, 0);
+  S.state.yaw = Math.atan2(-(gxw - S.state.pos.x), -(gzw - S.state.pos.z)); S.state.pitch = -0.08;
+  return { d: Math.hypot(gxw - S.state.pos.x, gzw - S.state.pos.z), st: g.boss.state, hp: g.hp }; })()`;
+if (hpArg) await c.evalJs(`(() => { const g = NOVA_FOX3.sub.monsters.find(m => m.kind === 'guardian'); g.hp = ${+hpArg}; })()`);
+console.log("placed", JSON.stringify(await c.evalJs(place)));
+await c.evalJs(`window.__biLog = []`);
+const frames = [];
+const t0 = Date.now(); let n = 0;
+while (Date.now() - t0 < 80000) {
+  if (process.env.REPOSITION === "1") await c.evalJs(place);
+  else await c.evalJs(`(() => { const S = NOVA_FOX3; const g = S.sub.monsters.find(m => m.kind === 'guardian');
+    const gxw = g.px * 2 + 1.5, gzw = g.py * 2 + 1.5;
+    S.state.yaw = Math.atan2(-(gxw - S.state.pos.x), -(gzw - S.state.pos.z)); S.state.pitch = -0.08; })()`);
+  const log = await c.evalJs(`(() => { const L = window.__biLog || []; const r = L.length ? L[L.length - 1] : null; window.__biLog = []; return { last: r, all: L }; })()`);
+  const f = `${out}/${String(n).padStart(3, "0")}-${log.last ? log.last.st : "none"}.png`;
+  await c.shot(f);
+  frames.push({ n, file: f, last: log.last, all: log.all });
+  n++;
+}
+writeFileSync(`${out}/frames.json`, JSON.stringify(frames));
+const counts = {};
+for (const fr of frames) for (const r of fr.all) counts[r.st] = (counts[r.st] || 0) + 1;
+console.log(tag, "render-frame samples by state:", JSON.stringify(counts));
+c.close();
